@@ -1,0 +1,135 @@
+{
+  "id": "3582cf7c-b075-43e6-9828-b0847bce1171",
+  "rev": "18-081b2e4cf29e49638782f71753f85c85",
+  "name": "Message",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231208CAB"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Message key",
+      "key": "messageKey",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Info",
+          "selection": "Info"
+        },
+        {
+          "label": "Warning",
+          "selection": "Warning"
+        },
+        {
+          "label": "Problem",
+          "selection": "Problem"
+        },
+        {
+          "label": "Tenant (primary color)",
+          "selection": "Tenant (primary color)"
+        },
+        {
+          "label": "Note",
+          "selection": "Note"
+        },
+        {
+          "label": "Info block",
+          "selection": "Info block"
+        },
+        {
+          "label": "Success",
+          "selection": "Success"
+        }
+      ],
+      "label": "Type",
+      "key": "type",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Icon",
+      "key": "icon",
+      "required": false,
+      "helpText": "Use this to add custom icon (EVA) to override the preset icons.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Data source URL",
+      "key": "dataSourceUrl",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Header",
+      "key": "header",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Show always on top",
+      "key": "showAlwaysOnTop",
+      "required": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Text",
+      "key": "text",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "697d9605-a740-4db1-8a0b-3d67580651e9",
+          "name": "Button"
+        }
+      ],
+      "label": "Call to action",
+      "key": "callToAction",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Button",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Content item",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "c7c885dd-217f-4887-8391-5e9440a2b352",
+  "rev": "3-d3bc90208ce74db2b622301a45133218",
+  "name": "date test",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "datetime",
+      "fieldType": "date",
+      "label": "Date",
+      "key": "date",
+      "required": false
+    },
+    {
+      "elementType": "datetime",
+      "fieldType": "date-time",
+      "label": "DateTime",
+      "key": "datetime",
+      "required": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

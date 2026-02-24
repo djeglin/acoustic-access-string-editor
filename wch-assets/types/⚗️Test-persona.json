@@ -1,0 +1,610 @@
+{
+  "id": "fad1fe62-c3b3-450c-b734-760ff8557378",
+  "rev": "3-68fd7f4b4198465aba31a90f6ebf1883",
+  "name": "⚗️Test persona",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "20231208CAB",
+    "adv-1178",
+    "NRES-76310",
+    "PPU-05-09-23",
+    "PPU-05-23",
+    "PPU-11-29"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "AND logic (default): all fields must match",
+          "selection": "persona-logic-and"
+        },
+        {
+          "label": "OR logic: only one of the fields has to match",
+          "selection": "persona-logic-or"
+        }
+      ],
+      "label": "Logic",
+      "key": "logic",
+      "required": false,
+      "helpText": "This selection determines whether only one field need match or if all fields need to match for the Persona item to be true.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "Yes",
+          "selection": "Yes"
+        },
+        {
+          "label": "No",
+          "selection": "No"
+        }
+      ],
+      "label": "Is authenticated",
+      "key": "isAuthenticated",
+      "required": true
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "barclays-mdp.m3tasite.net",
+          "selection": "barclays-mdp.m3tasite.net"
+        },
+        {
+          "label": "natwest-mdp.m3tasite.net",
+          "selection": "natwest-mdp.m3tasite.net"
+        },
+        {
+          "label": "wtw-mdp.m3tasite.net/natwest",
+          "selection": "wtw-mdp.m3tasite.net/natwest"
+        },
+        {
+          "label": "wtw-mdp-hbtas-uat-web.m3tasite.net",
+          "selection": "wtw-mdp-hbtas-uat-web.m3tasite.net"
+        },
+        {
+          "label": "wtw-mdp-hbtas-dev-web.m3tasite.net",
+          "selection": "wtw-mdp-hbtas-dev-web.m3tasite.net"
+        },
+        {
+          "label": "natwest-preprod.mdp.wtwco.com",
+          "selection": "natwest-preprod.mdp.wtwco.com"
+        },
+        {
+          "label": "natwest-uat.mdp.wtwco.com",
+          "selection": "natwest-uat.mdp.wtwco.com"
+        },
+        {
+          "label": "natwest-prod.mdp.wtwco.com",
+          "selection": "natwest-prod.mdp.wtwco.com"
+        },
+        {
+          "label": "wtw-mdp.m3tasite.net/lloyds",
+          "selection": "wtw-mdp.m3tasite.net/lloyds"
+        },
+        {
+          "label": "natwest-dev.mdp.wtwco.com",
+          "selection": "natwest-dev.mdp.wtwco.com"
+        },
+        {
+          "label": "natwestdev.assure.wtwco.com",
+          "selection": "natwestdev.assure.wtwco.com"
+        },
+        {
+          "label": "natwestuat.assure.wtwco.com",
+          "selection": "natwestuat.assure.wtwco.com"
+        },
+        {
+          "label": "lloydsdev.assure.wtwco.com",
+          "selection": "lloydsdev.assure.wtwco.com"
+        },
+        {
+          "label": "hbosdev.assure.wtwco.com",
+          "selection": "hbosdev.assure.wtwco.com"
+        },
+        {
+          "label": "barclaysdev.assure.wtwco.com",
+          "selection": "barclaysdev.assure.wtwco.com"
+        },
+        {
+          "label": "barclaysuat.assure.wtwco.com",
+          "selection": "barclaysuat.assure.wtwco.com"
+        },
+        {
+          "label": "hbosuat.assure.wtwco.com",
+          "selection": "hbosuat.assure.wtwco.com"
+        },
+        {
+          "label": "lloydsuat.assure.wtwco.com",
+          "selection": "lloydsuat.assure.wtwco.com"
+        },
+        {
+          "label": "natwest.assure.wtwco.com",
+          "selection": "natwest.assure.wtwco.com"
+        }
+      ],
+      "label": "Tenant URL (deprecated)",
+      "key": "tenantUrl",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "required": true,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayHeight": 3,
+      "displayType": "multiLine",
+      "label": "Tenants",
+      "key": "tenants",
+      "placeholder": {
+        "show": false,
+        "text": ""
+      },
+      "required": true,
+      "helpText": "Separator in case of multiple items is \";\"."
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "DEV",
+          "selection": "dev"
+        },
+        {
+          "label": "UAT",
+          "selection": "uat"
+        },
+        {
+          "label": "PRE-PROD",
+          "selection": "test"
+        },
+        {
+          "label": "PROD",
+          "selection": ""
+        }
+      ],
+      "label": "Environment (deprecated)",
+      "key": "environment",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "DB",
+          "selection": "DB"
+        },
+        {
+          "label": "DC",
+          "selection": "DC"
+        }
+      ],
+      "label": "Scheme type",
+      "key": "shemeType",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "required": true
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "Active",
+          "selection": "Active"
+        },
+        {
+          "label": "Deferred",
+          "selection": "Deferred"
+        },
+        {
+          "label": "Pensioner",
+          "selection": "Pensioner"
+        },
+        {
+          "label": "Dependent",
+          "selection": "Dependent"
+        },
+        {
+          "label": "Ready to enroll",
+          "selection": "Readytoenroll"
+        }
+      ],
+      "label": "Member status",
+      "key": "memberStatus",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "required": true
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Not eligible to retire",
+          "selection": "NotEligibleToRetire"
+        },
+        {
+          "label": "Pre-retiree",
+          "selection": "PreRetiree"
+        },
+        {
+          "label": "Eligible to retire",
+          "selection": "EligibleToRetire"
+        },
+        {
+          "label": "Late retirement",
+          "selection": "LateRetirement"
+        },
+        {
+          "label": "Newly retired",
+          "selection": "NewlyRetired"
+        },
+        {
+          "label": "Established retiree",
+          "selection": "EstablishedRetiree"
+        },
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "Eligible to apply for retirement",
+          "selection": "EligibleToApplyForRetirement"
+        },
+        {
+          "label": "Undefined",
+          "selection": "Undefined"
+        },
+        {
+          "label": "Close to latest retirement age",
+          "selection": "CloseToLatestRetirementAge"
+        },
+        {
+          "label": "Over latest retirement age",
+          "selection": "OverLatestRetirementAge"
+        }
+      ],
+      "label": "Lifestage",
+      "key": "lifestage",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "required": true
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "Far from TRD",
+          "selection": "farFromTRD"
+        },
+        {
+          "label": "Close to TRD",
+          "selection": "closeToTRD"
+        },
+        {
+          "label": "Exceeded TRD",
+          "selection": "exceededTRD"
+        },
+        {
+          "label": "Undefined",
+          "selection": "undefined"
+        },
+        {
+          "label": "Approaching TRD",
+          "selection": "approachingTRD"
+        }
+      ],
+      "label": "DC lifestage",
+      "key": "dcLifestage",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "required": true,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "Yes",
+          "selection": "Yes"
+        },
+        {
+          "label": "No",
+          "selection": "No"
+        },
+        {
+          "label": "Undefined",
+          "selection": "Undefined"
+        }
+      ],
+      "label": "Is calculation successful",
+      "key": "isCalculationSuccessful",
+      "required": true
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "Calc not accessible",
+          "selection": "calcNotAccessible"
+        },
+        {
+          "label": "No figures",
+          "selection": "noFigures"
+        },
+        {
+          "label": "Blocked",
+          "selection": "forbidden"
+        }
+      ],
+      "label": "DB calculation status",
+      "key": "dbCalculationstatus",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "Yes",
+          "selection": "Yes"
+        },
+        {
+          "label": "No",
+          "selection": "No"
+        }
+      ],
+      "label": "Has additional contributions",
+      "key": "hasAdditionalContributions",
+      "allowMultipleValues": false,
+      "required": true
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "Not eligible to start",
+          "selection": "NotEligibleToStart"
+        },
+        {
+          "label": "Eligible to start",
+          "selection": "EligibleToStart"
+        },
+        {
+          "label": "Started retirement application",
+          "selection": "StartedRa"
+        },
+        {
+          "label": "Submitted retirement application",
+          "selection": "SubmittedRa"
+        },
+        {
+          "label": "Retirement case (paper)",
+          "selection": "RetirementCase"
+        },
+        {
+          "label": "Transfer case (paper)",
+          "selection": "TransferCase"
+        },
+        {
+          "label": "Expired retirement application",
+          "selection": "ExpiredRa"
+        },
+        {
+          "label": "Retirement date is out of range",
+          "selection": "RetirementDateOutOfRange"
+        },
+        {
+          "label": "Undefined",
+          "selection": "Undefined"
+        },
+        {
+          "label": "Minimum retirement date out of range",
+          "selection": "MinimumRetirementDateOutOfRange"
+        }
+      ],
+      "label": "Retirement application status",
+      "key": "retirementApplicationStatus",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "Not started TA",
+          "selection": "NotStartedTA"
+        },
+        {
+          "label": "Started TA",
+          "selection": "StartedTA"
+        },
+        {
+          "label": "Can't start TA",
+          "selection": "UnavailableTA"
+        },
+        {
+          "label": "Undefined",
+          "selection": "Undefined"
+        },
+        {
+          "label": "SubmitStarted",
+          "selection": "SubmitStarted"
+        },
+        {
+          "label": "Submitted transfer application",
+          "selection": "SubmittedTa"
+        },
+        {
+          "label": "Outside transfer application",
+          "selection": "OutsideTA"
+        }
+      ],
+      "label": "Transfer application status",
+      "key": "transferApplicationStatus",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Wording flags",
+      "key": "wordingFlags",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Minimum age",
+      "key": "minimumAge",
+      "required": false,
+      "helpText": "ISO 8601 format, e.g. \"55Y\", \"58Y10M\"."
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Maximum age",
+      "key": "maximumAge",
+      "required": false,
+      "helpText": "ISO 8601 format, e.g. \"55Y\", \"58Y10M\"."
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Journey flags",
+      "key": "journeyFlags",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "Yes",
+          "selection": "true"
+        },
+        {
+          "label": "No",
+          "selection": "false"
+        }
+      ],
+      "label": "Is Webchat enabled",
+      "key": "isWebChatEnabled",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Yes",
+          "selection": "true"
+        },
+        {
+          "label": "No",
+          "selection": "false"
+        }
+      ],
+      "label": "Has Protected Quote",
+      "key": "hasProtectedQuote",
+      "required": false,
+      "helpText": "Indicates user has active guaranteed/protective quotes (expired/cancelled quotes will not count).",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Yes",
+          "selection": "true"
+        },
+        {
+          "label": "No",
+          "selection": "false"
+        }
+      ],
+      "label": "Has Had Protected Quotes",
+      "key": "hasHadProtectedQuotes",
+      "required": false,
+      "helpText": "Indicates that user either has guaranteed/protected quotes which are active or had some which are now expired or cancelled.",
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

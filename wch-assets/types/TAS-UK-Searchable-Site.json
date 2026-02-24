@@ -1,0 +1,174 @@
+{
+  "id": "1280621a-b1e0-4b62-8a2a-61912f975fc9",
+  "rev": "18-b246caf258d4419fb59235997f4e8486",
+  "name": "TAS UK Searchable Site",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Client Name (*)",
+      "key": "clientName",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Title (*)",
+      "key": "title",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "maxLength": 8000,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Path (*)",
+      "key": "path",
+      "required": false,
+      "searchKey": "string1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "maxLength": 8000,
+      "displayType": "multiLine",
+      "label": "Description (*)",
+      "key": "description",
+      "required": false,
+      "searchKey": "sortableString2",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Author (*)",
+      "key": "author",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Copyright",
+      "key": "copyright",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayType": "multiLine",
+      "label": "Keywords (*)",
+      "key": "keywords",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "RedirectURL (*)",
+      "key": "redirecturl",
+      "required": false
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "minimum": 3,
+      "maximum": 60,
+      "label": "Redirect Delay (*)",
+      "key": "redirectDelay",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Additional Metadata",
+      "key": "additionalmetadata",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Google Site Verification",
+      "key": "googleSiteVerification",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Bing Site Verification",
+      "key": "bingSiteVerification",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "GATag (Deprecated)",
+      "key": "gatag",
+      "required": false,
+      "helpText": "NOTE: We decided not to use GA Tags after all"
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Content (*)",
+      "key": "content",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "maxLength": 8000,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Created By Name (*)",
+      "key": "createdByName",
+      "required": false,
+      "searchKey": "sortableString1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "maxLength": 8000,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Modified By Name (*)",
+      "key": "modifiedByName",
+      "required": false,
+      "searchKey": "sortableString3",
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "file",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "1c2423b5-0972-4b11-a3f5-ae372aba8e01",
+  "rev": "5-fb55dd515d424df795ab26c2795b5167",
+  "name": "Icon",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "PPU-05-09-23"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Icon key",
+      "key": "iconKey",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayType": "multiLine",
+      "label": "Icon name",
+      "key": "iconName",
+      "required": false,
+      "helpText": "Must be set in case SVG data are not set."
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "label": "Height",
+      "key": "height",
+      "required": false
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "label": "Width",
+      "key": "width",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Color",
+      "key": "color",
+      "required": false,
+      "helpText": "In case SVG data are used, this color in SVG image will be replaced by tenant color."
+    },
+    {
+      "elementType": "toggle",
+      "label": "Use SVG data",
+      "key": "useSvgData",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 10,
+      "displayType": "multiLine",
+      "label": "SVG data",
+      "key": "svgData",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "reference",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

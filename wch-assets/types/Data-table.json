@@ -1,0 +1,178 @@
+{
+  "id": "d6ae8536-1e2c-4b31-838f-40782fba2b1f",
+  "rev": "23-8abbff3ad7bf4b6bbf8b3893cd530bb9",
+  "name": "Data table",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "20231208CAB"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Data table key",
+      "key": "dataTableKey",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Data source URL",
+      "key": "dataSourceUrl",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Data array",
+      "key": "dataArray",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Functional table",
+      "key": "functionalTable",
+      "required": false
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "label": "Page size",
+      "key": "pageSize",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Default ordering column",
+      "key": "defaultOrderingColumn",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Ascending",
+          "selection": "ASC"
+        },
+        {
+          "label": "Descending",
+          "selection": "DESC"
+        }
+      ],
+      "label": "Default ordering order",
+      "key": "defaultOrderingOrder",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Add prefix for label fields",
+      "key": "addPrefixForLabelFields",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Selectable rows",
+      "key": "selectableRows",
+      "required": false,
+      "helpText": "When this is switched on, a radio button will be added to the leftmost column of the table and members will be able to use this to select rows in the table.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "9a2c9565-783d-4478-b598-a4a3ada266f6",
+          "name": "Button clip"
+        },
+        {
+          "id": "697d9605-a740-4db1-8a0b-3d67580651e9",
+          "name": "Button"
+        }
+      ],
+      "label": "Action buttons",
+      "key": "actionButtons",
+      "required": false,
+      "helpText": "This allows us to add buttons or button clips which will appear under the table and can be combined with custom actions to use selected rows from the table and perform tasks or take the user to another place.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Deactivate tenant URL parameter",
+      "key": "tenantUrltoggle",
+      "required": false,
+      "helpText": "Toggle to turn off passing through tenant URL to API,\n\nCreated for Quotes Table and any other table that might need to not have tenant URL,",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Actionable column",
+      "key": "actionableColumn",
+      "required": false,
+      "helpText": "This is to indicate which column in the table should contain action buttons.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Actionable status",
+      "key": "actionableStatus",
+      "required": false,
+      "helpText": "This indicates which value from the \"Actionable column\" property should be used to show the table rows normally. All other statuses will lead to the rows being greyed out.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "06bbce8c-d36d-42cf-8ef3-6fda98fcc0ee",
+        "name": "Action icon"
+      },
+      "label": "Action column customisation (deprecated)",
+      "key": "actionColumnCustomisation",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Action icon",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "7b95d0e2-537a-43df-a6f7-04335783cd26",
+        "name": "Table column"
+      },
+      "label": "Data columns",
+      "key": "dataColumns",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "maximumValues": 7,
+      "fieldLabel": "Data column",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "formattedtext",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

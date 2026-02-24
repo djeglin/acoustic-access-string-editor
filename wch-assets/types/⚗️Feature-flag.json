@@ -1,0 +1,49 @@
+{
+  "id": "7a2c6392-c7ee-41bd-adf8-0d6daf7fb360",
+  "rev": "3-f15ec310e3d94e68ade942782d83ca47",
+  "name": "⚗️Feature flag",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Feature ID",
+      "key": "featureId",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Access conditions",
+      "key": "accessConditions",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Killswitch",
+      "key": "killswitch",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

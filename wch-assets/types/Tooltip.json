@@ -1,0 +1,72 @@
+{
+  "id": "af5f01b6-3240-47e5-8ceb-ac66e4ee98cc",
+  "rev": "11-8c2e292f20894c27bc37b8372596795a",
+  "name": "Tooltip",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231208CAB",
+    "PPU-01-17"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Tooltip key",
+      "key": "tooltipKey",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayType": "multiLine",
+      "label": "Link text",
+      "key": "linkText",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Header text",
+      "key": "headerText",
+      "required": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Content text",
+      "key": "contentText",
+      "required": true
+    },
+    {
+      "elementType": "toggle",
+      "label": "Make inline",
+      "key": "makeInline",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "reference",
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access groups",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

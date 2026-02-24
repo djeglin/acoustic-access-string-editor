@@ -1,0 +1,172 @@
+{
+  "id": "0fb35d97-74db-4981-b1df-be68b4607946",
+  "rev": "15-18a2b888105147b187d724e5a7bd3a6f",
+  "name": "Info tile",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType",
+    "imageElement": ""
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "PPU-05-09-23"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Tile key",
+      "key": "tileKey",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Title",
+      "key": "title",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Data source URL",
+      "key": "dataSourceUrl",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Data",
+      "key": "data",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Icon name",
+      "key": "iconName",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Support60",
+          "selection": "Support60"
+        },
+        {
+          "label": "Support80",
+          "selection": "Support80"
+        },
+        {
+          "label": "Primary",
+          "selection": "Primary"
+        },
+        {
+          "label": "Secondary",
+          "selection": "Secondary"
+        },
+        {
+          "label": "Tertiary",
+          "selection": "Tertiary"
+        },
+        {
+          "label": "None",
+          "selection": "None"
+        },
+        {
+          "label": "White",
+          "selection": "White"
+        }
+      ],
+      "label": "Background color",
+      "key": "backgroundColor",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "White",
+          "selection": "White"
+        },
+        {
+          "label": "Black",
+          "selection": "Black"
+        },
+        {
+          "label": "Primary",
+          "selection": "Primary"
+        }
+      ],
+      "label": "Text Color",
+      "key": "textColor",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "White",
+          "selection": "White"
+        },
+        {
+          "label": "Black",
+          "selection": "Black"
+        },
+        {
+          "label": "Primary",
+          "selection": "Primary"
+        }
+      ],
+      "label": "Icon Color",
+      "key": "iconColor",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "af5f01b6-3240-47e5-8ceb-ac66e4ee98cc",
+          "name": "Tooltip"
+        }
+      ],
+      "label": "Tooltip",
+      "key": "tooltip",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

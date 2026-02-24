@@ -1,0 +1,52 @@
+{
+  "id": "e3a9f7f6-921a-4746-b284-7e1418375499",
+  "rev": "3-96f8069443bd456e9a62e3716e9bdcc8",
+  "name": "Wording flags list",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "reference",
+      "label": "Access Groups for entire list",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Content item",
+      "required": false,
+      "helpText": "Adding Access Groups here will set conditions for the whole list.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "7dcb1fd1-a96f-49df-84fd-0ccf9eb74207",
+        "name": "Key-value"
+      },
+      "label": "Web rule configuration",
+      "key": "webRuleConfiguration",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Web rule",
+      "required": false,
+      "helpText": "For \"Key\" enter the wording flag you want to set up. For \"Value\" enter the web rule that should trigger this wording flag. For Access Groups, add any basic mode access conditions that should apply for this configuration to trigger.",
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

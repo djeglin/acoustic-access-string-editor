@@ -1,0 +1,110 @@
+{
+  "id": "705b2e3e-cb33-40c3-be00-9f3bc5ce9c32",
+  "rev": "9-c38e0e5070254ad8ad6efc8aff296228",
+  "name": "Modal information",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "20231030",
+    "20231208CAB"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Modal information key",
+      "key": "modalInformationKey",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Link text",
+      "key": "linkText",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Header",
+      "key": "header",
+      "required": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Text",
+      "key": "text",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Show in alternate style",
+      "key": "showInAlternateStyle",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Hide close in alternate style",
+      "key": "hideCloseInAlternateStyle",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "6e72afde-034f-44e2-ba74-8eed81e02f11",
+          "name": "Panel"
+        }
+      ],
+      "label": "Panel",
+      "key": "panel",
+      "allowMultipleValues": false,
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "697d9605-a740-4db1-8a0b-3d67580651e9",
+          "name": "Button"
+        }
+      ],
+      "label": "Call to action",
+      "key": "callToAction",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Button",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Content item",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

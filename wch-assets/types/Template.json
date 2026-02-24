@@ -1,0 +1,139 @@
+{
+  "id": "28c41e46-2a3e-4cd1-b458-764b312319ab",
+  "rev": "17-6cf2341397234c419f04a1575fb6b3ba",
+  "name": "Template",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "PPU-01-17"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "maxLength": 8000,
+      "displayType": "multiLine",
+      "label": "Template key",
+      "key": "templateKey",
+      "required": false,
+      "searchKey": "string1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Template name",
+      "key": "templateName",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Email",
+          "selection": "Email"
+        },
+        {
+          "label": "SMS",
+          "selection": "SMS"
+        },
+        {
+          "label": "PDF",
+          "selection": "PDF"
+        }
+      ],
+      "label": "Type",
+      "key": "type",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "From",
+      "key": "from",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "To (optional)",
+      "key": "toOptional",
+      "required": false,
+      "helpText": "Only fill in this field if you want to change the default recipient email address.\nIf you want to use the default (member) recipient, leave this field empty.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Email subject",
+      "key": "emailSubject",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 3,
+      "displayType": "multiLine",
+      "label": "Header",
+      "key": "header",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 3,
+      "displayType": "multiLine",
+      "label": "Footer",
+      "key": "footer",
+      "required": false
+    },
+    {
+      "elementType": "file",
+      "label": "Template file",
+      "key": "templateFile",
+      "required": true
+    },
+    {
+      "elementType": "file",
+      "label": "Universal components",
+      "key": "universalComponents",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Content block list",
+      "key": "contentBlockList",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Data summary list",
+      "key": "dataSummaryList",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

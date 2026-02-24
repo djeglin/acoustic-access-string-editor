@@ -1,0 +1,162 @@
+{
+  "id": "c77dacf6-ce9c-48d4-859c-c0e037319107",
+  "rev": "5-c334d9aac7e546e29a1e90228a0b0f3f",
+  "name": "Dev Push Item",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Client Name (*)",
+      "key": "clientName",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Title (*)",
+      "key": "title",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "maxLength": 8000,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Path (*)",
+      "key": "path",
+      "required": false,
+      "searchKey": "string1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayType": "multiLine",
+      "label": "Description (*)",
+      "key": "description",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Author (*)",
+      "key": "author",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Copyright",
+      "key": "copyright",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayType": "multiLine",
+      "label": "Keywords (*)",
+      "key": "keywords",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "RedirectURL (*)",
+      "key": "redirecturl",
+      "required": false
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "minimum": 3,
+      "maximum": 60,
+      "label": "Redirect Delay (*)",
+      "key": "redirectDelay",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Additional Metadata",
+      "key": "additionalmetadata",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Google Site Verification",
+      "key": "googleSiteVerification",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Bing Site Verification",
+      "key": "bingSiteVerification",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "GATag (Deprecated)",
+      "key": "gatag",
+      "required": false,
+      "helpText": "NOTE: We decided not to use GA Tags after all"
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Content (*)",
+      "key": "content",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Created By Name (*)",
+      "key": "createdByName",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Modified By Name (*)",
+      "key": "modifiedByName",
+      "required": false
+    }
+  ],
+  "icon": "file",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

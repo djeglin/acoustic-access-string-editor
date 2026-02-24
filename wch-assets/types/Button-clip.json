@@ -1,0 +1,62 @@
+{
+  "id": "9a2c9565-783d-4478-b598-a4a3ada266f6",
+  "rev": "12-89fb168285bb482abedf458271e4f2c5",
+  "name": "Button clip",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231030",
+    "20231208CAB",
+    "PPU-01-17"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "697d9605-a740-4db1-8a0b-3d67580651e9",
+          "name": "Button"
+        },
+        {
+          "id": "a2681191-4fb9-43f2-a356-2e10c3036c3a",
+          "name": "Custom form"
+        }
+      ],
+      "label": "Buttons",
+      "key": "buttons",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Button",
+      "required": true
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "file",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

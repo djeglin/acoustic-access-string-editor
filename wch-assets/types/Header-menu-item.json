@@ -1,0 +1,130 @@
+{
+  "id": "49b06072-0eda-44b9-929b-b56de83dd4f5",
+  "rev": "13-ac34ba5885f24066b293a039634111ec",
+  "name": "Header menu item",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "20231208CAB",
+    "PPU-01-17"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Name",
+      "key": "name",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayType": "multiLine",
+      "label": "Link",
+      "key": "link",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "512a5700-f92c-4353-ba8e-943d4f8f609f",
+          "name": "Dialog"
+        }
+      ],
+      "label": "Open dialog",
+      "key": "openDialog",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Left",
+          "selection": "Left"
+        },
+        {
+          "label": "Right",
+          "selection": "Right"
+        },
+        {
+          "label": "Account",
+          "selection": "Account"
+        }
+      ],
+      "label": "Position",
+      "key": "position",
+      "required": false
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "minimum": 0,
+      "label": "Order No",
+      "key": "orderNo",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 5,
+      "displayType": "multiLine",
+      "label": "Related links",
+      "key": "relatedLinks",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Hide active status",
+      "key": "hideActiveStatus",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "2528b9c1-96c2-4176-b699-f43bb7006a21",
+          "name": "Sub menu item"
+        }
+      ],
+      "label": "Sub menu items",
+      "key": "subMenuItems",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Sub menu item",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "file",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

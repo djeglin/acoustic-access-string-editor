@@ -1,0 +1,113 @@
+{
+  "id": "6603ea5a-59ab-4e6f-a733-29d02ebb1b75",
+  "rev": "13-5372340838ea437dad26bab5e316ce1a",
+  "name": "⚗️ Test item",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Title",
+      "key": "title",
+      "placeholder": {
+        "show": true,
+        "text": "Enter a title here"
+      },
+      "required": false,
+      "helpText": "This determines the title of a test item."
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 50,
+      "displayType": "multiLine",
+      "label": "Testing plain text",
+      "key": "testingPlainText",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Text field",
+      "key": "textField",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Text",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "7dcb1fd1-a96f-49df-84fd-0ccf9eb74207",
+        "name": "Key-value"
+      },
+      "label": "example-field",
+      "key": "exampleField",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Web rule",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "category",
+      "label": "Category test",
+      "key": "categoryTest",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Option 1",
+          "selection": "Option 1"
+        },
+        {
+          "label": "Option 2",
+          "selection": "Option 2"
+        }
+      ],
+      "label": "Options test",
+      "key": "optionsTest",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access conditions",
+      "key": "accessConditions",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Content item",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

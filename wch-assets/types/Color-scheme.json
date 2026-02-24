@@ -1,0 +1,49 @@
+{
+  "id": "619841e9-7a6e-448b-b8c0-239a77fdc20d",
+  "rev": "5-f15642da8ac24788beb8ee3ae29d3457",
+  "name": "Color scheme",
+  "classification": "content-type",
+  "kind": [
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "PPU-05-09-23"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayHeight": 10,
+      "displayType": "multiLine",
+      "label": "Colors",
+      "key": "colors",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "reference",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "01f13fbe-34a5-4cda-af7f-2224ddd2221b",
+  "rev": "6-4f625d6ff2d04852800a84241c17e364",
+  "name": "Journey stage indicator",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Max number of journey steps",
+      "key": "maxNumberOfJourneySteps",
+      "required": false
+    },
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "7dcb1fd1-a96f-49df-84fd-0ccf9eb74207",
+        "name": "Key-value"
+      },
+      "label": "Stage",
+      "key": "stage",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Stage",
+      "required": true,
+      "helpText": "\"Key\" must be used to define stage name, value must be used to define maximum number of pages in a stage.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "label": "Step size",
+      "key": "stepSize",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

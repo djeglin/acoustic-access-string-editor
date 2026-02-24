@@ -1,0 +1,37 @@
+{
+  "id": "0bc1c151-7741-48e5-9444-b3759e73506c",
+  "rev": "4-ba2be45a5b6c4f4f867c6d47ac9e52bb",
+  "name": "⚗️Generic test item",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "7169b83e-e84d-45af-9b77-e8695b2b916e",
+        "name": "Query Editor"
+      },
+      "label": "main query",
+      "key": "mainQuery",
+      "required": false,
+      "helpText": "This is a custom query editor.",
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "text",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

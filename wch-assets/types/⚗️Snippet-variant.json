@@ -1,0 +1,53 @@
+{
+  "id": "731e3313-479e-40e1-bb3a-cc20121eb539",
+  "rev": "11-256018c2ac8c4bedaf22d5023823ebb8",
+  "name": "⚗️Snippet variant",
+  "classification": "content-type",
+  "kind": [
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayType": "multiLine",
+      "label": "Variant replacement text",
+      "key": "variantReplacementText",
+      "required": false,
+      "helpText": "Use this to set the value for when certain conditions are met.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access Groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access Group",
+      "required": false,
+      "helpText": "Add references to Access Groups. As long as one of the Access Groups matches (OR logic), then this value will be used instead of the default.",
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "category",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

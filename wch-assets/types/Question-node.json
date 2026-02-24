@@ -1,0 +1,74 @@
+{
+  "id": "9aa8b2b5-5489-49a0-bd34-c7dd54e409f3",
+  "rev": "10-ba159a3bd0674663addb0046b52c0874",
+  "name": "Question node",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "PPU-05-09-23"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "maxLength": 8000,
+      "displayType": "multiLine",
+      "label": "Option text",
+      "key": "optionText",
+      "required": true,
+      "searchKey": "string1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Answer text",
+      "key": "answerText",
+      "required": true
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "9aa8b2b5-5489-49a0-bd34-c7dd54e409f3",
+          "name": "Question node"
+        }
+      ],
+      "label": "Subsequent options",
+      "key": "subsequentOptions",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Subsequent option",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

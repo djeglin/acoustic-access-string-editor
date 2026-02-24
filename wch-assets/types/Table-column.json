@@ -1,0 +1,145 @@
+{
+  "id": "7b95d0e2-537a-43df-a6f7-04335783cd26",
+  "rev": "15-9bbfd15d94154e18bca15c19eb4dc715",
+  "name": "Table column",
+  "classification": "content-type",
+  "kind": [
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "20231208CAB"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Data field",
+      "key": "dataField",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Header",
+      "key": "header",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Text",
+          "selection": "Text"
+        },
+        {
+          "label": "Date",
+          "selection": "Date"
+        },
+        {
+          "label": "Currency",
+          "selection": "Currency"
+        },
+        {
+          "label": "Label",
+          "selection": "Label"
+        }
+      ],
+      "label": "Data format",
+      "key": "dataFormat",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Enable sortability",
+      "key": "enableSortability",
+      "required": false,
+      "helpText": "Enabling this should add an arrow to the column header so that the whole table can be sorted by the values in that column. The arrow should toggle between ascending and descending sorting.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Empty state",
+      "key": "emptyState",
+      "required": false,
+      "helpText": "When a value is returned as empty or null by the data endpoint, the value of this field is displayed in the cell instead.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Annotation",
+          "selection": "annotation"
+        }
+      ],
+      "label": "Value style",
+      "key": "valueStyle",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "697d9605-a740-4db1-8a0b-3d67580651e9",
+          "name": "Button"
+        }
+      ],
+      "label": "Action button",
+      "key": "actionButton",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Bold value",
+      "key": "boldValue",
+      "required": false
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "label": "Width percentage",
+      "key": "widthPercentage",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Left",
+          "selection": "Left"
+        },
+        {
+          "label": "Right",
+          "selection": "Right"
+        },
+        {
+          "label": "Center",
+          "selection": "Center"
+        }
+      ],
+      "label": "Alignment",
+      "key": "alignment",
+      "required": false
+    }
+  ],
+  "icon": "formattedtext",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

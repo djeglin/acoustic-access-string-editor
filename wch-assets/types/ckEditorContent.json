@@ -1,0 +1,30 @@
+{
+  "id": "60c3f757-a636-4120-9ea6-e2be5a07b59b",
+  "rev": "3-8d5a1f2dc37b4adcb86b8629241c198c",
+  "name": "ckEditorContent",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "formattedtext",
+      "label": "Content",
+      "key": "content",
+      "required": true
+    }
+  ],
+  "icon": "category",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

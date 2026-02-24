@@ -1,0 +1,253 @@
+{
+  "id": "ad614405-9c4c-4daf-899e-50520edf872b",
+  "rev": "22-e3c650c6ec9547cb97078a03a84328d5",
+  "name": "Card",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231030",
+    "20231208CAB",
+    "PPU-05-09-23"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Card key",
+      "key": "cardKey",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Data source URL",
+      "key": "dataSourceUrl",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Header",
+      "key": "header",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Icon",
+      "key": "icon",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Background colour",
+      "key": "backgroundColour",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Primary",
+          "selection": "Primary"
+        },
+        {
+          "label": "Secondary",
+          "selection": "Secondary"
+        },
+        {
+          "label": "Tertiary",
+          "selection": "Tertiary"
+        },
+        {
+          "label": "Support60",
+          "selection": "Support60"
+        },
+        {
+          "label": "Support80",
+          "selection": "Support80"
+        },
+        {
+          "label": "None",
+          "selection": "None"
+        },
+        {
+          "label": "White",
+          "selection": "White"
+        }
+      ],
+      "label": "Theme color for background",
+      "key": "themeColorForBackround",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "White",
+          "selection": "White"
+        },
+        {
+          "label": "Black",
+          "selection": "Black"
+        },
+        {
+          "label": "Primary",
+          "selection": "Primary"
+        }
+      ],
+      "label": "Elements Color",
+      "key": "elementsColor",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Caption",
+      "key": "caption",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Caption if data",
+      "key": "captionIfData",
+      "placeholder": {
+        "show": false,
+        "text": ""
+      },
+      "required": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Main content",
+      "key": "mainContent",
+      "required": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Error text",
+      "key": "errorText",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "6e72afde-034f-44e2-ba74-8eed81e02f11",
+          "name": "Panel"
+        }
+      ],
+      "label": "Panel",
+      "key": "panel",
+      "required": false
+    },
+    {
+      "elementType": "image",
+      "label": "Image",
+      "key": "image",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "532fd4da-f4f8-4db6-9c15-6bac87568265",
+          "name": "Chart"
+        },
+        {
+          "id": "6e72afde-034f-44e2-ba74-8eed81e02f11",
+          "name": "Panel"
+        },
+        {
+          "id": "d6ae8536-1e2c-4b31-838f-40782fba2b1f",
+          "name": "Data table"
+        },
+        {
+          "id": "bd3a030e-7edd-41a3-b8f3-da1b9caf05c3",
+          "name": "Resource"
+        },
+        {
+          "id": "a2681191-4fb9-43f2-a356-2e10c3036c3a",
+          "name": "Custom form"
+        }
+      ],
+      "label": "Data element",
+      "key": "chart",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Disable call to action",
+      "key": "disableCallToAction",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "697d9605-a740-4db1-8a0b-3d67580651e9",
+          "name": "Button"
+        }
+      ],
+      "label": "Call to action",
+      "key": "callToAction",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "697d9605-a740-4db1-8a0b-3d67580651e9",
+          "name": "Button"
+        }
+      ],
+      "label": "Call to action if data",
+      "key": "callToActionIfData",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Footer icon",
+      "key": "footerIcon",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "formattedtext",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

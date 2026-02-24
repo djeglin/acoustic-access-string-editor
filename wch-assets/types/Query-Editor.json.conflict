@@ -1,0 +1,39 @@
+{
+  "id": "7169b83e-e84d-45af-9b77-e8695b2b916e",
+  "rev": "6-6bd7c984b4d24c6e8765f68242a9f536",
+  "name": "Query Editor",
+  "classification": "content-type",
+  "kind": [
+    "embedded",
+    "custom-ui"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "A custom query editor with syntax highlighting and autocomplete",
+  "status": "ready",
+  "tags": [
+    "query",
+    "editor"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "804e60b2-af3d-4ecb-bd27-9272cdf518ef"
+      },
+      "label": "Query",
+      "key": "query",
+      "required": true,
+      "helpText": "this is a custom query editor",
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "text",
+  "uiExtensions": {
+    "element": "/query-editor/index.html"
+  }
+}

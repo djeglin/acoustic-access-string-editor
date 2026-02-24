@@ -1,0 +1,91 @@
+{
+  "id": "c57f83a1-712c-44f6-adda-5b74db6dd1b5",
+  "rev": "5-763519d81b6044b39cb98b1edbeb9f5f",
+  "name": "⚗️Test wording flag condition",
+  "classification": "content-type",
+  "kind": [
+    "embedded",
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "IS ONE OF",
+          "selection": "IS ONE OF"
+        },
+        {
+          "label": "IS ALL OF",
+          "selection": "IS ALL OF"
+        },
+        {
+          "label": "IS NONE OF",
+          "selection": "IS NONE OF"
+        }
+      ],
+      "label": "Matching logic",
+      "key": "matchingLogic",
+      "required": true,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "reducedPension.reducedFlexiblePension",
+          "selection": "reducedPension.reducedFlexiblePension"
+        },
+        {
+          "label": "reducedPension.reducedFlexiblePension.halfDependantPension",
+          "selection": "reducedPension.reducedFlexiblePension.halfDependantPension"
+        },
+        {
+          "label": "wording Flag 3",
+          "selection": "wording Flag 3"
+        },
+        {
+          "label": "wording Flag 4",
+          "selection": "wording Flag 4"
+        },
+        {
+          "label": "wording Flag 5",
+          "selection": "wording Flag 5"
+        },
+        {
+          "label": "JurisdictionJersey",
+          "selection": "JurisdictionJersey"
+        },
+        {
+          "label": "JurisdictionGuernsey",
+          "selection": "JurisdictionGuernsey"
+        },
+        {
+          "label": "JurisdictionIsleOfMan",
+          "selection": "JurisdictionIsleOfMan"
+        }
+      ],
+      "label": "Expected wording flags",
+      "key": "expectedWordingFlags",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "required": true,
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

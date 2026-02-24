@@ -1,0 +1,32 @@
+{
+  "id": "a47af09a-9315-4a01-ad30-cd998d341b0b",
+  "rev": "2-cd622332d3d54c2e85e7b9096b3a6861",
+  "name": "Hero video",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {
+    "id": "652c4957-1636-405a-8604-71b22181deda",
+    "path": "/dxdam/65/652c4957-1636-405a-8604-71b22181deda/hero_video_icon_220.png",
+    "url": "/authoring/v1/resources/9a069bfa086cfe1ae7c98e789fef9c88"
+  },
+  "contentThumbnail": {
+    "imageElement": "",
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "oslo",
+    "IBM sample"
+  ],
+  "elements": [
+    {
+      "elementType": "video",
+      "fieldLabel": "Video",
+      "label": "Video",
+      "key": "video"
+    }
+  ]
+}

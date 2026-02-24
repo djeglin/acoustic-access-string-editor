@@ -1,0 +1,35 @@
+{
+  "id": "b77f0bfd-d068-44cc-a41c-fc15a0123c09",
+  "rev": "2-04f346b51d664ca39c81ef6776de42a3",
+  "name": "Contest rules",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "oslo",
+    "IBM sample"
+  ],
+  "elements": [
+    {
+      "elementType": "text",
+      "label": "Title",
+      "key": "title",
+      "placeholder": {
+        "show": true,
+        "text": "Contest rules title"
+      }
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Contest rules",
+      "key": "contestRules",
+      "placeholder": {
+        "show": true,
+        "text": "Explain the rules, conditions, and exclusions for your contest."
+      }
+    }
+  ]
+}

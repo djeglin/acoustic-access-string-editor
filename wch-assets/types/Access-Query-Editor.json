@@ -1,0 +1,24 @@
+{
+  "id": "804e60b2-af3d-4ecb-bd27-9272cdf518ef",
+  "rev": "10-ee61019b85ff445e872cc0bbaf96e02b",
+  "name": "Access Query Editor",
+  "classification": "content-type",
+  "kind": [
+    "embedded",
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [],
+  "icon": "text",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "cabf10bb-6138-489c-af66-e558dac03181",
+  "rev": "2-d888027895cd4fe1bd2f3efa0e490158",
+  "name": "New Copy of Standard Article",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "category",
+      "label": "Category",
+      "key": "category",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "maximumValues": 2,
+      "required": true
+    },
+    {
+      "elementType": "datetime",
+      "fieldType": "date",
+      "label": "publish date",
+      "key": "publishDate",
+      "required": false
+    },
+    {
+      "elementType": "category",
+      "label": "Country",
+      "key": "country",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Article Title",
+      "key": "articleTitle",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "maxLength": 150,
+      "displayHeight": 2,
+      "displayType": "multiLine",
+      "label": "Article Description",
+      "key": "articleDescription",
+      "required": false
+    },
+    {
+      "elementType": "image",
+      "acceptType": [
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "label": "Article Image",
+      "key": "Image",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Image",
+      "required": true
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Article Text",
+      "key": "articleText",
+      "placeholder": {
+        "show": true,
+        "text": "enter article content here"
+      },
+      "allowMultipleValues": false,
+      "required": false
+    },
+    {
+      "elementType": "video",
+      "label": "Optional Video",
+      "key": "optionalVideo",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Video",
+      "required": false
+    }
+  ],
+  "icon": "category",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

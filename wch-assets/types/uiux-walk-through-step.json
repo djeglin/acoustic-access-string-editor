@@ -1,0 +1,106 @@
+{
+  "id": "1f04cf4c-73a3-4a83-82b0-d7022b6f3295",
+  "rev": "10-6ad07d3427884d6b952035566e5e2469",
+  "name": "uiux-walk-through-step",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {
+    "id": "5a17e3d9-97cf-4267-a73e-7e52951642f8",
+    "path": "/dxdam/5a/5a17e3d9-97cf-4267-a73e-7e52951642f8/ui.png",
+    "url": "/authoring/v1/resources/0cf55b39-2814-437d-9376-99749dc284fa?fit=inside%7C220:145"
+  },
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Title",
+      "key": "title",
+      "placeholder": {
+        "show": true,
+        "text": "Title"
+      },
+      "required": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Content",
+      "key": "content",
+      "placeholder": {
+        "show": true,
+        "text": "Content"
+      },
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Element",
+      "key": "element",
+      "placeholder": {
+        "show": true,
+        "text": "Element"
+      },
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Path",
+      "key": "path",
+      "placeholder": {
+        "show": true,
+        "text": "Path"
+      },
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Top",
+          "selection": "top"
+        },
+        {
+          "label": "Bottom",
+          "selection": "bottom"
+        },
+        {
+          "label": "Left",
+          "selection": "left"
+        },
+        {
+          "label": "Right",
+          "selection": "right"
+        }
+      ],
+      "label": "Position",
+      "key": "position",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Hide Next Button",
+      "key": "hideNextButton",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Hide Previous Button",
+      "key": "hidePreviousButton",
+      "required": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

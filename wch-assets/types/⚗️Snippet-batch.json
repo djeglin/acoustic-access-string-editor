@@ -1,0 +1,40 @@
+{
+  "id": "48757b12-42da-422f-9617-dfed87811b44",
+  "rev": "6-91dc9c54b7b74d61b06dd456505f452a",
+  "name": "⚗️Snippet batch",
+  "classification": "content-type",
+  "kind": [
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "731e3313-479e-40e1-bb3a-cc20121eb539",
+        "name": "⚗️Snippet variant"
+      },
+      "label": "Batch of variants",
+      "key": "customVariants",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "⚗️Variant",
+      "required": true,
+      "helpText": "When you have more than 50 in this batch, you can create another batch.",
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "number",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

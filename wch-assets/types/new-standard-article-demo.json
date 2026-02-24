@@ -1,0 +1,34 @@
+{
+  "id": "a80586db-c05f-4060-8535-d053718ece05",
+  "rev": "3-ad92c4ee048d465296ae75ef46667acd",
+  "name": "new standard article demo",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayHeight": 40,
+      "displayType": "multiLine",
+      "label": "my text field",
+      "key": "myTextField",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Text",
+      "required": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

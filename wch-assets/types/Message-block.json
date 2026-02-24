@@ -1,0 +1,55 @@
+{
+  "id": "88bc8d13-a469-4f49-823e-8c06fda159c9",
+  "rev": "4-9c8436af4b7a4444896b98f296609bb5",
+  "name": "Message block",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "cab_101122"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "3582cf7c-b075-43e6-9828-b0847bce1171",
+          "name": "Message"
+        }
+      ],
+      "label": "Messages",
+      "key": "messages",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Message",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

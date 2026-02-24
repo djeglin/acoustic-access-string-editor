@@ -1,0 +1,78 @@
+{
+  "id": "b908332b-4f39-466b-8f5a-3cc3944ca3a8",
+  "rev": "10-ca5e1897f056485993093778183ba168",
+  "name": "Journey question answer",
+  "classification": "content-type",
+  "kind": [
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Answer",
+      "key": "answer",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Answer key",
+      "key": "answerKey",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayType": "multiLine",
+      "label": "Page key",
+      "key": "pageKey",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "6e72afde-034f-44e2-ba74-8eed81e02f11",
+          "name": "Panel"
+        }
+      ],
+      "label": "Description panels",
+      "key": "descriptionPanels",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Description panel",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Content item",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

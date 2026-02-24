@@ -1,0 +1,56 @@
+{
+  "id": "216fa875-ed3b-4f54-947e-b16749561f1b",
+  "rev": "4-a0268dd5c50241dbb081feed6049acd7",
+  "name": "Tabs",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "PPU-12-06"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "6e72afde-034f-44e2-ba74-8eed81e02f11",
+          "name": "Panel"
+        }
+      ],
+      "label": "Panels",
+      "key": "panels",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Panel",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

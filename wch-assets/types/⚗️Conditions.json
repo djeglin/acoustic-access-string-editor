@@ -1,0 +1,89 @@
+{
+  "id": "ca0d3f15-5c63-40a3-9fe5-165dab99022d",
+  "rev": "7-23d31a0223c340f38ddcbc55657d6fad",
+  "name": "⚗️Conditions",
+  "classification": "content-type",
+  "kind": [
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "MUST MATCH AT LEAST ONE CONDITION",
+          "selection": "MUST MATCH AT LEAST ONE CONDITION"
+        },
+        {
+          "label": "MUST MATCH ALL CONDITIONS",
+          "selection": "MUST MATCH ALL CONDITIONS"
+        },
+        {
+          "label": "MUST NOT MATCH ANY CONDITION",
+          "selection": "MUST NOT MATCH ANY CONDITION"
+        }
+      ],
+      "label": "Matching logic",
+      "key": "matchingLogic",
+      "required": true,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "c57f83a1-712c-44f6-adda-5b74db6dd1b5",
+          "name": "⚗️Test wording flag condition"
+        },
+        {
+          "id": "7edd4cd4-ae63-4322-8491-379aa3457016",
+          "name": "⚗️Tenants condition"
+        }
+      ],
+      "label": "Conditions",
+      "key": "conditions",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Condition",
+      "required": true,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "OR",
+          "selection": "OR"
+        },
+        {
+          "label": "AND",
+          "selection": "AND"
+        },
+        {
+          "label": "END",
+          "selection": "END"
+        }
+      ],
+      "label": "Logical operator",
+      "key": "logicalOperator",
+      "required": true,
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "category",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "6992bec6-d841-4743-99b2-a95b7e0fdc35",
+  "rev": "7-9d14d0acd58f4f4fbf58f991325d678f",
+  "name": "⚗️Access rules",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "ca0d3f15-5c63-40a3-9fe5-165dab99022d",
+        "name": "⚗️Conditions"
+      },
+      "label": "Rulesets",
+      "key": "rulesets",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Ruleset",
+      "required": true,
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

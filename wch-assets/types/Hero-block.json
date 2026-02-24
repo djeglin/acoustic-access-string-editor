@@ -1,0 +1,67 @@
+{
+  "id": "7b750c5e-171c-4f81-9c19-1fe6d2faa406",
+  "rev": "6-ad6c9b5a36c1490699d1b17ca54d5b62",
+  "name": "Hero block",
+  "classification": "content-type",
+  "kind": [
+    "standalone",
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "PPU-12-06"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "image",
+      "label": "Hero image",
+      "key": "heroImage",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "5ae09e83-dedf-434b-bfbe-198814d96990",
+          "name": "Content HTML block"
+        }
+      ],
+      "label": "Hero content",
+      "key": "heroContent",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Hero background color",
+      "key": "heroBackgroundColor",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "image",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

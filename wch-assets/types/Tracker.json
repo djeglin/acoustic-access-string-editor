@@ -1,0 +1,89 @@
+{
+  "id": "86308920-4c0e-4aef-a43a-3365ca73633f",
+  "rev": "11-31331dd3d12641acacfce808f4fe7d6b",
+  "name": "Tracker",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231208CAB"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "maxLength": 8000,
+      "displayType": "multiLine",
+      "label": "Key",
+      "key": "key",
+      "required": false,
+      "searchKey": "string1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayType": "multiLine",
+      "label": "Data source URL",
+      "key": "dataSourceUrl",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Journey type",
+      "key": "journeyType",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "label": "Panel list",
+      "key": "panelList",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Content item",
+      "required": false
+    },
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "df76a708-da99-4ba9-9193-441f98524163",
+        "name": "Tracker item"
+      },
+      "label": "Tracker items",
+      "key": "trackerItems",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Tracker item",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

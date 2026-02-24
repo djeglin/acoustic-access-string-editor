@@ -1,0 +1,93 @@
+{
+  "id": "8ccc7b85-ea00-4048-80ca-8e184838a109",
+  "rev": "9-c0cd62cfe56e41f0804e7af2f51f07ca",
+  "name": "Page feed",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "PPU-01-17"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Page feed key",
+      "key": "pageFeedKey",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Header",
+      "key": "header",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Show all items",
+      "key": "showAllItems",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 10,
+      "displayType": "multiLine",
+      "label": "Items",
+      "key": "items",
+      "allowMultipleValues": false,
+      "required": false,
+      "helpText": "URL list one item per line"
+    },
+    {
+      "elementType": "image",
+      "label": "Default item image",
+      "key": "defaultItemImage",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "8b06e6bd-2f3e-4541-a28f-c6dd08bdda4f",
+          "name": "Page card"
+        }
+      ],
+      "label": "Cards",
+      "key": "cards",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Content item",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

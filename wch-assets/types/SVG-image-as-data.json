@@ -1,0 +1,38 @@
+{
+  "id": "0186e67b-d0ab-4231-b3aa-b856ccb95b72",
+  "rev": "3-d268d48e07c348d1a3a0ac2a044b420a",
+  "name": "SVG image as data",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "SVG image key",
+      "key": "svgImageKey",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayHeight": 20,
+      "displayType": "multiLine",
+      "label": "SVG data",
+      "key": "svgData",
+      "required": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

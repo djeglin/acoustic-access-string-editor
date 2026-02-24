@@ -1,0 +1,39 @@
+{
+  "id": "4fcf3943-215a-4e90-b7e0-515cc48b915f",
+  "rev": "3-55ba5307528d410799ee436fc4f9ba83",
+  "name": "Background Config",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "a8d94ec4-7727-4a87-a59f-cb3babfdba25",
+        "name": "Background Config item"
+      },
+      "label": "Background Config item element",
+      "key": "backgroundConfigItemElement",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Custom Element",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

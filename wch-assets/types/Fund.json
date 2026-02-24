@@ -1,0 +1,98 @@
+{
+  "id": "7224d706-5466-4433-9eb9-a44ad5039243",
+  "rev": "9-1b681e30ed394ebe8bfa0017fe2c2fe1",
+  "name": "Fund",
+  "classification": "content-type",
+  "kind": [
+    "standalone",
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "PPU-12-06"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Fund code",
+      "key": "fundCode",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Fund name",
+      "key": "fundName",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "LifeSight Blended Funds",
+          "selection": "LifeSight Blended Funds"
+        },
+        {
+          "label": "LifeSight Purpose Built Funds",
+          "selection": "LifeSight Purpose Built Funds"
+        },
+        {
+          "label": "Equity Funds",
+          "selection": "Equity Funds"
+        },
+        {
+          "label": "Bonds Funds",
+          "selection": "Bonds Funds"
+        },
+        {
+          "label": "Property Funds",
+          "selection": "Property Funds"
+        }
+      ],
+      "label": "Fund group",
+      "key": "fundGroup",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Factsheet URL",
+      "key": "factsheetUrl",
+      "required": false
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "label": "Order No",
+      "key": "orderNo",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "image",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

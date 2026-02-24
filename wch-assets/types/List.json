@@ -1,0 +1,51 @@
+{
+  "id": "9aeeecef-85ce-4d41-a797-1ad27735d0cb",
+  "rev": "2-b14455916ed746e6a31ab79298bc2977",
+  "name": "List",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {
+    "id": "ece1c54c-2a8f-47ee-a222-22a5741a543f",
+    "path": "/dxdam/ec/ece1c54c-2a8f-47ee-a222-22a5741a543f/list_icon_220.png",
+    "url": "/authoring/v1/resources/38fafa9631cbbe54a37595877533a2b5"
+  },
+  "contentThumbnail": {
+    "imageElement": "",
+    "source": "imageElementOrType"
+  },
+  "description": "Use this to create curated lists of content to feature throughout your website. In Oslo we use it to create the Editor's Choice list which show up on the design.",
+  "status": "ready",
+  "tags": [
+    "oslo",
+    "IBM sample"
+  ],
+  "elements": [
+    {
+      "elementType": "text",
+      "fieldLabel": "Text",
+      "label": "List title",
+      "key": "heading",
+      "placeholder": {
+        "show": true,
+        "text": "List title"
+      }
+    },
+    {
+      "elementType": "reference",
+      "fieldLabel": "List item",
+      "label": "List items",
+      "key": "items",
+      "allowMultipleValues": true,
+      "restrictTypes": []
+    },
+    {
+      "elementType": "link",
+      "fieldLabel": "Link",
+      "label": "View all link",
+      "key": "viewAllLink",
+      "helpText": "Give site visitors the option to access more content beyond what is included in this list."
+    }
+  ]
+}

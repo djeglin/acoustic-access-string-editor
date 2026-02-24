@@ -1,0 +1,48 @@
+{
+  "id": "616aacc3-02bb-451a-920e-465be8e78dde",
+  "rev": "3-9ec646608dcf47bfa18e70987564d24e",
+  "name": "Error",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Error key",
+      "key": "errorKey",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Text",
+      "key": "text",
+      "required": true
+    },
+    {
+      "elementType": "reference",
+      "label": "Alternate texts",
+      "key": "alternateTexts",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Error text",
+      "required": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

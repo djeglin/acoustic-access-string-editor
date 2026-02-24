@@ -1,0 +1,69 @@
+{
+  "id": "7edd4cd4-ae63-4322-8491-379aa3457016",
+  "rev": "4-3de13d112a484eb9afd5baa8cd686f90",
+  "name": "⚗️Tenants condition",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "IS ONE OF THESE",
+          "selection": "IS ONE OF THESE"
+        },
+        {
+          "label": "IS NONE OF THESE",
+          "selection": "IS NONE OF THESE"
+        }
+      ],
+      "label": "Matching condition",
+      "key": "matchingCondition",
+      "required": true,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Natwest Dev",
+          "selection": "natwestdev.assure.wtwco.com"
+        },
+        {
+          "label": "Natwest UAT",
+          "selection": "natwestuat.assure.wtwco.com"
+        },
+        {
+          "label": "Natwest PreProd",
+          "selection": "natwesttest.assure.wtwco.com"
+        },
+        {
+          "label": "Natwest Prod",
+          "selection": "natwest.assure.wtwco.com"
+        }
+      ],
+      "label": "Tenant",
+      "key": "tenant",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "required": true,
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

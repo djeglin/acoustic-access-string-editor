@@ -1,0 +1,13 @@
+{
+  "id": "fe4a76ce-e1b9-4be7-8270-c41d2dc8ab25",
+  "rev": "2-16b4e937920a40fea40ada7ad6a4e1fc",
+  "name": "MS Test content type",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "elements": []
+}

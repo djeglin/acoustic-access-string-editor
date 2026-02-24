@@ -1,0 +1,129 @@
+{
+  "id": "6649095a-b5d3-457a-8e10-e500cf43a3f9",
+  "rev": "5-32c666606a54442c9d48b409f50da45a",
+  "name": "⚗️Test access condition",
+  "classification": "content-type",
+  "kind": [
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Is authenticated",
+          "selection": "Is authenticated"
+        },
+        {
+          "label": "Tenants",
+          "selection": "Tenants"
+        },
+        {
+          "label": "Scheme type",
+          "selection": "Scheme type"
+        },
+        {
+          "label": "Member status",
+          "selection": "Member status"
+        },
+        {
+          "label": "Lifestage",
+          "selection": "Lifestage"
+        },
+        {
+          "label": "DC Lifestage",
+          "selection": "DC Lifestage"
+        },
+        {
+          "label": "Is calculation successful",
+          "selection": "Is calculation successful"
+        },
+        {
+          "label": "DB calculation status",
+          "selection": "DB calculation status"
+        },
+        {
+          "label": "Has additional contributions",
+          "selection": "Has additional contributions"
+        },
+        {
+          "label": "Retirement application status",
+          "selection": "Retirement application status"
+        },
+        {
+          "label": "Transfer application status",
+          "selection": "Transfer application status"
+        },
+        {
+          "label": "Wording flags",
+          "selection": "Wording flags"
+        },
+        {
+          "label": "Is WebChat enabled",
+          "selection": "Is WebChat enabled"
+        },
+        {
+          "label": "Has Protected Quote",
+          "selection": "Has Protected Quote"
+        },
+        {
+          "label": "Has Had Protected Quote",
+          "selection": "Has Had Protected Quote"
+        }
+      ],
+      "label": "Property",
+      "key": "property",
+      "required": true,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "IS ONE OR MORE OF",
+          "selection": "IS ONE OR MORE OF"
+        },
+        {
+          "label": "IS ALL OF",
+          "selection": "IS ALL OF"
+        },
+        {
+          "label": "IS NOT ANY OF",
+          "selection": "IS NOT ANY OF"
+        }
+      ],
+      "label": "Matching logic",
+      "key": "matchingLogic",
+      "required": true,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Expected values",
+      "key": "expectedValues",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Value",
+      "required": true,
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

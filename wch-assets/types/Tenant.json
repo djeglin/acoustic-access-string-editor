@@ -1,0 +1,394 @@
+{
+  "id": "ceab4b63-a2df-4bb6-a376-eb0ad8f9b17b",
+  "rev": "64-b4e2787c7ab647f3b2bc1c63fb076de8",
+  "name": "Tenant",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231030",
+    "20231208CAB",
+    "PPU-05-09-23",
+    "PPU-11-29"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "maxLength": 8000,
+      "displayType": "multiLine",
+      "label": "Tenant URL",
+      "key": "tenantUrl",
+      "required": true,
+      "searchKey": "string1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Tenant name",
+      "key": "tenantName",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "maxLength": 8000,
+      "displayType": "multiLine",
+      "label": "Tenant key",
+      "key": "tenantKey",
+      "required": false,
+      "searchKey": "string3",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "DEV",
+          "selection": "dev"
+        },
+        {
+          "label": "UAT",
+          "selection": "uat"
+        },
+        {
+          "label": "PRE_PROD",
+          "selection": "test"
+        },
+        {
+          "label": "PROD",
+          "selection": "prod"
+        }
+      ],
+      "label": "Environment",
+      "key": "environment",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "required": false,
+      "searchKey": "string4",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Header text",
+      "key": "headerText",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Business groups",
+      "key": "businessGroup",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Business group",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Logout URL",
+      "key": "logoutUrl",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Expired session URL",
+      "key": "expiredSessionUrl",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Hide help",
+      "key": "hideHelp",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Hide help buttons",
+      "key": "hideHelpButtons",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Hide unauthorized menu",
+      "key": "hideUnauthorizedMenu",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Hide authorized menu",
+      "key": "hideAuthorizedMenu",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Enable linked records",
+      "key": "enableLinkedRecords",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Show record name",
+      "key": "showRecordName",
+      "required": false,
+      "helpText": "Setting this to ON will show record name irregardless if member has linked-records or none.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Client country ID (SA Direct Routes)",
+      "key": "clientCountryIdSaDirectRoutes",
+      "required": false,
+      "helpText": "Use this to store the client country ID that will be used for the Single Auth direct routes (sign-in and registration), where applicable",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Client country ID (Post SSO Routes)",
+      "key": "clientCountryIdPostSsoRoutes",
+      "required": false,
+      "helpText": "Use this to store the client country ID that will be used for SSO post-registration and post-sign-in. (It is concatenated in the B2C policy and will be needed for the post-registration/sign-in process.)",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Client country ID (Work Email)",
+      "key": "clientCountryIdWorkEmail",
+      "required": false,
+      "helpText": "Use this to store the client country ID that will be used for the Single Auth work email verification sign-up flow.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Client ID (App Registration)",
+      "key": "clientIdAppRegistration",
+      "required": false,
+      "helpText": "Use this to store the client ID that will be used to connect to Single Auth for a specific tenant.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Outbound SSO URL",
+      "key": "outboundSsoUrl",
+      "required": false,
+      "helpText": "Use this to store the outbound SSO URL that will be used to redirect the member from Assure to ePA for features that are not yet available in Assure.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Client Country ID (Silent Registration)",
+      "key": "clientCountryIdSilentRegistration",
+      "required": false,
+      "helpText": "Use this to store the client country ID that will be used for the Single Auth silent registration flow.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Client Country ID (Member Onboarding)",
+      "key": "clientCountryIdMemberOnboarding",
+      "required": false,
+      "helpText": "Use this to store the client country ID that will be used for the Single Auth Member Onboarding registration flow.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Client Country ID (Magic Link Registration)",
+      "key": "clientCountryIdMagicLinkRegistration",
+      "required": false,
+      "helpText": "Use this to store the client country ID that will be used for the Single Auth Magic Link registration flow",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Do not register all related member data in Single Auth",
+      "key": "blockSaRelatedMemberDataRegistration",
+      "required": false,
+      "helpText": "Use this to block registration of all related member data in Single Auth.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Block single-auth welcome email",
+      "key": "blockSingleAuthWelcomeEmail",
+      "required": false,
+      "helpText": "Switching this on stops the email from being sent to members to confirm successful set-up of their account through single auth. (This was put in place to block the email for clients like LIF who have issues with the email branding and would rather it not be sent.)",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Increased accessibility",
+      "key": "increasedAccessibility",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Additional libraries",
+      "key": "additionalLibraries",
+      "required": false
+    },
+    {
+      "elementType": "image",
+      "label": "Tenant logo",
+      "key": "tenantLogo",
+      "required": false
+    },
+    {
+      "elementType": "image",
+      "label": "Mobile logo",
+      "key": "mobileLogo",
+      "required": false
+    },
+    {
+      "elementType": "file",
+      "label": "Tab icon",
+      "key": "tabIcon",
+      "required": false
+    },
+    {
+      "elementType": "image",
+      "label": "White logo",
+      "key": "whiteLogo",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 7,
+      "maxLength": 7,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "displayWidth": 7,
+      "label": "Primary color",
+      "key": "primaryColor",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 7,
+      "maxLength": 7,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "displayWidth": 7,
+      "label": "Secondary color",
+      "key": "secondaryColor",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 7,
+      "maxLength": 7,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "displayWidth": 7,
+      "label": "Tertiary color",
+      "key": "tertiaryColor",
+      "required": true
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "minimum": 0,
+      "label": "Pre-retirement age period",
+      "key": "preRetiremetAgePeriod",
+      "required": true
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "minimum": 0,
+      "label": "Newly retired range",
+      "key": "newlyRetiredRange",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Realm",
+      "key": "realm",
+      "required": true
+    },
+    {
+      "elementType": "reference",
+      "label": "Web rule wording flag",
+      "key": "webRuleWordingFlag",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "e3a9f7f6-921a-4746-b284-7e1418375499",
+          "name": "Wording flags list"
+        }
+      ],
+      "label": "CMS-configured wording flags",
+      "key": "cmsConfiguredWordingFlags",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Content item",
+      "required": false,
+      "helpText": "Use this to add one or more lists of wording flags controlled within the CMS. These wording flags will be in addition to any that are coded in the API.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "image",
+      "label": "Footer logo",
+      "key": "footerLogo",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "cce0fee2-2ec9-4427-997f-0029623f557a",
+          "name": "Link Panel"
+        }
+      ],
+      "label": "Footer",
+      "key": "footer",
+      "required": false
+    }
+  ],
+  "icon": "reference",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

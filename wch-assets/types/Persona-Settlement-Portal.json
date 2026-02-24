@@ -1,0 +1,50 @@
+{
+  "id": "f626d85c-c8c7-483b-9e3c-36d16969951a",
+  "rev": "4-cc507739b6884fc6bc7b250db4f6c214",
+  "name": "Persona Settlement Portal",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "NRES-76310",
+    "PPU-05-09-23",
+    "PPU-05-23",
+    "PPU-11-29"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "Yes",
+          "selection": "Yes"
+        },
+        {
+          "label": "No",
+          "selection": "No"
+        }
+      ],
+      "label": "Is authenticated",
+      "key": "isAuthenticated",
+      "required": true
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

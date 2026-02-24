@@ -1,0 +1,80 @@
+{
+  "id": "92712f55-65b3-4124-b869-32dccd0c3180",
+  "rev": "9-8e2aca7ab6d74a788dd66130d8fbbdaa",
+  "name": "Timeline",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "20231208CAB"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "maxLength": 8000,
+      "displayType": "multiLine",
+      "label": "Key",
+      "key": "key",
+      "required": false,
+      "searchKey": "string1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Simplified version",
+      "key": "simplifiedVersion",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayType": "multiLine",
+      "label": "Data source URL",
+      "key": "dataSourceUrl",
+      "required": false
+    },
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "f820ec29-c292-4f49-8075-06effa7bea3d",
+        "name": "Timeline item"
+      },
+      "label": "Timeline items",
+      "key": "timelineItems",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Timeline item",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

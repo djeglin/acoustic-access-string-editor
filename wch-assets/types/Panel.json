@@ -1,0 +1,122 @@
+{
+  "id": "6e72afde-034f-44e2-ba74-8eed81e02f11",
+  "rev": "26-3169c975a3a64facaa052ffbf4cfb8fa",
+  "name": "Panel",
+  "classification": "content-type",
+  "kind": [
+    "embedded",
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType",
+    "imageElement": ""
+  },
+  "description": "Panel description test",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "20231030",
+    "20231208CAB",
+    "PPU-01-17",
+    "PPU-05-09-23"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Panel key",
+      "key": "panelKey",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Header",
+      "key": "header",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "50/50",
+          "selection": "50/50"
+        },
+        {
+          "label": "80/20",
+          "selection": "80/20"
+        },
+        {
+          "label": "45/10/45",
+          "selection": "45/10/45"
+        },
+        {
+          "label": "66/33",
+          "selection": "66/33"
+        },
+        {
+          "label": "20/80",
+          "selection": "20/80"
+        },
+        {
+          "label": "100",
+          "selection": "100"
+        },
+        {
+          "label": "33/33/33",
+          "selection": "33/33/33"
+        }
+      ],
+      "label": "Layout",
+      "key": "layout",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Early mobile layout",
+      "key": "earlyMobileLayout",
+      "required": false
+    },
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "be1da9db-0c00-4563-a3da-fc50b57da225",
+        "name": "Panel column"
+      },
+      "label": "Columns",
+      "key": "columns",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Column",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Reverse stacking",
+      "key": "reverseStacking",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "file",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "51052e2e-26de-4b50-a051-53694bbdcb94",
+  "rev": "3-635b47d95ece4a7b8a8a75ed4ec386fb",
+  "name": "WebHookTestContentType",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "tag1",
+    "tag2"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Some Header",
+      "key": "someHeader",
+      "required": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

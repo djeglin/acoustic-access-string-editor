@@ -1,0 +1,72 @@
+{
+  "id": "57b0c3f0-8af4-4fd0-8633-62e94b443963",
+  "rev": "5-5461a99c2a594a1389629ba32a507ff7",
+  "name": "uiux-walk-through",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {
+    "id": "5a17e3d9-97cf-4267-a73e-7e52951642f8",
+    "path": "/dxdam/5a/5a17e3d9-97cf-4267-a73e-7e52951642f8/ui.png",
+    "url": "/authoring/v1/resources/0cf55b39-2814-437d-9376-99749dc284fa?fit=inside%7C220:145"
+  },
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Id",
+      "key": "id",
+      "placeholder": {
+        "show": true,
+        "text": "Id"
+      },
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Name",
+      "key": "name",
+      "placeholder": {
+        "show": true,
+        "text": "name"
+      },
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Path",
+      "key": "path",
+      "placeholder": {
+        "show": true,
+        "text": "path"
+      },
+      "required": true
+    },
+    {
+      "elementType": "reference",
+      "label": "Steps",
+      "key": "steps",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Content item",
+      "required": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

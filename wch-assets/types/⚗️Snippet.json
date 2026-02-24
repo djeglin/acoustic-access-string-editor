@@ -1,0 +1,86 @@
+{
+  "id": "d65f5e96-822d-4e35-8cd3-5ff208f1943f",
+  "rev": "17-6f606804d29e49fdad874195dcab5f56",
+  "name": "⚗️Snippet",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Snippet key",
+      "key": "snippetKey",
+      "required": true,
+      "helpText": "This can be used with the [[label:key]] syntax to retrieve any of the values created, depending on the conditions and the user's access key.\n\nYou can use this syntax inline.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "toggle",
+      "statement": "Display a default value when no matching variants?",
+      "label": "Use default",
+      "key": "useDefault",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Default replacement text",
+      "key": "defaultReplacementText",
+      "required": false,
+      "helpText": "You can leave this blank if needed, as some scenarios dictate that we do not want to display anything by default but only under certain conditions.\n\nThis is the value that will be retrieved if no other value has conditions matching the user's access key.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "731e3313-479e-40e1-bb3a-cc20121eb539",
+        "name": "⚗️Snippet variant"
+      },
+      "label": "Custom variants (1-50)",
+      "key": "customVariants01",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "⚗️Variant",
+      "required": false,
+      "helpText": "When adding Access Groups, please make sure the conditions are mutually exclusive. Each custom value should have a set of conditions that do not overlap with other custom values listed, so it's clear to the application which one needs to be retrieved.\n\nYou can add up to 50 references here (based on Acoustic's limits). If you need more please use the next Custom variants field.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "731e3313-479e-40e1-bb3a-cc20121eb539",
+        "name": "⚗️Snippet variant"
+      },
+      "label": "Custom variants (51-100)",
+      "key": "customVariants02",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "⚗️Variant",
+      "required": false,
+      "helpText": "When adding Access Groups, please make sure the conditions are mutually exclusive. Each custom value should have a set of conditions that do not overlap with other custom values listed, so it's clear to the application which one needs to be retrieved.\n\nYou can add up to 50 more references here (based on Acoustic's limits).",
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "category",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

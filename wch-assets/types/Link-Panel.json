@@ -1,0 +1,84 @@
+{
+  "id": "cce0fee2-2ec9-4427-997f-0029623f557a",
+  "rev": "15-807a8ece8c93489689e3f5a7e4fa1271",
+  "name": "Link Panel",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "maxLength": 8000,
+      "displayType": "multiLine",
+      "label": "Link panel key",
+      "key": "linkPanelKey",
+      "required": false,
+      "searchKey": "string1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Default header label",
+      "key": "defaultHeaderLabel",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "2b953a0b-78cf-400e-84e0-d3da20a839be",
+          "name": "Label"
+        }
+      ],
+      "label": "Tenant specific header labels",
+      "key": "panelHeaderLabel",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "0577ff78-8bee-46e5-b1df-dd9ffc175a87",
+          "name": "Link list"
+        }
+      ],
+      "label": "Link lists",
+      "key": "linkGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Link list",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

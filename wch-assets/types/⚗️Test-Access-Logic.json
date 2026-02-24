@@ -1,0 +1,70 @@
+{
+  "id": "82b33f0b-2aed-46ec-98fc-57439e01e98d",
+  "rev": "11-c85178b2bc9244c881d9fd331ac9728d",
+  "name": "⚗️Test Access Logic",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "c57f83a1-712c-44f6-adda-5b74db6dd1b5",
+          "name": "⚗️Test wording flag condition"
+        }
+      ],
+      "label": "Conditions",
+      "key": "conditions2",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Condition",
+      "required": true,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "c57f83a1-712c-44f6-adda-5b74db6dd1b5",
+        "name": "⚗️Test wording flag condition"
+      },
+      "label": "Wording flags",
+      "key": "wordingFlags",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Wording flag condition",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "6649095a-b5d3-457a-8e10-e500cf43a3f9",
+        "name": "⚗️Test access condition"
+      },
+      "label": "Conditions",
+      "key": "conditions",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Condition",
+      "required": true,
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

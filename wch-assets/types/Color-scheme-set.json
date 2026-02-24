@@ -1,0 +1,40 @@
+{
+  "id": "10371d84-8a86-4f37-bc62-e26920ac760d",
+  "rev": "6-6d49ef92662b49dc88fb1c0279d80e8d",
+  "name": "Color scheme set",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "PPU-05-09-23"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "619841e9-7a6e-448b-b8c0-239a77fdc20d",
+        "name": "Color scheme"
+      },
+      "label": "Color schemes",
+      "key": "colorSchemes",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Color scheme",
+      "required": false
+    }
+  ],
+  "icon": "reference",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

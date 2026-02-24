@@ -1,0 +1,26 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: transparent;
+  color: #333;
+  line-height: 1.5;
+}
+
+#root {
+  height: 100%;
+}
+
+/* Remove default Monaco loading styles */
+.monaco-editor-background {
+  background: transparent !important;
+}

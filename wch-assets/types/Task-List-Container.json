@@ -1,0 +1,132 @@
+{
+  "id": "5569568e-72c8-497c-a390-c1d11b18c152",
+  "rev": "8-f6175fe74dbd4f4a8686ae1868a88470",
+  "name": "Task List Container",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Key",
+      "key": "key",
+      "required": false,
+      "helpText": "Allows use of container for notifications bell (if set to navTaskContainer)."
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Caption",
+      "key": "caption",
+      "required": true,
+      "helpText": "Displays as header in main panel and caption in notifications bell"
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "label": "Task limit",
+      "key": "taskLimit",
+      "required": true,
+      "helpText": "Determines how many tasks to show regardless of status."
+    },
+    {
+      "elementType": "toggle",
+      "label": "Auto limit items",
+      "key": "autoLimitVisibleItems",
+      "required": false,
+      "helpText": "Toggles an automatic limit on the number of task items shown in the task list container, depending on space constraints (applies to task lists in cards).",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "4ad1c121-1f88-4298-af27-cb07d491ff74",
+          "name": "Task List Item"
+        }
+      ],
+      "label": "Tasks",
+      "key": "tasks",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Task",
+      "required": true,
+      "helpText": "Determines the relevant tasks in the list that this container represents, in order of priority."
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Task icon if to do",
+      "key": "taskIconIfToDo",
+      "placeholder": {
+        "show": false,
+        "text": ""
+      },
+      "required": true,
+      "helpText": "Use a key for an icon from the Eva repo here to show next to tasks that the member still needs need to complete: https://akveo.github.io/eva-icons/#/",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Task icon if done",
+      "key": "taskIconIfDone",
+      "required": true,
+      "helpText": "Use a key for an icon from the Eva repo here, to show when a task in the main panel is done or when all tasks in the notification bell are complete: https://akveo.github.io/eva-icons/#/",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Caption if zero",
+      "key": "captionIfZero",
+      "required": false,
+      "helpText": "Determines message notifications bell panel when all tasks complete."
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Icon if Zero",
+      "key": "iconIfZero",
+      "required": false,
+      "helpText": "Icon to show if tasks are zero",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access Groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access Group",
+      "required": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

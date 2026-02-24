@@ -1,0 +1,91 @@
+{
+  "id": "f7258980-b626-4c4d-bc4d-06254e76ef3c",
+  "rev": "7-ca977a0dee5c46bb921ecaed1cce4442",
+  "name": "Resource list",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "PPU-01-31",
+    "PPU-02-21"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Resource list key",
+      "key": "resourceListKey",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Header",
+      "key": "header",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Icon",
+          "selection": "Icon"
+        },
+        {
+          "label": "Image",
+          "selection": "Image"
+        },
+        {
+          "label": "Video",
+          "selection": "Video"
+        }
+      ],
+      "label": "Display type",
+      "key": "displayType",
+      "required": true
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "bd3a030e-7edd-41a3-b8f3-da1b9caf05c3",
+          "name": "Resource"
+        }
+      ],
+      "label": "Resources",
+      "key": "resources",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Resource",
+      "required": true
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "file",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

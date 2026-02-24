@@ -1,0 +1,81 @@
+{
+  "id": "2b953a0b-78cf-400e-84e0-d3da20a839be",
+  "rev": "22-f15cc4fbcb5d44aaaeffc2163f39dd12",
+  "name": "Label",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType",
+    "imageElement": ""
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231208CAB"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Link target",
+      "key": "linkTarget",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "maxLength": 50,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Label key",
+      "key": "labelKey",
+      "required": true,
+      "searchKey": "string3",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "maxLength": 1024,
+      "displayHeight": 3,
+      "displayType": "multiLine",
+      "label": "Label text",
+      "key": "labelText",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Application level label",
+      "key": "applicationLevelLabel",
+      "required": false,
+      "searchKey": "boolean1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group ",
+      "required": false
+    }
+  ],
+  "icon": "formattedtext",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

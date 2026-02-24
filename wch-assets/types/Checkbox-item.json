@@ -1,0 +1,67 @@
+{
+  "id": "6b94667c-6ee7-4ba5-bc6f-139310fb51f9",
+  "rev": "6-c1cb586f3de94712a7a2bc98bbea6559",
+  "name": "Checkbox item",
+  "classification": "content-type",
+  "kind": [
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "PPU-05-09-23"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Checkbox key",
+      "key": "checkboxKey",
+      "required": true
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Checkbox text",
+      "key": "checkboxText",
+      "required": true
+    },
+    {
+      "elementType": "toggle",
+      "label": "Default state",
+      "key": "defaultState",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Is mandatory",
+      "key": "isMandatory",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

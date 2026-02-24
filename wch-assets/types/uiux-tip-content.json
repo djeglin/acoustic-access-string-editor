@@ -1,0 +1,47 @@
+{
+  "id": "29a4918f-e043-43cc-be5b-21b19d93c9d8",
+  "rev": "5-fb90e5bc56064a59ab882373f0e28598",
+  "name": "uiux-tip-content",
+  "classification": "content-type",
+  "kind": [
+    "embedded",
+    "standalone"
+  ],
+  "thumbnail": {
+    "id": "5a17e3d9-97cf-4267-a73e-7e52951642f8",
+    "path": "/dxdam/5a/5a17e3d9-97cf-4267-a73e-7e52951642f8/ui.png",
+    "url": "/authoring/v1/resources/0cf55b39-2814-437d-9376-99749dc284fa?fit=inside%7C220:145"
+  },
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayType": "multiLine",
+      "label": "Title",
+      "key": "title",
+      "placeholder": {
+        "show": true,
+        "text": "Title"
+      },
+      "required": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Value",
+      "key": "value",
+      "required": true
+    }
+  ],
+  "icon": "formattedtext",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

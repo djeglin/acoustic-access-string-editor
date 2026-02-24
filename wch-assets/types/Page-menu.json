@@ -1,0 +1,37 @@
+{
+  "id": "c9f9c30d-4786-430c-a485-cd5cc1ac4ee8",
+  "rev": "3-def290c9807e4a62a8a7cf60c239f070",
+  "name": "Page menu",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "group",
+      "typeRef": {
+        "id": "7dcb1fd1-a96f-49df-84fd-0ccf9eb74207",
+        "name": "Key-value"
+      },
+      "label": "Page menu item",
+      "key": "pageMenuItem",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Page menu item",
+      "required": true
+    }
+  ],
+  "icon": "file",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

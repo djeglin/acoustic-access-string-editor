@@ -1,0 +1,32 @@
+{
+  "id": "f9e2e592-81be-4513-86a3-9abd4d869d6e",
+  "rev": "2-fe896567e1bc4a05a9c952488b77a8a9",
+  "name": "Search results",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "description": "IBM provided sample of a search results page. A list of suggested articles is displayed when there are no results.",
+  "status": "ready",
+  "tags": [
+    "oslo",
+    "IBM sample"
+  ],
+  "elements": [
+    {
+      "elementType": "reference",
+      "label": "Suggested articles",
+      "key": "suggestedArticles",
+      "restrictTypes": [
+        {
+          "id": "84c0e928-6585-4d34-ba02-5ed1b2e4c21c",
+          "name": "Dynamic list"
+        },
+        {
+          "id": "9aeeecef-85ce-4d41-a797-1ad27735d0cb",
+          "name": "List"
+        }
+      ]
+    }
+  ]
+}

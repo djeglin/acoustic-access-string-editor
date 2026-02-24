@@ -1,0 +1,74 @@
+{
+  "id": "f820ec29-c292-4f49-8075-06effa7bea3d",
+  "rev": "8-c5b20b6c153e4aaeb5d427733468d6d2",
+  "name": "Timeline item",
+  "classification": "content-type",
+  "kind": [
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "20231208CAB"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Completed",
+          "selection": "Completed"
+        },
+        {
+          "label": "Current",
+          "selection": "Current"
+        },
+        {
+          "label": "Future",
+          "selection": "Future"
+        }
+      ],
+      "label": "Status",
+      "key": "status",
+      "required": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Header",
+      "key": "header",
+      "required": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Description",
+      "key": "description",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "category",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "4ad1c121-1f88-4298-af27-cb07d491ff74",
+  "rev": "3-2849fc8e7a5f4ea7a1226ed60817ba41",
+  "name": "Task List Item",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Task ID",
+      "key": "taskId",
+      "required": true,
+      "helpText": "This maps to the event property provided by the ePA table."
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Task text",
+      "key": "taskText",
+      "required": true,
+      "helpText": "Displays the default text for the task when ePA."
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Task text if to review",
+      "key": "taskTextIfToReview",
+      "required": false,
+      "helpText": "Displays the text for the task when ePA returns it with a \"REVIEW\" status."
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Task text if complete",
+      "key": "taskTextIfComplete",
+      "required": false,
+      "helpText": "Displays the text for the task when ePA returns it with a \"COMPLETE\" status."
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Task destination",
+      "key": "taskDestination",
+      "required": true,
+      "helpText": "Determines where the task should go when clicked."
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access Groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access Group",
+      "required": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

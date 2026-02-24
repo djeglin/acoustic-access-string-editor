@@ -1,0 +1,99 @@
+{
+  "id": "690d44a0-7459-4fc6-b03b-0f183601d896",
+  "rev": "6-2d0aedfc89814ed997bab5d81df0a424",
+  "name": "uiux-help-page",
+  "classification": "content-type",
+  "kind": [
+    "embedded",
+    "page",
+    "standalone"
+  ],
+  "thumbnail": {
+    "id": "5a17e3d9-97cf-4267-a73e-7e52951642f8",
+    "path": "/dxdam/5a/5a17e3d9-97cf-4267-a73e-7e52951642f8/ui.png",
+    "url": "/authoring/v1/resources/0cf55b39-2814-437d-9376-99749dc284fa?fit=inside%7C220:145"
+  },
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "maxLength": 8000,
+      "displayType": "multiLine",
+      "label": "Id",
+      "key": "id",
+      "placeholder": {
+        "show": true,
+        "text": "Id"
+      },
+      "required": true,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Name",
+      "key": "name",
+      "placeholder": {
+        "show": true,
+        "text": "Name"
+      },
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayType": "multiLine",
+      "label": "Title",
+      "key": "title",
+      "placeholder": {
+        "show": true,
+        "text": "Page Title"
+      },
+      "allowMultipleValues": false,
+      "required": true
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Page",
+          "selection": "Page"
+        },
+        {
+          "label": "Sub Page",
+          "selection": "Sub Page"
+        },
+        {
+          "label": "Collection",
+          "selection": "Collection"
+        }
+      ],
+      "label": "Type",
+      "key": "type",
+      "required": true
+    },
+    {
+      "elementType": "reference",
+      "label": "Content",
+      "key": "content",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Content Items",
+      "required": false
+    }
+  ],
+  "icon": "category",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

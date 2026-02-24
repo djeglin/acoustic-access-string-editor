@@ -1,0 +1,54 @@
+{
+  "id": "8b06e6bd-2f3e-4541-a28f-c6dd08bdda4f",
+  "rev": "4-4f539c87da6044a9b35e3535a10f2273",
+  "name": "Page card",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "image",
+      "label": "Image",
+      "key": "image",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Title",
+      "key": "title",
+      "required": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Description",
+      "key": "description",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "697d9605-a740-4db1-8a0b-3d67580651e9",
+          "name": "Button"
+        }
+      ],
+      "label": "Call to action",
+      "key": "callToAction",
+      "required": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

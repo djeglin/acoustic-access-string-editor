@@ -1,0 +1,37 @@
+{
+  "id": "96ff3a72-c8d4-4c22-82ba-453133bd76e9",
+  "rev": "3-7fe9d0b0aedd41cdbb71b54236262939",
+  "name": "Article Title",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayHeight": 1,
+      "displayType": "singleLine",
+      "label": "Article Title",
+      "key": "articleTitle",
+      "placeholder": {
+        "show": true,
+        "text": "Enter title here"
+      },
+      "allowMultipleValues": false,
+      "required": true
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

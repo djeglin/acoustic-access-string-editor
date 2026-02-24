@@ -1,0 +1,13 @@
+{
+  "id": "ceef3c77-634c-410c-af2e-eed3e9b47d30",
+  "rev": "2-7de9c387cf3a4dd68b911204e532c550",
+  "name": "Test Editor",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "elements": []
+}

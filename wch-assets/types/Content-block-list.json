@@ -1,0 +1,60 @@
+{
+  "id": "59f1240b-41f1-4079-b176-ac8d4600efce",
+  "rev": "3-33694c5cd43241b5b9bb62fd9a9a30ad",
+  "name": "Content block list",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Header",
+      "key": "header",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "5ae09e83-dedf-434b-bfbe-198814d96990",
+          "name": "Content HTML block"
+        }
+      ],
+      "label": "Items",
+      "key": "items",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "List item",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

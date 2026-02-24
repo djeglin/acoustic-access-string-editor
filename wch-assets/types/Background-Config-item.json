@@ -1,0 +1,180 @@
+{
+  "id": "a8d94ec4-7727-4a87-a59f-cb3babfdba25",
+  "rev": "10-99f8b1b1cbda4440bf80a604b9998c1e",
+  "name": "Background Config item",
+  "classification": "content-type",
+  "kind": [
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Color Separator ID",
+      "key": "colorSeparatorId",
+      "placeholder": {
+        "show": true,
+        "text": "Panel keys"
+      },
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "White",
+          "selection": "White"
+        },
+        {
+          "label": "Primary",
+          "selection": "Primary"
+        },
+        {
+          "label": "Secondary",
+          "selection": "Secondary"
+        },
+        {
+          "label": "SecondaryDark",
+          "selection": "SecondaryDark"
+        },
+        {
+          "label": "Tertiary",
+          "selection": "Tertiary"
+        },
+        {
+          "label": "TertiaryDark",
+          "selection": "TertiaryDark"
+        },
+        {
+          "label": "Support60",
+          "selection": "Support60"
+        },
+        {
+          "label": "Support60Dark",
+          "selection": "Support60Dark"
+        },
+        {
+          "label": "Support80",
+          "selection": "Support80"
+        },
+        {
+          "label": "Support80Dark",
+          "selection": "Support80Dark"
+        }
+      ],
+      "label": "Theme Background Color Top",
+      "key": "themeBackgroundColorTop",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Background color top",
+      "key": "backgroundColorTop",
+      "placeholder": {
+        "show": true,
+        "text": "Hexcode"
+      },
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "White",
+          "selection": "White"
+        },
+        {
+          "label": "Primary",
+          "selection": "Primary"
+        },
+        {
+          "label": "Secondary",
+          "selection": "Secondary"
+        },
+        {
+          "label": "SecondaryDark",
+          "selection": "SecondaryDark"
+        },
+        {
+          "label": "Tertiary",
+          "selection": "Tertiary"
+        },
+        {
+          "label": "TertiaryDark",
+          "selection": "TertiaryDark"
+        },
+        {
+          "label": "Support60",
+          "selection": "Support60"
+        },
+        {
+          "label": "Support60Dark",
+          "selection": "Support60Dark"
+        },
+        {
+          "label": "Support80",
+          "selection": "Support80"
+        },
+        {
+          "label": "Support80Dark",
+          "selection": "Support80Dark"
+        }
+      ],
+      "label": "Theme Background Color Base",
+      "key": "themeBackgroundColorBase",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Background Color Base",
+      "key": "backgroundColorBase",
+      "placeholder": {
+        "show": true,
+        "text": "Hexcode"
+      },
+      "required": false,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false,
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

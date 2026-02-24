@@ -1,0 +1,79 @@
+{
+  "id": "6ba7d0eb-d5b8-4571-9a44-3634979264fa",
+  "rev": "3-1c1129bbbced4b0d8870c1f4c41b3448",
+  "name": "Persona (Settlement Portal)",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "20231208CAB",
+    "NRES-76310",
+    "PPU-05-09-23",
+    "PPU-05-23",
+    "PPU-11-29"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Any",
+          "selection": "Any"
+        },
+        {
+          "label": "Yes",
+          "selection": "Yes"
+        },
+        {
+          "label": "No",
+          "selection": "No"
+        }
+      ],
+      "label": "Is authenticated",
+      "key": "isAuthenticated",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "displayHeight": 3,
+      "displayType": "multiLine",
+      "label": "Tenants",
+      "key": "tenants",
+      "placeholder": {
+        "show": false,
+        "text": ""
+      },
+      "required": true,
+      "helpText": "Separator in case of multiple items is \";\"."
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Wording flags",
+      "key": "wordingFlags",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Journey flags",
+      "key": "journeyFlags",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

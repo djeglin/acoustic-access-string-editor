@@ -1,0 +1,174 @@
+{
+  "id": "532fd4da-f4f8-4db6-9c15-6bac87568265",
+  "rev": "14-0b098a40fe2f4ffe9efa1c8326adce2e",
+  "name": "Chart",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "PPU-05-09-23"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Chart key",
+      "key": "chartKey",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "minLength": 0,
+      "displayType": "multiLine",
+      "label": "Data source URL",
+      "key": "dataSourceUrl",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Column",
+          "selection": "Column"
+        },
+        {
+          "label": "Doughnut",
+          "selection": "Doughnut"
+        },
+        {
+          "label": "Area",
+          "selection": "Area"
+        }
+      ],
+      "label": "Type",
+      "key": "type",
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Header",
+      "key": "header",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "L",
+          "selection": "L"
+        },
+        {
+          "label": "M",
+          "selection": "M"
+        },
+        {
+          "label": "S",
+          "selection": "S"
+        }
+      ],
+      "label": "Size",
+      "key": "size",
+      "required": false
+    },
+    {
+      "elementType": "number",
+      "fieldType": "decimal",
+      "minimum": 0,
+      "maximum": 3,
+      "label": "Height / width ratio",
+      "key": "heightWidthRatio",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "10371d84-8a86-4f37-bc62-e26920ac760d",
+          "name": "Color scheme set"
+        }
+      ],
+      "label": "Default colors",
+      "key": "defaultColors",
+      "required": true
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "10371d84-8a86-4f37-bc62-e26920ac760d",
+          "name": "Color scheme set"
+        }
+      ],
+      "label": "Custom colors",
+      "key": "customColors",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "X axis name",
+      "key": "xAxisName",
+      "placeholder": {
+        "show": false,
+        "text": ""
+      },
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Y axis name",
+      "key": "yAxisName",
+      "required": false
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "label": "Show data items",
+      "key": "showDataItems",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Hide legend",
+      "key": "hideLegend",
+      "required": false
+    },
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "label": "Label length limit",
+      "key": "labelLengthLimit",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+          "name": "Access Group"
+        }
+      ],
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "reference",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

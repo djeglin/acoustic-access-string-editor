@@ -1,0 +1,55 @@
+{
+  "id": "06bbce8c-d36d-42cf-8ef3-6fda98fcc0ee",
+  "rev": "4-2a4d213b076b47e1ac83471835d65b1f",
+  "name": "Action icon",
+  "classification": "content-type",
+  "kind": [
+    "embedded",
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Destination",
+      "key": "destination",
+      "required": false,
+      "helpText": "This will determine where the action button should go. We can use property names from the data source here to customise the URL for each action.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Icon key",
+      "key": "iconKey",
+      "required": false,
+      "helpText": "This will accept a key from the Eva icon repository.",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Accessibility text",
+      "key": "accessibilityText",
+      "required": false,
+      "helpText": "This will be used to inform screenreaders (e.g., visually impaired users) what the action is.",
+      "hidden": false,
+      "locked": false
+    }
+  ],
+  "icon": "text",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

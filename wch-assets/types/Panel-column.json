@@ -1,0 +1,203 @@
+{
+  "id": "be1da9db-0c00-4563-a3da-fc50b57da225",
+  "rev": "69-52e653437a2f4d2581e353747e1901aa",
+  "name": "Panel column",
+  "classification": "content-type",
+  "kind": [
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231019",
+    "20231030",
+    "20231208CAB",
+    "PPU-01-31",
+    "PPU-05-09-23"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "top-left",
+          "selection": "top-left"
+        },
+        {
+          "label": "top-center",
+          "selection": "top-center"
+        },
+        {
+          "label": "top-right",
+          "selection": "top-right"
+        },
+        {
+          "label": "middle-left",
+          "selection": "middle-left"
+        },
+        {
+          "label": "middle-center",
+          "selection": "middle-center"
+        },
+        {
+          "label": "middle-right",
+          "selection": "middle-right"
+        },
+        {
+          "label": "bottom-left",
+          "selection": "bottom-left"
+        },
+        {
+          "label": "bottom-center",
+          "selection": "bottom-center"
+        },
+        {
+          "label": "bottom-right",
+          "selection": "bottom-right"
+        }
+      ],
+      "label": "Alignment",
+      "key": "alignment",
+      "allowMultipleValues": false,
+      "required": false,
+      "searchKey": "string1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Top",
+          "selection": "top"
+        },
+        {
+          "label": "Bottom",
+          "selection": "bottom"
+        },
+        {
+          "label": "Left",
+          "selection": "left"
+        },
+        {
+          "label": "Right",
+          "selection": "right"
+        }
+      ],
+      "label": "Border",
+      "key": "border",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Primary",
+          "selection": "Primary"
+        },
+        {
+          "label": "Secondary",
+          "selection": "Secondary"
+        },
+        {
+          "label": "Tertiary",
+          "selection": "Tertiary"
+        },
+        {
+          "label": "Support60",
+          "selection": "Support60"
+        },
+        {
+          "label": "Support80",
+          "selection": "Support80"
+        },
+        {
+          "label": "None",
+          "selection": "None"
+        },
+        {
+          "label": "White",
+          "selection": "White"
+        }
+      ],
+      "label": "Theme color for backround",
+      "key": "themeColorForBackround",
+      "required": false,
+      "searchKey": "string2",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Round corners",
+      "key": "roundCorners",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Enable padding",
+      "key": "enablePadding",
+      "required": false
+    },
+    {
+      "elementType": "optionselection",
+      "options": [
+        {
+          "label": "Top",
+          "selection": "Top"
+        },
+        {
+          "label": "Bottom",
+          "selection": "Bottom"
+        },
+        {
+          "label": "Left",
+          "selection": "Left"
+        },
+        {
+          "label": "Right",
+          "selection": "Right"
+        }
+      ],
+      "label": "Padding side",
+      "key": "paddingSide",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "required": false
+    },
+    {
+      "elementType": "number",
+      "fieldType": "decimal",
+      "label": "Desktop padding multiplier",
+      "key": "desktopPaddingMultiplier",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Reduced gap",
+      "key": "reducedGap",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "label": "Items",
+      "key": "contentBlocks",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Item",
+      "required": false
+    }
+  ],
+  "icon": "formattedtext",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

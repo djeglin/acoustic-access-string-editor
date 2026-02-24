@@ -1,0 +1,55 @@
+{
+  "id": "aca5ee5c-a89b-4cf8-aa62-e43a77674663",
+  "rev": "2-cdac63c645cf45e68996c5ccccbd11d7",
+  "name": "Hero image",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {
+    "id": "d1ee9c12-12bb-499b-9e2e-377e065b6691",
+    "path": "/dxdam/d1/d1ee9c12-12bb-499b-9e2e-377e065b6691/hero_icon_220.png",
+    "url": "/authoring/v1/resources/036850cff28ee2a33712a49886d5ac2f"
+  },
+  "contentThumbnail": {
+    "imageElement": "image",
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "oslo",
+    "IBM sample"
+  ],
+  "elements": [
+    {
+      "elementType": "image",
+      "acceptType": [
+        "jpg",
+        "jpeg",
+        "png",
+        "gif"
+      ],
+      "fieldLabel": "Image",
+      "label": "Background image",
+      "key": "image",
+      "imageProfileId": "763cc433-46d8-4a1e-9155-878ae8cf4dbc"
+    },
+    {
+      "elementType": "text",
+      "fieldLabel": "Text",
+      "label": "Headline text",
+      "key": "text",
+      "placeholder": {
+        "show": true,
+        "text": "Banner headline for your hero"
+      }
+    },
+    {
+      "elementType": "link",
+      "fieldLabel": "Link",
+      "label": "Button label",
+      "key": "link"
+    }
+  ]
+}

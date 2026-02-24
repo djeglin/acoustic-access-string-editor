@@ -1,0 +1,62 @@
+{
+  "id": "90ae5324-c301-43be-8037-f00c28dd5742",
+  "rev": "10-e11314c01fb3443589df65e4bb168c08",
+  "name": "Access Group",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "686cf439-9bdc-49c1-9781-56dec71f0224",
+          "name": "Persona"
+        },
+        {
+          "id": "6ba7d0eb-d5b8-4571-9a44-3634979264fa",
+          "name": "Persona (Settlement Portal)"
+        }
+      ],
+      "label": "Show to",
+      "key": "showTo",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Persona",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "restrictTypes": [
+        {
+          "id": "686cf439-9bdc-49c1-9781-56dec71f0224",
+          "name": "Persona"
+        },
+        {
+          "id": "6ba7d0eb-d5b8-4571-9a44-3634979264fa",
+          "name": "Persona (Settlement Portal)"
+        }
+      ],
+      "label": "Hide from",
+      "key": "hideFrom",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Persona",
+      "required": false
+    }
+  ],
+  "icon": "optionselection",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

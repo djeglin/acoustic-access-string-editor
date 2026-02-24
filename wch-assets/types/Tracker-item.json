@@ -1,0 +1,75 @@
+{
+  "id": "df76a708-da99-4ba9-9193-441f98524163",
+  "rev": "10-15cd0dcdb691498faf254b147d396bdd",
+  "name": "Tracker item",
+  "classification": "content-type",
+  "kind": [
+    "embedded"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [
+    "20231208CAB"
+  ],
+  "categoryIds": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Stage key",
+      "key": "stageKey",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "First page",
+      "key": "firstPage",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "End page",
+      "key": "endPage",
+      "required": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Tracker item header",
+      "key": "trackerItemHeader",
+      "required": false
+    },
+    {
+      "elementType": "text",
+      "displayType": "multiLine",
+      "label": "Tracker item text",
+      "key": "trackerItemText",
+      "required": false
+    },
+    {
+      "elementType": "toggle",
+      "label": "Hide button",
+      "key": "hideButton",
+      "required": false
+    },
+    {
+      "elementType": "reference",
+      "label": "Access groups",
+      "key": "accessGroups",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Access group",
+      "required": false
+    }
+  ],
+  "icon": "category",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}

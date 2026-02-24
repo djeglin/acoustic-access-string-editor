@@ -1,0 +1,150 @@
+{
+  "id": "d96b3589-eae8-45fd-8951-59e47e7fd46b",
+  "rev": "24-99b86bf05bc64b56961f73e72c01b662",
+  "name": "Standard Article",
+  "classification": "content-type",
+  "kind": [
+    "standalone"
+  ],
+  "thumbnail": {},
+  "contentThumbnail": {
+    "source": "imageElementOrType"
+  },
+  "description": "",
+  "status": "ready",
+  "tags": [],
+  "categoryIds": [
+    "ababbc81-21e5-48ca-9e20-b3405eea4104"
+  ],
+  "categories": [
+    "Standard Embark Languages/jp-JP"
+  ],
+  "elements": [
+    {
+      "elementType": "number",
+      "fieldType": "integer",
+      "minimum": 100000,
+      "maximum": 200000,
+      "label": "Analytics Page Id",
+      "key": "analyticsPageId",
+      "required": true
+    },
+    {
+      "elementType": "category",
+      "restrictedParents": [
+        "302b75a5-8521-451e-b661-75685ff05c1f"
+      ],
+      "label": "Culture Code",
+      "key": "cultureCode",
+      "required": true,
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "category",
+      "restrictedParents": [
+        "1ce2c923-66a4-41a1-a45d-c7521db335a3"
+      ],
+      "label": "Category",
+      "key": "category",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "maximumValues": 2,
+      "required": true
+    },
+    {
+      "elementType": "datetime",
+      "fieldType": "date",
+      "label": "publish date",
+      "key": "publishDate",
+      "required": false,
+      "searchKey": "date1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "category",
+      "restrictedParents": [
+        "2c1d6dfb-54e4-47ac-b116-7c440d9b6cbe"
+      ],
+      "label": "Country",
+      "key": "country",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "required": true
+    },
+    {
+      "elementType": "text",
+      "minLength": 1,
+      "maxLength": 8000,
+      "displayType": "multiLine",
+      "label": "Article Title",
+      "key": "articleTitle",
+      "required": true,
+      "searchKey": "string1",
+      "hidden": false,
+      "locked": false
+    },
+    {
+      "elementType": "text",
+      "maxLength": 150,
+      "displayHeight": 2,
+      "displayType": "multiLine",
+      "label": "Article Description",
+      "key": "articleDescription",
+      "required": false
+    },
+    {
+      "elementType": "image",
+      "acceptType": [
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "label": "Article Image",
+      "key": "Image",
+      "allowMultipleValues": true,
+      "minimumValues": 1,
+      "fieldLabel": "Image",
+      "required": true
+    },
+    {
+      "elementType": "image",
+      "acceptType": [
+        "jpg",
+        "jpeg",
+        "png",
+        "gif"
+      ],
+      "imageProfileId": "d29b51a0-8114-48bb-9b5a-5b8f16de556a",
+      "label": "Thumbnail Image",
+      "key": "thumbnailImage",
+      "required": false
+    },
+    {
+      "elementType": "formattedtext",
+      "label": "Article Text",
+      "key": "articleText",
+      "placeholder": {
+        "show": true,
+        "text": "enter article content here"
+      },
+      "allowMultipleValues": false,
+      "required": false
+    },
+    {
+      "elementType": "video",
+      "label": "Optional Video",
+      "key": "optionalVideo",
+      "allowMultipleValues": true,
+      "minimumValues": 0,
+      "fieldLabel": "Video",
+      "required": false
+    }
+  ],
+  "icon": "category",
+  "uiExtensions": {
+    "element": "",
+    "elementConfig": {}
+  }
+}
