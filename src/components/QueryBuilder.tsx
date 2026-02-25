@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import './QueryBuilder.css';
 import {
   Plus,
   Trash2,
@@ -116,8 +117,24 @@ const AUTOCOMPLETE_ITEMS = [
   ...OPERATORS.filter(o => o.length > 2).map(o => ({ text: o, type: 'operator' as const, description: 'Operator' })),
 ];
 
+// Helper to ensure value is always a string
+const ensureString = (val: any): string => {
+  if (typeof val === 'string') return val;
+  if (val === null || val === undefined) return '';
+  if (typeof val === 'object') {
+    if (val.query !== undefined) return ensureString(val.query);
+    return JSON.stringify(val);
+  }
+  return String(val);
+};
+
 export function QueryBuilder({ value, onChange, disabled = false }: QueryBuilderProps) {
-  const [query, setQuery] = useState(value);
+  // Ensure value is always a string
+  const safeValue = ensureString(value);
+  const [query, setQueryRaw] = useState(safeValue);
+
+  // Wrapper to ensure query is always a string
+  const setQuery = (val: any) => setQueryRaw(ensureString(val));
   const [validation, setValidation] = useState<ValidationResult | null>(null);
   const [showExplainer, setShowExplainer] = useState(false);
   const [showFieldHelper, setShowFieldHelper] = useState(false);
@@ -143,15 +160,18 @@ export function QueryBuilder({ value, onChange, disabled = false }: QueryBuilder
 
   // Sync with external value
   useEffect(() => {
-    if (value !== query) {
-      setQuery(value);
-      parseQueryToVisual(value);
+    const safeVal = ensureString(value);
+    if (safeVal !== query) {
+      setQuery(safeVal);
+      parseQueryToVisual(safeVal);
     }
   }, [value]);
 
   // Parse query string to visual conditions
   const parseQueryToVisual = useCallback((queryStr: string) => {
-    if (!queryStr.trim()) {
+    // Ensure queryStr is a string
+    const str = ensureString(queryStr);
+    if (!str.trim()) {
       setConditions([{ id: generateId(), field: 'status', operator: '=', value: '' }]);
       setConjunction('AND');
       setOrderBy('');
@@ -160,12 +180,12 @@ export function QueryBuilder({ value, onChange, disabled = false }: QueryBuilder
     }
 
     // Extract ORDER BY
-    let mainQuery = queryStr;
-    const orderMatch = queryStr.match(/\s+ORDER\s+BY\s+(\w+)(?:\s+(ASC|DESC))?/i);
+    let mainQuery = str;
+    const orderMatch = str.match(/\s+ORDER\s+BY\s+(\w+)(?:\s+(ASC|DESC))?/i);
     if (orderMatch) {
       setOrderBy(orderMatch[1]);
       setOrderDir((orderMatch[2]?.toUpperCase() as 'ASC' | 'DESC') || 'DESC');
-      mainQuery = queryStr.replace(/\s+ORDER\s+BY\s+\w+(?:\s+(?:ASC|DESC))?/i, '');
+      mainQuery = str.replace(/\s+ORDER\s+BY\s+\w+(?:\s+(?:ASC|DESC))?/i, '');
     } else {
       setOrderBy('');
       setOrderDir('DESC');

@@ -1,6 +1,6 @@
 {
   "id": "804e60b2-af3d-4ecb-bd27-9272cdf518ef",
-  "rev": "10-ee61019b85ff445e872cc0bbaf96e02b",
+  "rev": "13-fc18d7d524754f54a681ff4d41d9d4a6",
   "name": "Access Query Editor",
   "classification": "content-type",
   "kind": [
@@ -15,10 +15,19 @@
   "status": "ready",
   "tags": [],
   "categoryIds": [],
-  "elements": [],
+  "elements": [
+    {
+      "elementType": "text",
+      "key": "query",
+      "label": "Query",
+      "required": false,
+      "minLength": 0,
+      "maxLength": 10000
+    }
+  ],
   "icon": "text",
   "uiExtensions": {
-    "element": "",
+    "element": "/index.html",
     "elementConfig": {}
   }
 }

@@ -1,17 +1,76 @@
 import { useEffect, useState, useCallback, useRef } from 'react'
 
-// Declare the global wchUIExt variable from the Acoustic SDK
-declare global {
-  interface Window {
-    wchUIExt?: {
-      getElement: () => Promise<{ value?: string; elementType?: string }>
-      setElement: (element: { elementType: string; value: string }) => void
-      getDefinition: () => Promise<{ disabled?: boolean; key?: string; label?: string }>
-      requestResizeFrame: (height: number) => void
-      setValid: (valid: boolean, showMessage?: boolean, message?: string) => void
-      on: (event: string, callback: () => void) => void
+// Import the SDK - this sets up postMessage communication with parent frame
+import wchUIExt from '@acoustic-content/ui-extensions'
+
+// Type definitions for the Acoustic SDK
+interface WchUIExtType {
+  getElement: () => Promise<{ value?: any; elementType?: string }>
+  setElement: (element: { elementType: string; value: any; typeRef?: { id: string; name?: string } }) => void
+  getDefinition: () => Promise<{ disabled?: boolean; key?: string; label?: string; typeRef?: { id: string; name?: string } }>
+  requestResizeFrame: (height: number) => void
+  setValid: (valid: boolean, showMessage?: boolean, message?: string) => void
+  on: (event: string, callback: () => void) => void
+}
+
+// Cast the imported SDK
+const sdk = wchUIExt as unknown as WchUIExtType
+
+// Log SDK info
+console.log('[SDK] Imported SDK:', sdk)
+console.log('[SDK] SDK type:', typeof sdk)
+console.log('[SDK] SDK keys:', sdk ? Object.keys(sdk) : 'null')
+
+// Helper to extract string value from nested structure (works with any depth)
+function extractStringValue(val: any): string {
+  if (val === null || val === undefined) return ''
+  if (typeof val === 'string') return val
+  if (typeof val !== 'object') return String(val)
+
+  // Recursively search for text element value
+  for (const key of Object.keys(val)) {
+    const item = val[key]
+    if (item && typeof item === 'object') {
+      // If this is a text element, return its value
+      if (item.elementType === 'text' && item.value !== undefined) {
+        return typeof item.value === 'string' ? item.value : String(item.value)
+      }
+      // If this is a group, recurse into its value
+      if (item.elementType === 'group' && item.value) {
+        const result = extractStringValue(item.value)
+        if (result) return result
+      }
+      // Try recursing into this object
+      const result = extractStringValue(item)
+      if (result) return result
     }
   }
+
+  return ''
+}
+
+// Helper to update the text value in a nested structure (works with any depth)
+function updateNestedTextValue(obj: any, newValue: string): boolean {
+  if (!obj || typeof obj !== 'object') return false
+
+  for (const key of Object.keys(obj)) {
+    const item = obj[key]
+    if (item && typeof item === 'object') {
+      // If this is a text element, update its value
+      if (item.elementType === 'text') {
+        item.value = newValue
+        return true
+      }
+      // If this is a group, recurse into its value
+      if (item.elementType === 'group' && item.value) {
+        if (updateNestedTextValue(item.value, newValue)) return true
+      }
+      // Try recursing into this object
+      if (updateNestedTextValue(item, newValue)) return true
+    }
+  }
+
+  return false
 }
 
 interface AcousticElementState {
@@ -23,126 +82,155 @@ interface AcousticElementState {
   resizeFrame: (height: number) => void
 }
 
-/**
- * Hook for Acoustic CMS Element Extensions using official SDK
- * Uses @acoustic-content/ui-extensions library
- */
 export function useAcousticElement(): AcousticElementState {
   const [isConnected, setIsConnected] = useState(false)
   const [value, setValueState] = useState('')
   const [disabled, setDisabled] = useState(false)
+  const elementTypeRef = useRef<string>('text')
+  const typeRefRef = useRef<{ id: string; name?: string } | null>(null)
+  const elementStructureRef = useRef<any>(null) // Store full element structure for dynamic save
   const initializedRef = useRef(false)
 
   useEffect(() => {
     if (initializedRef.current) return
     initializedRef.current = true
 
+    console.log('[Extension] useEffect starting...')
+    console.log('[Extension] SDK available:', !!sdk)
+    console.log('[Extension] SDK.getElement:', typeof sdk?.getElement)
+    console.log('[Extension] SDK.setElement:', typeof sdk?.setElement)
+    console.log('[Extension] In iframe:', window.parent !== window)
+
     const initExtension = async () => {
-      // Check if running inside Acoustic (wchUIExt available)
-      if (window.wchUIExt) {
+      console.log('[Extension] initExtension called')
+
+      if (sdk && typeof sdk.getElement === 'function') {
         try {
-          // Get element definition (includes disabled state)
-          const definition = await window.wchUIExt.getDefinition()
+          console.log('[Extension] Initializing with Acoustic SDK...')
+
+          // Get element definition
+          const definition = await sdk.getDefinition()
           setDisabled(definition.disabled || false)
+          console.log('[Extension] Definition:', JSON.stringify(definition))
+
+          // Store typeRef for setElement calls
+          if (definition.typeRef) {
+            typeRefRef.current = definition.typeRef
+            console.log('[Extension] TypeRef stored:', JSON.stringify(definition.typeRef))
+          }
 
           // Get current element value
-          const element = await window.wchUIExt.getElement()
-          if (element && element.value) {
-            setValueState(element.value)
+          const element = await sdk.getElement()
+          console.log('[Extension] Element from SDK:', JSON.stringify(element))
+
+          // Store the element type for later use
+          if (element?.elementType) {
+            elementTypeRef.current = element.elementType
+            console.log('[Extension] Element type stored:', element.elementType)
+          } else {
+            console.log('[Extension] No elementType in element response')
+          }
+
+          console.log('[Extension] Full element object:', JSON.stringify(element))
+
+          // Store the full element structure for dynamic save
+          if (element) {
+            elementStructureRef.current = JSON.parse(JSON.stringify(element))
+            console.log('[Extension] Stored element structure for dynamic save')
+          }
+
+          if (element?.value !== undefined && element?.value !== null) {
+            const rawValue = element.value
+            console.log('[Extension] Raw value:', JSON.stringify(rawValue))
+
+            const val = extractStringValue(rawValue)
+            console.log('[Extension] Extracted value:', val)
+            setValueState(val)
+          } else {
+            console.log('[Extension] No value in element, setting empty string')
+            setValueState('')
           }
 
           // Subscribe to content updates
-          window.wchUIExt.on('contentUpdate', async () => {
-            const updatedElement = await window.wchUIExt!.getElement()
-            if (updatedElement && updatedElement.value) {
-              setValueState(updatedElement.value)
+          sdk.on('contentUpdate', async () => {
+            console.log('[Extension] contentUpdate event received')
+            const updatedElement = await sdk.getElement()
+            console.log('[Extension] Updated element:', JSON.stringify(updatedElement))
+            if (updatedElement?.value !== undefined && updatedElement?.value !== null) {
+              const val = extractStringValue(updatedElement.value)
+              console.log('[Extension] Updated value extracted:', val)
+              setValueState(val)
             }
           })
 
-          // Aggressively request frame height multiple times
-          const requestHeight = () => {
-            if (window.wchUIExt) {
-              console.log('Requesting frame resize to 400px')
-              window.wchUIExt.requestResizeFrame(400)
-            }
-          }
-
-          // Request immediately
-          requestHeight()
-
-          // Request again after delays
-          setTimeout(requestHeight, 100)
-          setTimeout(requestHeight, 500)
-          setTimeout(requestHeight, 1000)
-          setTimeout(requestHeight, 2000)
-
           setIsConnected(true)
+          console.log('[Extension] Connected successfully')
         } catch (error) {
-          console.error('Error initializing Acoustic extension:', error)
-          // Fall back to standalone mode
-          setIsConnected(true)
+          console.error('[Extension] Error initializing:', error)
+          setIsConnected(true) // Fall back to standalone mode
         }
       } else {
-        // Development mode - standalone
-        console.log('Running in standalone mode - wchUIExt not available')
+        console.log('[Extension] SDK not valid, running standalone')
         setIsConnected(true)
       }
     }
 
-    // Wait for SDK to be ready (it loads asynchronously)
-    if (window.wchUIExt) {
-      initExtension()
-    } else {
-      // Poll for SDK availability (in case script loads after our code)
-      const checkInterval = setInterval(() => {
-        if (window.wchUIExt) {
-          clearInterval(checkInterval)
-          initExtension()
-        }
-      }, 100)
-
-      // Timeout after 2 seconds - assume standalone mode
-      setTimeout(() => {
-        clearInterval(checkInterval)
-        if (!isConnected) {
-          console.log('Timeout waiting for wchUIExt - running standalone')
-          setIsConnected(true)
-        }
-      }, 2000)
-    }
-  }, [isConnected])
+    // Initialize - SDK should be ready from import
+    initExtension()
+  }, [])
 
   const setValue = useCallback((newValue: string) => {
-    setValueState(newValue)
+    // Ensure newValue is a string
+    const strValue = typeof newValue === 'string' ? newValue : String(newValue || '')
+    console.log('[Extension] setValue called with:', strValue)
+    console.log('[Extension] Using element type:', elementTypeRef.current)
+    setValueState(strValue)
 
-    // Update Acoustic element
-    if (window.wchUIExt) {
-      window.wchUIExt.setElement({
-        elementType: 'text',
-        value: newValue,
+    if (sdk && typeof sdk.setElement === 'function') {
+      // Get current element to preserve its structure
+      sdk.getElement().then(currentElement => {
+        console.log('[Extension] Current element for save:', JSON.stringify(currentElement))
+
+        const elemType = currentElement?.elementType || elementTypeRef.current
+        let elementData: any
+
+        if (elemType === 'group' && currentElement) {
+          // Clone the current element structure and update the text value dynamically
+          elementData = JSON.parse(JSON.stringify(currentElement))
+
+          // Find and update the text value in the nested structure
+          updateNestedTextValue(elementData.value, strValue)
+
+          console.log('[Extension] Updated element structure:', JSON.stringify(elementData))
+        } else {
+          // For simple text elements
+          elementData = {
+            elementType: 'text',
+            value: strValue
+          }
+        }
+
+        console.log('[Extension] Calling setElement with:', JSON.stringify(elementData))
+        sdk.setElement(elementData)
+        console.log('[Extension] setElement called successfully')
+      }).catch(err => {
+        console.error('[Extension] Error getting element:', err)
       })
+    } else {
+      console.warn('[Extension] Cannot save - SDK not available or setElement not a function')
     }
   }, [])
 
   const setValid = useCallback((valid: boolean, message?: string) => {
-    if (window.wchUIExt) {
-      if (valid) {
-        window.wchUIExt.setValid(true)
-      } else {
-        window.wchUIExt.setValid(false, true, message || 'Invalid query')
-      }
+    if (sdk && typeof sdk.setValid === 'function') {
+      sdk.setValid(valid, !valid, message || 'Invalid query')
     }
   }, [])
 
   const resizeFrame = useCallback((height: number) => {
-    console.log('Resizing frame to:', height)
-    if (window.wchUIExt) {
-      window.wchUIExt.requestResizeFrame(height)
-    }
-    // Also try direct postMessage as fallback
-    if (window.parent !== window) {
-      window.parent.postMessage({ type: 'resize iFrame', height: height }, '*')
-      window.parent.postMessage({ type: 'WCH_RESIZE_FRAME', height: height }, '*')
+    console.log('[Extension] Requesting resize to:', height)
+    if (sdk && typeof sdk.requestResizeFrame === 'function') {
+      sdk.requestResizeFrame(height)
     }
   }, [])
 

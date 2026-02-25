@@ -1,78 +1,43 @@
-import { useEffect, useCallback, useRef } from 'react'
+import { useEffect } from 'react'
 import { useAcousticElement } from './hooks/useAcousticExtension'
-import { CompactPreview } from './components/CompactPreview'
+import { QueryBuilder } from './components/QueryBuilder'
 import './App.css'
 
-const STORAGE_KEY = 'acoustic-query-editor-value'
-
 function App() {
-  const { isConnected, value, disabled, setValue } = useAcousticElement()
-  const popupRef = useRef<Window | null>(null)
+  const { isConnected, value, disabled, setValue, resizeFrame } = useAcousticElement()
 
-  // Check localStorage for saved value (called on focus and interval)
-  const checkForSavedValue = useCallback(() => {
-    const savedValue = localStorage.getItem(STORAGE_KEY)
-    if (savedValue !== null) {
-      setValue(savedValue)
-      localStorage.removeItem(STORAGE_KEY)
-    }
-  }, [setValue])
-
-  // Listen for focus events and check localStorage
+  // Request 1000px height persistently
   useEffect(() => {
-    const handleFocus = () => {
-      checkForSavedValue()
+    const requestHeight = () => {
+      console.log('[App] Requesting 1000px height')
+      resizeFrame(1000)
     }
 
-    const handleMessage = (event: MessageEvent) => {
-      if (event.data?.type === 'QUERY_SAVED') {
-        setValue(event.data.value || '')
-      }
-    }
+    // Request immediately
+    requestHeight()
 
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key === STORAGE_KEY && event.newValue !== null) {
-        setValue(event.newValue)
-        localStorage.removeItem(STORAGE_KEY)
-      }
-    }
-
-    window.addEventListener('focus', handleFocus)
-    window.addEventListener('message', handleMessage)
-    window.addEventListener('storage', handleStorage)
-
-    // Also poll periodically as fallback
-    const interval = setInterval(checkForSavedValue, 500)
-
-    return () => {
-      window.removeEventListener('focus', handleFocus)
-      window.removeEventListener('message', handleMessage)
-      window.removeEventListener('storage', handleStorage)
-      clearInterval(interval)
-    }
-  }, [setValue, checkForSavedValue])
-
-  const openEditor = useCallback(() => {
-    // Get the base URL for the popup
-    const baseUrl = window.location.href.split('?')[0].split('#')[0]
-    const popupUrl = `${baseUrl}#popup=true&value=${encodeURIComponent(value)}`
-
-    // Open popup window
-    const popup = window.open(
-      popupUrl,
-      'QueryEditor',
-      'width=800,height=600,menubar=no,toolbar=no,location=no,status=no'
+    // Request again after delays to ensure it sticks
+    const timers = [100, 500, 1000, 2000, 5000].map(delay =>
+      setTimeout(requestHeight, delay)
     )
 
-    if (popup) {
-      popupRef.current = popup
-      popup.focus()
+    // Also request on any visibility change
+    const handleVisibility = () => {
+      if (!document.hidden) {
+        requestHeight()
+      }
     }
-  }, [value])
+    document.addEventListener('visibilitychange', handleVisibility)
+
+    return () => {
+      timers.forEach(clearTimeout)
+      document.removeEventListener('visibilitychange', handleVisibility)
+    }
+  }, [resizeFrame])
 
   if (!isConnected) {
     return (
-      <div className="element-container loading">
+      <div className="app-container loading">
         <div className="loading-spinner" />
         <span>Connecting...</span>
       </div>
@@ -80,11 +45,11 @@ function App() {
   }
 
   return (
-    <div className="element-container">
-      <CompactPreview
+    <div className="app-container">
+      <QueryBuilder
         value={value}
+        onChange={setValue}
         disabled={disabled}
-        onEdit={openEditor}
       />
     </div>
   )
