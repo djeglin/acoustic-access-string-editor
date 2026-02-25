@@ -7,6 +7,7 @@ interface QueryBuilderProps {
   value: string;
   onChange: (value: string) => void;
   disabled?: boolean;
+  onItemsChange?: () => void;
 }
 
 // A condition is a single field/operator/value
@@ -217,7 +218,7 @@ function parseQueryToItems(query: string): QueryItem[] {
   return parseConditions(remaining);
 }
 
-export function QueryBuilder({ value = '', onChange, disabled = false }: QueryBuilderProps) {
+export function QueryBuilder({ value = '', onChange, disabled = false, onItemsChange }: QueryBuilderProps) {
   const [items, setItems] = useState<QueryItem[]>([createCondition('AND')]);
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const initializedRef = useRef(false);
@@ -232,6 +233,15 @@ export function QueryBuilder({ value = '', onChange, disabled = false }: QueryBu
       }
     }
   }, [value]);
+
+  // Notify parent when items change (for height adjustment)
+  useEffect(() => {
+    if (onItemsChange) {
+      // Small delay to let DOM update first
+      const timer = setTimeout(onItemsChange, 50);
+      return () => clearTimeout(timer);
+    }
+  }, [items, onItemsChange]);
 
   // Build query string recursively
   const buildQueryFromItems = (itemList: QueryItem[]): string => {

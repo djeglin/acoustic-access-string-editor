@@ -1,39 +1,56 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useCallback } from 'react'
 import { useAcousticElement } from './hooks/useAcousticExtension'
 import { QueryBuilder } from './components/QueryBuilder'
 import './App.css'
 
 function App() {
   const { isConnected, value, disabled, setValue, resizeFrame } = useAcousticElement()
+  const containerRef = useRef<HTMLDivElement>(null)
+  const lastHeightRef = useRef<number>(500)
 
-  // Request 1000px height persistently
+  // Calculate and request appropriate height
+  const updateHeight = useCallback(() => {
+    if (containerRef.current) {
+      const contentHeight = containerRef.current.scrollHeight
+      // Add padding and ensure minimum of 500px
+      const newHeight = Math.max(500, contentHeight + 50)
+
+      // Only update if height changed significantly (more than 20px)
+      if (Math.abs(newHeight - lastHeightRef.current) > 20) {
+        lastHeightRef.current = newHeight
+        console.log('[App] Requesting height:', newHeight)
+        resizeFrame(newHeight)
+      }
+    }
+  }, [resizeFrame])
+
+  // Initial height and observe content changes
   useEffect(() => {
-    const requestHeight = () => {
-      console.log('[App] Requesting 1000px height')
-      resizeFrame(1000)
+    // Initial height request
+    resizeFrame(500)
+
+    // Set up ResizeObserver to watch for content changes
+    const observer = new ResizeObserver(() => {
+      updateHeight()
+    })
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current)
     }
 
-    // Request immediately
-    requestHeight()
-
-    // Request again after delays to ensure it sticks
-    const timers = [100, 500, 1000, 2000, 5000].map(delay =>
-      setTimeout(requestHeight, delay)
-    )
-
-    // Also request on any visibility change
+    // Also update on visibility change
     const handleVisibility = () => {
       if (!document.hidden) {
-        requestHeight()
+        updateHeight()
       }
     }
     document.addEventListener('visibilitychange', handleVisibility)
 
     return () => {
-      timers.forEach(clearTimeout)
+      observer.disconnect()
       document.removeEventListener('visibilitychange', handleVisibility)
     }
-  }, [resizeFrame])
+  }, [resizeFrame, updateHeight])
 
   if (!isConnected) {
     return (
@@ -45,11 +62,12 @@ function App() {
   }
 
   return (
-    <div className="app-container">
+    <div className="app-container" ref={containerRef}>
       <QueryBuilder
         value={value}
         onChange={setValue}
         disabled={disabled}
+        onItemsChange={updateHeight}
       />
     </div>
   )
