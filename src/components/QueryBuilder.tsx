@@ -117,13 +117,21 @@ const AUTOCOMPLETE_ITEMS = [
   ...OPERATORS.filter(o => o.length > 2).map(o => ({ text: o, type: 'operator' as const, description: 'Operator' })),
 ];
 
-// Helper to ensure value is always a string
+// Helper to ensure value is always a string (recursively extracts from objects)
 const ensureString = (val: any): string => {
   if (typeof val === 'string') return val;
   if (val === null || val === undefined) return '';
   if (typeof val === 'object') {
-    if (val.query !== undefined) return ensureString(val.query);
-    return JSON.stringify(val);
+    // Recursively search for a string value in the object
+    for (const key of Object.keys(val)) {
+      const item = val[key];
+      if (typeof item === 'string') return item;
+      if (item && typeof item === 'object') {
+        const result = ensureString(item);
+        if (result) return result;
+      }
+    }
+    return '';
   }
   return String(val);
 };

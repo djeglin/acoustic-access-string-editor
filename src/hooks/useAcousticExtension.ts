@@ -73,6 +73,60 @@ function updateNestedTextValue(obj: any, newValue: string): boolean {
   return false
 }
 
+// Helper to build element structure from stored structure or definition
+function buildElementStructure(definition: any, storedStructure: any, value: string): any {
+  // If we have a stored structure from initial load, use it as template
+  if (storedStructure?.value) {
+    const structure = JSON.parse(JSON.stringify(storedStructure))
+    // Recursively ensure text elements exist and set the value
+    ensureTextElementValue(structure.value, value, definition?.key)
+    return structure
+  }
+
+  // Fallback: basic structure with typeRef from definition
+  // Use the key from definition if available, otherwise use 'value' as generic fallback
+  const elementKey = definition?.key || 'value'
+  const structure: any = {
+    elementType: 'group',
+    typeRef: definition.typeRef,
+    value: {
+      [elementKey]: {
+        elementType: 'text',
+        value: value
+      }
+    }
+  }
+
+  return structure
+}
+
+// Helper to ensure text element exists and has value (creates if missing)
+function ensureTextElementValue(obj: any, value: string, elementKey?: string): boolean {
+  if (!obj || typeof obj !== 'object') return false
+
+  for (const key of Object.keys(obj)) {
+    const item = obj[key]
+    if (item && typeof item === 'object') {
+      if (item.elementType === 'text') {
+        item.value = value
+        return true
+      }
+      if (item.elementType === 'group') {
+        if (!item.value) item.value = {}
+        if (ensureTextElementValue(item.value, value, elementKey)) return true
+      }
+    }
+  }
+
+  // If no text element found in this group, create one with the provided key or 'value' as fallback
+  const keyToUse = elementKey || 'value'
+  obj[keyToUse] = {
+    elementType: 'text',
+    value: value
+  }
+  return true
+}
+
 interface AcousticElementState {
   isConnected: boolean
   value: string
@@ -187,21 +241,34 @@ export function useAcousticElement(): AcousticElementState {
     setValueState(strValue)
 
     if (sdk && typeof sdk.setElement === 'function') {
-      // Get current element to preserve its structure
-      sdk.getElement().then(currentElement => {
+      // Get both definition (for typeRef) and current element
+      Promise.all([sdk.getDefinition(), sdk.getElement()]).then(([definition, currentElement]) => {
+        console.log('[Extension] Definition for save:', JSON.stringify(definition))
         console.log('[Extension] Current element for save:', JSON.stringify(currentElement))
 
         const elemType = currentElement?.elementType || elementTypeRef.current
         let elementData: any
 
-        if (elemType === 'group' && currentElement) {
-          // Clone the current element structure and update the text value dynamically
-          elementData = JSON.parse(JSON.stringify(currentElement))
+        if (elemType === 'group') {
+          // Clone the current element structure if it exists and has value
+          if (currentElement?.value && Object.keys(currentElement.value).length > 0) {
+            elementData = JSON.parse(JSON.stringify(currentElement))
 
-          // Find and update the text value in the nested structure
-          updateNestedTextValue(elementData.value, strValue)
+            // Try to find and update the text value in the nested structure
+            const updated = updateNestedTextValue(elementData.value, strValue)
 
-          console.log('[Extension] Updated element structure:', JSON.stringify(elementData))
+            if (!updated) {
+              // If no text element found, we need to build the structure
+              console.log('[Extension] No text element found, building structure')
+              elementData = buildElementStructure(definition, elementStructureRef.current, strValue)
+            }
+          } else {
+            // Empty element - build structure from stored structure or definition
+            console.log('[Extension] Empty element, building structure from stored structure or definition')
+            elementData = buildElementStructure(definition, elementStructureRef.current, strValue)
+          }
+
+          console.log('[Extension] Final element structure:', JSON.stringify(elementData))
         } else {
           // For simple text elements
           elementData = {
@@ -214,7 +281,7 @@ export function useAcousticElement(): AcousticElementState {
         sdk.setElement(elementData)
         console.log('[Extension] setElement called successfully')
       }).catch(err => {
-        console.error('[Extension] Error getting element:', err)
+        console.error('[Extension] Error getting definition/element:', err)
       })
     } else {
       console.warn('[Extension] Cannot save - SDK not available or setElement not a function')
