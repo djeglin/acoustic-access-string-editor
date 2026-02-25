@@ -217,17 +217,19 @@ function parseQueryToItems(query: string): QueryItem[] {
   return parseConditions(remaining);
 }
 
-export function QueryBuilder({ value, onChange, disabled = false }: QueryBuilderProps) {
-  const [items, setItems] = useState<QueryItem[]>(() => parseQueryToItems(value));
+export function QueryBuilder({ value = '', onChange, disabled = false }: QueryBuilderProps) {
+  const [items, setItems] = useState<QueryItem[]>([createCondition('AND')]);
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const initializedRef = useRef(false);
 
   // Update items when value prop changes (e.g., from Acoustic)
   useEffect(() => {
-    if (!initializedRef.current && value) {
+    if (!initializedRef.current) {
       initializedRef.current = true;
-      const parsed = parseQueryToItems(value);
-      setItems(parsed);
+      if (value && value.trim()) {
+        const parsed = parseQueryToItems(value);
+        setItems(parsed);
+      }
     }
   }, [value]);
 
