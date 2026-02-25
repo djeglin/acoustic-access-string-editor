@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './QueryBuilder.css';
 import { Plus, Trash2, GripVertical, X } from 'lucide-react';
 import filterConfig from '../data/filterConfig.json';
@@ -98,16 +98,138 @@ function createCondition(conjunction: 'AND' | 'OR' = 'AND'): Condition {
   return {
     type: 'condition',
     id: generateId(),
-    field: 'status',
+    field: FIELDS[0]?.id || 'tenants',
     operator: '=',
     value: '',
     conjunction,
   };
 }
 
-export function QueryBuilder({ onChange, disabled = false }: QueryBuilderProps) {
-  const [items, setItems] = useState<QueryItem[]>([createCondition('AND')]);
+// Parse a query string back into items structure
+function parseQueryToItems(query: string): QueryItem[] {
+  if (!query || !query.trim()) {
+    return [createCondition('AND')];
+  }
+
+  const remaining = query.trim();
+
+  // Helper to extract quoted or unquoted value
+  const extractValue = (str: string): { value: string; rest: string } => {
+    str = str.trim();
+    if (str.startsWith('"')) {
+      const endQuote = str.indexOf('"', 1);
+      if (endQuote > 0) {
+        return { value: str.substring(1, endQuote), rest: str.substring(endQuote + 1).trim() };
+      }
+    }
+    if (str.startsWith("'")) {
+      const endQuote = str.indexOf("'", 1);
+      if (endQuote > 0) {
+        return { value: str.substring(1, endQuote), rest: str.substring(endQuote + 1).trim() };
+      }
+    }
+    // Unquoted - read until space or end
+    const match = str.match(/^(\S+)/);
+    if (match) {
+      return { value: match[1], rest: str.substring(match[1].length).trim() };
+    }
+    return { value: str, rest: '' };
+  };
+
+  // Simple tokenizer - split by AND/OR while preserving groups
+  const parseConditions = (input: string, defaultConjunction: 'AND' | 'OR' = 'AND'): QueryItem[] => {
+    const result: QueryItem[] = [];
+    let str = input.trim();
+    let currentConjunction: 'AND' | 'OR' = defaultConjunction;
+
+    while (str.length > 0) {
+      str = str.trim();
+
+      // Check for conjunction at start
+      if (str.toUpperCase().startsWith('AND ')) {
+        currentConjunction = 'AND';
+        str = str.substring(4).trim();
+        continue;
+      }
+      if (str.toUpperCase().startsWith('OR ')) {
+        currentConjunction = 'OR';
+        str = str.substring(3).trim();
+        continue;
+      }
+
+      // Check for group (parentheses)
+      if (str.startsWith('(')) {
+        let depth = 1;
+        let i = 1;
+        while (i < str.length && depth > 0) {
+          if (str[i] === '(') depth++;
+          if (str[i] === ')') depth--;
+          i++;
+        }
+        const groupContent = str.substring(1, i - 1);
+        const groupItems = parseConditions(groupContent, 'AND');
+        if (groupItems.length > 0) {
+          result.push({
+            type: 'group',
+            id: generateId(),
+            conjunction: result.length === 0 ? 'AND' : currentConjunction,
+            items: groupItems,
+          });
+        }
+        str = str.substring(i).trim();
+        currentConjunction = 'AND';
+        continue;
+      }
+
+      // Parse a condition: field operator value
+      const fieldMatch = str.match(/^(\w+)\s*/);
+      if (!fieldMatch) break;
+
+      const field = fieldMatch[1];
+      str = str.substring(fieldMatch[0].length).trim();
+
+      // Match operator
+      const opMatch = str.match(/^(!=|NOT IN|IN|=|CONTAINS)\s*/i);
+      if (!opMatch) break;
+
+      const operator = opMatch[1].toUpperCase();
+      str = str.substring(opMatch[0].length).trim();
+
+      // Extract value
+      const { value, rest } = extractValue(str);
+      str = rest;
+
+      result.push({
+        type: 'condition',
+        id: generateId(),
+        field,
+        operator,
+        value,
+        conjunction: result.length === 0 ? 'AND' : currentConjunction,
+      });
+
+      currentConjunction = 'AND';
+    }
+
+    return result.length > 0 ? result : [createCondition('AND')];
+  };
+
+  return parseConditions(remaining);
+}
+
+export function QueryBuilder({ value, onChange, disabled = false }: QueryBuilderProps) {
+  const [items, setItems] = useState<QueryItem[]>(() => parseQueryToItems(value));
   const [draggedId, setDraggedId] = useState<string | null>(null);
+  const initializedRef = useRef(false);
+
+  // Update items when value prop changes (e.g., from Acoustic)
+  useEffect(() => {
+    if (!initializedRef.current && value) {
+      initializedRef.current = true;
+      const parsed = parseQueryToItems(value);
+      setItems(parsed);
+    }
+  }, [value]);
 
   // Build query string recursively
   const buildQueryFromItems = (itemList: QueryItem[]): string => {
