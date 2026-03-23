@@ -5,142 +5,498 @@
       "label": "Tenants",
       "multiSelect": true,
       "values": [
-        "astrazeneca.assure.wtwco.com",
-        "astrazenecadev.assure.wtwco.com",
-        "astrazenecatest.assure.wtwco.com",
-        "astrazenecauat.assure.wtwco.com",
-        "barclays.assure.wtwco.com",
-        "barclaysdev.assure.wtwco.com",
-        "barclaystest.assure.wtwco.com",
-        "barclaysuat.assure.wtwco.com",
-        "care.assure.wtwco.com",
-        "caredev.assure.wtwco.com",
-        "caretest.assure.wtwco.com",
-        "careuat.assure.wtwco.com",
-        "dhl.assure.wtwco.com",
-        "dhldev.assure.wtwco.com",
-        "dhltest.assure.wtwco.com",
-        "dhluat.assure.wtwco.com",
-        "fca.assure.wtwco.com",
-        "fcadev.assure.wtwco.com",
-        "fcatest.assure.wtwco.com",
-        "fcauat.assure.wtwco.com",
-        "geenergy.assure.wtwco.com",
-        "geenergydev.assure.wtwco.com",
-        "geenergytest.assure.wtwco.com",
-        "geenergyuat.assure.wtwco.com",
-        "gsk.assure.wtwco.com",
-        "gskdev.assure.wtwco.com",
-        "gsktest.assure.wtwco.com",
-        "gskuat.assure.wtwco.com",
-        "gsks.assure.wtwco.com",
-        "gsksdev.assure.wtwco.com",
-        "gskstest.assure.wtwco.com",
-        "gsksuat.assure.wtwco.com",
-        "hbos.assure.wtwco.com",
-        "hbosdev.assure.wtwco.com",
-        "hbostest.assure.wtwco.com",
-        "hbosuat.assure.wtwco.com",
-        "hsbc.assure.wtwco.com",
-        "hsbcdev.assure.wtwco.com",
-        "hsbctest.assure.wtwco.com",
-        "hsbcuat.assure.wtwco.com",
-        "jpmorgan.assure.wtwco.com",
-        "jpmorgandev.assure.wtwco.com",
-        "jpmorgantest.assure.wtwco.com",
-        "jpmorganuat.assure.wtwco.com",
-        "lifesight.assure.wtwco.com",
-        "lifesightdev.assure.wtwco.com",
-        "lifesighttest.assure.wtwco.com",
-        "lifesightuat.assure.wtwco.com",
-        "lloyds.assure.wtwco.com",
-        "lloydsdev.assure.wtwco.com",
-        "lloydstest.assure.wtwco.com",
-        "lloydsuat.assure.wtwco.com",
-        "natwest.assure.wtwco.com",
-        "natwestdev.assure.wtwco.com",
-        "natwesttest.assure.wtwco.com",
-        "natwestuat.assure.wtwco.com",
-        "pensionsdashboard.assure.wtwco.com",
-        "pensionsdashboarddev.assure.wtwco.com",
-        "pensionsdashboardtest.assure.wtwco.com",
-        "pensionsdashboarduat.assure.wtwco.com",
-        "pru-dbpensions.assure.wtwco.com",
-        "pru-dbpensionsdev.assure.wtwco.com",
-        "pru-dbpensionstest.assure.wtwco.com",
-        "pru-dbpensionsuat.assure.wtwco.com",
-        "rwh.assure.wtwco.com",
-        "rwhdev.assure.wtwco.com",
-        "rwhtest.assure.wtwco.com",
-        "rwhuat.assure.wtwco.com",
-        "sainsburys.assure.wtwco.com",
-        "sainsburysdev.assure.wtwco.com",
-        "sainsburystest.assure.wtwco.com",
-        "sainsburysuat.assure.wtwco.com",
-        "vodafone.assure.wtwco.com",
-        "vodafonedev.assure.wtwco.com",
-        "vodafonetest.assure.wtwco.com",
-        "vodafoneuat.assure.wtwco.com",
-        "wps.assure.wtwco.com",
-        "wpsdev.assure.wtwco.com",
-        "wpstest.assure.wtwco.com",
-        "wpsuat.assure.wtwco.com",
-        "wtwlifesight.assure.wtwco.com",
-        "wtwlifesightdev.assure.wtwco.com",
-        "wtwlifesighttest.assure.wtwco.com",
-        "wtwlifesightuat.assure.wtwco.com"
+        {
+          "label": "Astrazeneca",
+          "value": "astrazeneca.assure.wtwco.com"
+        },
+        {
+          "label": "AstrazenecaDEV",
+          "value": "astrazenecadev.assure.wtwco.com"
+        },
+        {
+          "label": "AstrazenecaTEST",
+          "value": "astrazenecatest.assure.wtwco.com"
+        },
+        {
+          "label": "AstrazenecaUAT",
+          "value": "astrazenecauat.assure.wtwco.com"
+        },
+        {
+          "label": "Barclays",
+          "value": "barclays-prod.mdp.wtwco.com"
+        },
+        {
+          "label": "BarclaysDEV",
+          "value": "barclays-dev.mdp.wtwco.com"
+        },
+        {
+          "label": "BarclaysMdp",
+          "value": "barclays-mdp.m3tasite.net"
+        },
+        {
+          "label": "BarclaysPRE-PROD",
+          "value": "barclays-preprod.mdp.wtwco.com"
+        },
+        {
+          "label": "BarclaysTEST",
+          "value": "barclaystest.assure.wtwco.com"
+        },
+        {
+          "label": "BarclaysUAT",
+          "value": "barclays-uat.mdp.wtwco.com"
+        },
+        {
+          "label": "Care",
+          "value": "care.assure.wtwco.com"
+        },
+        {
+          "label": "CareDEV",
+          "value": "caredev.assure.wtwco.com"
+        },
+        {
+          "label": "CareTEST",
+          "value": "caretest.assure.wtwco.com"
+        },
+        {
+          "label": "CareUAT",
+          "value": "careuat.assure.wtwco.com"
+        },
+        {
+          "label": "Dhl",
+          "value": "dhl.assure.wtwco.com"
+        },
+        {
+          "label": "DhlDEV",
+          "value": "dhldev.assure.wtwco.com"
+        },
+        {
+          "label": "DhlTEST",
+          "value": "dhltest.assure.wtwco.com"
+        },
+        {
+          "label": "DhlUAT",
+          "value": "dhluat.assure.wtwco.com"
+        },
+        {
+          "label": "Fca",
+          "value": "fca.assure.wtwco.com"
+        },
+        {
+          "label": "FcaDEV",
+          "value": "fcadev.assure.wtwco.com"
+        },
+        {
+          "label": "FcaTEST",
+          "value": "fcatest.assure.wtwco.com"
+        },
+        {
+          "label": "FcaUAT",
+          "value": "fcauat.assure.wtwco.com"
+        },
+        {
+          "label": "Geenergy",
+          "value": "geenergy.assure.wtwco.com"
+        },
+        {
+          "label": "GeenergyDEV",
+          "value": "geenergydev.assure.wtwco.com"
+        },
+        {
+          "label": "GeenergyTEST",
+          "value": "geenergytest.assure.wtwco.com"
+        },
+        {
+          "label": "GeenergyUAT",
+          "value": "geenergyuat.assure.wtwco.com"
+        },
+        {
+          "label": "Gsk",
+          "value": "gsk.assure.wtwco.com"
+        },
+        {
+          "label": "GskDEV",
+          "value": "gskdev.assure.wtwco.com"
+        },
+        {
+          "label": "Gsks",
+          "value": "gsks.assure.wtwco.com"
+        },
+        {
+          "label": "GsksDEV",
+          "value": "gsksdev.assure.wtwco.com"
+        },
+        {
+          "label": "GsksTEST",
+          "value": "gskstest.assure.wtwco.com"
+        },
+        {
+          "label": "GsksUAT",
+          "value": "gsksuat.assure.wtwco.com"
+        },
+        {
+          "label": "GskTEST",
+          "value": "gsktest.assure.wtwco.com"
+        },
+        {
+          "label": "GskUAT",
+          "value": "gskuat.assure.wtwco.com"
+        },
+        {
+          "label": "Hbos",
+          "value": "hbos.assure.wtwco.com"
+        },
+        {
+          "label": "HbosDEV",
+          "value": "hbosdev.assure.wtwco.com"
+        },
+        {
+          "label": "HbosTEST",
+          "value": "hbostest.assure.wtwco.com"
+        },
+        {
+          "label": "HbosUAT",
+          "value": "hbosuat.assure.wtwco.com"
+        },
+        {
+          "label": "Hsbc",
+          "value": "hsbc.assure.wtwco.com"
+        },
+        {
+          "label": "HsbcDEV",
+          "value": "hsbcdev.assure.wtwco.com"
+        },
+        {
+          "label": "HsbcTEST",
+          "value": "hsbctest.assure.wtwco.com"
+        },
+        {
+          "label": "HsbcUAT",
+          "value": "hsbcuat.assure.wtwco.com"
+        },
+        {
+          "label": "Jpmorgan",
+          "value": "jpmorgan.assure.wtwco.com"
+        },
+        {
+          "label": "JpmorganDEV",
+          "value": "jpmorgandev.assure.wtwco.com"
+        },
+        {
+          "label": "JpmorganTEST",
+          "value": "jpmorgantest.assure.wtwco.com"
+        },
+        {
+          "label": "JpmorganUAT",
+          "value": "jpmorganuat.assure.wtwco.com"
+        },
+        {
+          "label": "Lifesight",
+          "value": "lifesight.assure.wtwco.com"
+        },
+        {
+          "label": "LifesightDEV",
+          "value": "lifesightdev.assure.wtwco.com"
+        },
+        {
+          "label": "LifesightTEST",
+          "value": "lifesighttest.assure.wtwco.com"
+        },
+        {
+          "label": "LifesightUAT",
+          "value": "lifesightuat.assure.wtwco.com"
+        },
+        {
+          "label": "Lloyds",
+          "value": "lloyds.assure.wtwco.com"
+        },
+        {
+          "label": "LloydsDEV",
+          "value": "lloydsdev.assure.wtwco.com"
+        },
+        {
+          "label": "LloydsTEST",
+          "value": "https://lloydstest.assure.wtwco.com"
+        },
+        {
+          "label": "LloydsUAT",
+          "value": "lloydsuat.assure.wtwco.com"
+        },
+        {
+          "label": "Natwest",
+          "value": "natwest.assure.wtwco.com"
+        },
+        {
+          "label": "NatwestDEV",
+          "value": "natwestdev.assure.wtwco.com"
+        },
+        {
+          "label": "NatwestTEST",
+          "value": "https://natwesttest.assure.wtwco.com"
+        },
+        {
+          "label": "NatwestUAT",
+          "value": "natwestuat.assure.wtwco.com"
+        },
+        {
+          "label": "Pensionsdashboard",
+          "value": "pensionsdashboard.assure.wtwco.com"
+        },
+        {
+          "label": "PensionsdashboardDEV",
+          "value": "pensionsdashboarddev.assure.wtwco.com"
+        },
+        {
+          "label": "PensionsdashboardTEST",
+          "value": "pensionsdashboardtest.assure.wtwco.com"
+        },
+        {
+          "label": "PensionsdashboardUAT",
+          "value": "pensionsdashboarduat.assure.wtwco.com"
+        },
+        {
+          "label": "PruDbpensions",
+          "value": "pru-dbpensions.assure.wtwco.com"
+        },
+        {
+          "label": "PruDbpensionsDEV",
+          "value": "pru-dbpensionsdev.assure.wtwco.com"
+        },
+        {
+          "label": "PruDbpensionsTEST",
+          "value": "pru-dbpensionstest.assure.wtwco.com"
+        },
+        {
+          "label": "PruDbpensionsUAT",
+          "value": "pru-dbpensionsuat.assure.wtwco.com"
+        },
+        {
+          "label": "Rwh",
+          "value": "rwh.assure.wtwco.com"
+        },
+        {
+          "label": "RwhDEV",
+          "value": "rwhdev.assure.wtwco.com"
+        },
+        {
+          "label": "RwhTEST",
+          "value": "rwhtest.assure.wtwco.com"
+        },
+        {
+          "label": "RwhUAT",
+          "value": "rwhuat.assure.wtwco.com"
+        },
+        {
+          "label": "Sainsburys",
+          "value": "sainsburys.assure.wtwco.com"
+        },
+        {
+          "label": "SainsburysDEV",
+          "value": "sainsburysdev.assure.wtwco.com"
+        },
+        {
+          "label": "SainsburysTEST",
+          "value": "https://sainsburystest.assure.wtwco.com"
+        },
+        {
+          "label": "SainsburysUAT",
+          "value": "sainsburysuat.assure.wtwco.com"
+        },
+        {
+          "label": "Vodafone",
+          "value": "vodafone.assure.wtwco.com"
+        },
+        {
+          "label": "VodafoneDEV",
+          "value": "vodafonedev.assure.wtwco.com"
+        },
+        {
+          "label": "VodafoneTEST",
+          "value": "vodafonetest.assure.wtwco.com"
+        },
+        {
+          "label": "VodafoneUAT",
+          "value": "vodafoneuat.assure.wtwco.com"
+        },
+        {
+          "label": "Wps",
+          "value": "wps.assure.wtwco.com"
+        },
+        {
+          "label": "WpsDEV",
+          "value": "wpsdev.assure.wtwco.com"
+        },
+        {
+          "label": "WpsTEST",
+          "value": "wpstest.assure.wtwco.com"
+        },
+        {
+          "label": "WpsUAT",
+          "value": "wpsuat.assure.wtwco.com"
+        },
+        {
+          "label": "Wtwlifesight",
+          "value": "wtwlifesight.assure.wtwco.com"
+        },
+        {
+          "label": "WtwlifesightDEV",
+          "value": "wtwlifesightdev.assure.wtwco.com"
+        },
+        {
+          "label": "WtwlifesightTEST",
+          "value": "wtwlifesighttest.assure.wtwco.com"
+        },
+        {
+          "label": "WtwlifesightUAT",
+          "value": "wtwlifesightuat.assure.wtwco.com"
+        },
+        {
+          "label": "WtwMdp",
+          "value": "wtw-mdp.m3tasite.net/barclays"
+        }
+      ]
+    },
+    {
+      "id": "dbCalculationStatus",
+      "label": "DB Calculation Status",
+      "multiSelect": true,
+      "values": [
+        "Blocked",
+        "Calc not accessible",
+        "No figures"
+      ]
+    },
+    {
+      "id": "dcLifestage",
+      "label": "DC Life Stage",
+      "multiSelect": true,
+      "values": [
+        "Approaching TRD",
+        "Close to TRD",
+        "Exceeded TRD",
+        "Far from TRD",
+        "Undefined"
+      ]
+    },
+    {
+      "id": "environment",
+      "label": "Environment",
+      "multiSelect": true,
+      "values": [
+        "DEV",
+        "PRE-PROD",
+        "PROD",
+        "UAT"
+      ]
+    },
+    {
+      "id": "hasAdditionalContributions",
+      "label": "Has Additional Contributions",
+      "multiSelect": true,
+      "values": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "id": "hasProtectedQuote",
+      "label": "Has Protected Quote",
+      "multiSelect": true,
+      "values": [
+        "Yes"
+      ]
+    },
+    {
+      "id": "isAuthenticated",
+      "label": "Is Authenticated",
+      "multiSelect": true,
+      "values": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "id": "isCalculationSuccessful",
+      "label": "Is Calculation Successful",
+      "multiSelect": true,
+      "values": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "id": "isWebChatEnabled",
+      "label": "Is Webchat enabled",
+      "multiSelect": true,
+      "values": [
+        "Yes"
+      ]
+    },
+    {
+      "id": "lifestage",
+      "label": "Life Stage",
+      "multiSelect": true,
+      "values": [
+        "Any",
+        "Close to latest retirement age",
+        "Eligible to apply for retirement",
+        "Eligible to retire",
+        "Established retiree",
+        "Late retirement",
+        "Newly retired",
+        "Not eligible to retire",
+        "Over latest retirement age",
+        "Pre-retiree",
+        "Undefined"
       ]
     },
     {
       "id": "memberStatus",
       "label": "Member Status",
       "multiSelect": true,
-      "values": ["Active", "Deferred", "Dependent", "Pensioner", "Readytoenroll"]
-    },
-    {
-      "id": "schemeType",
-      "label": "Scheme Type",
-      "multiSelect": true,
-      "values": ["DB", "DC"]
-    },
-    {
-      "id": "lifestage",
-      "label": "Lifestage",
-      "multiSelect": true,
       "values": [
-        "CloseToLatestRetirementAge",
-        "EligibleToApplyForRetirement",
-        "EligibleToRetire",
-        "EstablishedRetiree",
-        "LateRetirement",
-        "NewlyRetired",
-        "NotEligibleToRetire",
-        "OverLatestRetirementAge",
-        "PreRetiree",
-        "Undefined"
+        "Active",
+        "Any",
+        "Deferred",
+        "Dependent",
+        "Pensioner",
+        "Ready to enroll"
       ]
-    },
-    {
-      "id": "dcLifestage",
-      "label": "DC Lifestage",
-      "multiSelect": true,
-      "values": ["approachingTRD", "closeToTRD", "exceededTRD", "farFromTRD", "undefined"]
     },
     {
       "id": "retirementApplicationStatus",
       "label": "Retirement Application Status",
       "multiSelect": true,
       "values": [
-        "EligibleToStart",
-        "ExpiredRa",
-        "MinimumRetirementDateOutOfRange",
-        "NotEligibleToStart",
-        "RetirementCase",
-        "RetirementDateOutOfRange",
-        "StartedRa",
-        "SubmittedRa",
-        "TransferCase",
+        "Any",
+        "Eligible to start",
+        "Expired retirement application",
+        "Minimum retirement date out of range",
+        "Not eligible to start",
+        "Retirement case (paper)",
+        "Retirement date is out of range",
+        "Started retirement application",
+        "Submitted retirement application",
+        "Transfer case (paper)",
         "Undefined"
+      ]
+    },
+    {
+      "id": "schemeType",
+      "label": "Scheme Type",
+      "multiSelect": true,
+      "values": [
+        "DB",
+        "DC"
+      ]
+    },
+    {
+      "id": "tenantUrl",
+      "label": "Tenant URL",
+      "multiSelect": true,
+      "values": [
+        "Any",
+        "natwest-mdp.m3tasite.net",
+        "natwest-uat.mdp.wtwco.com"
       ]
     },
     {
@@ -148,127 +504,117 @@
       "label": "Transfer Application Status",
       "multiSelect": true,
       "values": [
-        "NotStartedTA",
-        "OutsideTA",
-        "StartedTA",
+        "Can't start TA",
+        "Not started TA",
+        "Outside transfer application",
+        "Started TA",
         "SubmitStarted",
-        "SubmittedTa",
-        "UnavailableTA",
+        "Submitted transfer application",
         "Undefined"
       ]
-    },
-    {
-      "id": "isAuthenticated",
-      "label": "Is Authenticated",
-      "multiSelect": true,
-      "values": ["Yes", "No"]
-    },
-    {
-      "id": "isCalculationSuccessful",
-      "label": "Is Calculation Successful",
-      "multiSelect": true,
-      "values": ["Yes", "No"]
-    },
-    {
-      "id": "hasAdditionalContributions",
-      "label": "Has Additional Contributions",
-      "multiSelect": true,
-      "values": ["Yes", "No"]
-    },
-    {
-      "id": "dbCalculationStatus",
-      "label": "DB Calculation Status",
-      "multiSelect": true,
-      "values": ["calcNotAccessible", "forbidden", "noFigures", "null"]
-    },
-    {
-      "id": "environment",
-      "label": "Environment",
-      "multiSelect": true,
-      "values": ["dev", "test", "uat"]
-    },
-    {
-      "id": "hasProtectedQuote",
-      "label": "Has Protected Quote",
-      "multiSelect": true,
-      "values": ["true", "false"]
-    },
-    {
-      "id": "isWebChatEnabled",
-      "label": "Is Web Chat Enabled",
-      "multiSelect": true,
-      "values": ["true", "false"]
-    },
-    {
-      "id": "hasHadProtectedQuotes",
-      "label": "Has Had Protected Quotes",
-      "multiSelect": true,
-      "values": ["true", "false"]
     },
     {
       "id": "wordingFlags",
       "label": "Wording Flags",
       "multiSelect": true,
       "values": [
-        "123",
-        "alertsIsAssureNotEpa",
-        "annuityBrokerElectronicHUBFull",
-        "annuityBrokerElectronicHUBTFC",
-        "annuityBrokerHUBFull",
-        "annuityBrokerHUBTFC",
-        "annuityLGFull",
-        "annuityLGTFC",
-        "annuityOMFull",
-        "annuityOMTFC",
+        "  category_2431",
+        " category_2013",
+        " category_2021",
+        " category_2023",
+        " category_2216",
+        " category_2248",
+        " category_2402",
+        " category_2403",
+        " category_2405",
+        " category_2407",
+        " category_2408",
+        " category_2409",
+        " category_2410",
+        " category_2411",
+        " category_2412",
+        " category_2413",
+        " category_2414",
+        " category_2415",
+        " category_2416",
+        " category_2417",
+        " category_2418",
+        " category_2419",
+        " category_2420",
+        " category_2421",
+        " category_2422",
+        " category_2423",
+        " category_2424",
+        " category_2425",
+        " category_2426",
+        " category_2427",
+        " category_2428",
+        " category_2429",
+        " category_2430",
+        " category_2432",
+        " category_2433",
+        " category_2434",
+        " category_2435",
+        " category_2448",
+        " category_2615",
+        " category_2616",
+        " category_2648",
+        " category_6003",
+        " category_6004",
+        " category_6005",
+        " category_6006",
+        " category_6008",
+        " category_DBAV",
+        " category_MSAV",
+        " scheme_0003",
+        " scheme_0004",
+        " scheme_0006",
+        " scheme_0011",
+        " scheme_0016",
+        " scheme_0017",
+        " scheme_0018",
+        " scheme_0019",
+        " scheme_0021",
+        " scheme_0022",
+        " scheme_0023",
+        " scheme_0024",
+        " scheme_0025",
+        " scheme_0026",
+        " scheme_0027",
+        " scheme_0028",
+        " scheme_0029",
+        " scheme_0032",
+        " scheme_0033",
+        " scheme_LYTS",
         "AVCDET",
-        "buyBackDCToDB",
-        "CalculationsOn",
         "CALPGE",
-        "cashLumpsum",
         "CDCRTL",
         "COE_DUE",
         "COE_OVERDUE",
+        "CalculationsOn",
         "ContactPreferenceNudge",
-        "dbcoreretirementapplication",
-        "dbcoreretirementapplication-expired",
-        "dbcoreretirementapplication-Started",
-        "dbcoreretirementapplication-Submitted",
-        "dbcoreretirementexplore",
-        "dbcoretransferexplore-Started",
-        "dbretirementquote",
-        "dbtransferquote",
-        "DC_Annuity_Consent_q1-DC_Annuity_yes",
         "DCAsOMOAnnuity",
         "DCBO",
-        "dcexploreoptions_sub1",
+        "DC_Annuity_Consent_q1-DC_Annuity_yes",
         "DC_LS_funds_take_taxfree-no",
         "DC_LS_funds_take_taxfree-yes",
         "DC_LS_ret_options_q-flexible_retirement",
         "DC_LS_ret_options_q-leaving_employment",
         "DC_LS_ret_options_q-opting_out",
+        "DC_LTA_1-no",
         "DC_LTA_1-yes",
+        "DC_LTA_2_A-no",
         "DC_LTA_2_A-yes",
         "DC_LTA_2_B-yes",
+        "DC_LTA_3_A-no",
         "DC_LTA_3_A-yes",
         "DC_LTA_3_B-yes",
         "DC_lump_sum_option_q1-DC_lumpsum_instalment_1",
         "DC_lump_sum_option_q1-DC_lumpsum_instalment_2",
-        "dcopenmarketsubjourney",
-        "dcretirementapplication-started",
-        "dcretirementapplication-Submitted",
         "DeathCasePresent",
-        "docuploadother",
-        "docuploadretirement",
-        "docuploadtransfer",
-        "expired",
         "EXPIREDRA",
-        "fullPension",
         "FullPension",
-        "fullPensionDCAsLumpSum",
-        "fullPensionDCAsOMOAnnuity",
-        "fullPensionDCAsTransfer",
-        "fullPensionDCAsUFPLS",
-        "fullPensionPIE",
+        "GEIFA7",
         "GMP",
         "GMPEARLY",
         "GMPEQCHECKED",
@@ -279,113 +625,83 @@
         "GMPPOST88",
         "GMPPRE88",
         "HASAB",
-        "hasAnnuityQuote",
         "HASAVC",
         "HASBS",
         "HASBSR",
         "HASDC",
-        "HasDCAssets",
-        "HasExternalAVCs",
         "HASLINKEDMEMBER",
-        "HasOps",
         "HASOPS",
-        "hasProtectedPensionAgeLT57",
         "HASPT",
         "HASPTR",
         "HASTI",
         "HASTMP",
-        "hubIsAssureNotEpa",
-        "idv_additionaldoc-idv_additional_yes",
+        "HasDCAssets",
+        "HasExternalAVCs",
+        "HasOps",
         "IncomeDrawdownAppInProgress",
-        "incomeDrawdownC2SITF",
-        "incomeDrawdownC2STFCC",
-        "incomeDrawdownC2STFCL",
-        "incomeDrawdownITF",
-        "incomeDrawdownLGITF",
-        "incomeDrawdownOMITF",
-        "incomeDrawdownOMTFC",
-        "incomeDrawdownTFC",
         "JurisdictionGuernsey",
         "JurisdictionIsleOfMan",
         "JurisdictionJersey",
-        "LandingPageNormalState",
         "LONGQUOTE",
         "LTA_1-yes",
         "LTA_2_A-yes",
         "LTA_2_B-yes",
         "LTA_3_A-yes",
         "LTA_3_B-yes",
+        "LandingPageNormalState",
+        "MPAA",
         "MandGPhase1User",
         "MobileAppOn",
         "ModellersOn",
-        "MPAA",
-        "nmpa_71_73",
-        "nmpa_post_73",
-        "nmpa_pre_71",
-        "NonUkBankCountry",
         "NOQUOTE",
-        "NRA_USED",
         "NRD_USED",
+        "NonUkBankCountry",
         "OPENIFAREFERRAL",
         "OVERADVICELIMIT",
-        "overTheRetirementQuoteLimit",
-        "overTheTransferQuoteLimit",
         "OVERTVLIMIT",
         "OVR554",
         "OVR654",
-        "PaperRetirementApplicationInProgress",
-        "PaperTransferApplicationInProgress",
         "PD-BOTH-DAY",
         "PD-LAST-DAY",
         "PD-MONTH-DAY",
-        "PendingRequest",
-        "PensionInput",
         "PNPA",
         "PPLFT",
-        "pre09ContributionToPension",
         "PROTECTEDTFC",
         "PRUAVC",
+        "PT_ELIGIBLE",
         "PT_INELIGIBILE",
+        "PaperRetirementApplicationInProgress",
+        "PaperTransferApplicationInProgress",
+        "PendingRequest",
+        "PensionInput",
         "QUOTE_CASES_AVAILABLE",
-        "reducedPension",
-        "reducedPensionDCAsLumpSum",
-        "reducedPensionDCAsOMOAnnuity",
-        "reducedPensionDCAsTransfer",
-        "reducedPensionDCAsUFPLS",
-        "reducedPensionPIE",
         "RequestedLumpSumLessThanMax",
-        "requestquote",
-        "RetirementDateRangeInvalid",
-        "SeeAltBeneficiaries",
-        "SeeBeneficiaries",
+        "SAAuthDetailsUpdateFailed",
+        "SAEmailChanged",
+        "SAMobileChanged",
+        "SAPasswordChanged",
         "SEEBS",
         "SEECAL",
-        "Seecalc",
         "SEEIN1",
-        "SeeInv",
-        "SeeJoiningLIF",
-        "SeeMyDetails",
         "SEEMYP",
         "SEENOM",
         "SEEPIL",
-        "SEEQH",
         "SELECTEDDATEOVERNRA",
-        "SelectedDateProtected",
         "SELECTEDDATEUNDERNRA",
         "SHORTQUOTE",
         "SMALLPOT",
+        "SPD",
         "SPDAFTER",
         "SPDBEFORE",
-        "sp_indicate_following-I_confirm",
         "SRD_USED",
-        "standAloneLumpsum",
-        "t2_destined-scheme-type-db",
-        "t2_destined-scheme-type-dc",
+        "SeeAltBeneficiaries",
+        "SeeBeneficiaries",
+        "SeeInv",
+        "SeeJoiningLIF",
+        "SeeMyDetails",
+        "Seecalc",
+        "SelectedDateProtected",
         "TENANTIS2UFPLS",
-        "transfer2",
-        "transfer3",
-        "transferDC",
-        "transferDCToDB",
         "TRD_USED",
         "TVGMPEQCHECKED",
         "TVGMPEQNOTCHECKED",
@@ -397,16 +713,345 @@
         "VideoStatementOpen",
         "WithdrawalStandardMode",
         "WithdrawalSummaryMode",
-        "YSEVAL"
+        "YSEVAL",
+        "alertsIsAssureNotEpa",
+        "annuityBrokerElectronicHUBFull",
+        "annuityBrokerElectronicHUBTFC",
+        "annuityBrokerHUBFull",
+        "annuityBrokerHUBTFC",
+        "annuityLGFull",
+        "annuityLGTFC",
+        "annuityOMFull",
+        "annuityOMTFC",
+        "buyBackDCToDB",
+        "cashLumpsum",
+        "category_0013",
+        "category_0014",
+        "category_0015",
+        "category_0018",
+        "category_1001",
+        "category_1002",
+        "category_1003",
+        "category_1004",
+        "category_1005",
+        "category_1006",
+        "category_1007",
+        "category_1008",
+        "category_1009",
+        "category_1010",
+        "category_1011",
+        "category_1012",
+        "category_1013",
+        "category_1014",
+        "category_1015",
+        "category_1016",
+        "category_1017",
+        "category_1018",
+        "category_1019",
+        "category_1020",
+        "category_1021",
+        "category_1022",
+        "category_1023",
+        "category_1024",
+        "category_1025",
+        "category_1026",
+        "category_1027",
+        "category_1028",
+        "category_1029",
+        "category_1030",
+        "category_1031",
+        "category_1032",
+        "category_1033",
+        "category_1034",
+        "category_1035",
+        "category_1036",
+        "category_1037",
+        "category_1038",
+        "category_1039",
+        "category_1040",
+        "category_1041",
+        "category_1042",
+        "category_1043",
+        "category_1044",
+        "category_1045",
+        "category_1046",
+        "category_1047",
+        "category_1048",
+        "category_1049",
+        "category_1050",
+        "category_1051",
+        "category_1052",
+        "category_1120",
+        "category_2010",
+        "category_2014",
+        "category_2215",
+        "category_2401",
+        "category_2404",
+        "category_4001",
+        "category_4002",
+        "category_4003",
+        "category_4004",
+        "category_6001",
+        "category_6002",
+        "category_6007",
+        "dbcoreretirementapplication",
+        "dbcoreretirementapplication-Started",
+        "dbcoreretirementapplication-Submitted",
+        "dbcoreretirementapplication-expired",
+        "dbcoretransferexplore-Started",
+        "dbretirementquote",
+        "dbtransferquote",
+        "dcexploreoptions_sub1",
+        "dcopenmarketsubjourney",
+        "dcretirementapplication-Submitted",
+        "dcretirementapplication-started",
+        "docuploadother",
+        "docuploadretirement",
+        "docuploadtransfer",
+        "expired",
+        "fullFlexiblePensionDCAsLumpSumAndChoice",
+        "fullPension",
+        "fullPension.DCAsAnnuityChoice.DCAs50PartnerAnnuity",
+        "fullPension.DCAsAnnuityChoice.DCAs67PartnerAnnuity",
+        "fullPension.DCAsAnnuityChoice.DCAsBrokerAnnuity",
+        "fullPension.DCAsAnnuityChoice.DCAsNilPartnerAnnuity",
+        "fullPension.DCAsAnnuityChoice.DCAsOMOAnnuity",
+        "fullPension.DCAsOMOAnnuity",
+        "fullPension.DCAsPCLS",
+        "fullPension.DCAsPCLSAndAnnuity.DCAs50PartnerAnnuity",
+        "fullPension.DCAsPCLSAndAnnuity.DCAs67PartnerAnnuity",
+        "fullPension.DCAsPCLSAndAnnuity.DCAsBrokerAnnuity",
+        "fullPension.DCAsPCLSAndAnnuity.DCAsNilPartnerAnnuity",
+        "fullPension.DCAsPCLSAndAnnuity.DCAsOMOAnnuity",
+        "fullPension.DCAsUFPLS",
+        "fullPension.fullFlexiblePension",
+        "fullPension.fullFlexiblePension.DCAsUFPLS",
+        "fullPension.fullFlexiblePension.DCAsUFPLS.customizeDependantPension",
+        "fullPension.fullFlexiblePension.DCAsUFPLS.halfDependantPension",
+        "fullPension.fullFlexiblePension.DCAsUFPLS.maxDependantPension",
+        "fullPension.fullFlexiblePension.DCAsUFPLS.minDependantPension",
+        "fullPension.fullFlexiblePension.customizeDependantPension",
+        "fullPension.fullFlexiblePension.halfDependantPension",
+        "fullPension.fullFlexiblePension.maxDependantPension",
+        "fullPension.fullFlexiblePension.minDependantPension",
+        "fullPension.fullStandardPension",
+        "fullPension.fullStandardPension.DCAsUFPLS",
+        "fullPension.fullStandardPension.DCAsUFPLS.customizeDependantPension",
+        "fullPension.fullStandardPension.DCAsUFPLS.halfDependantPension",
+        "fullPension.fullStandardPension.DCAsUFPLS.maxDependantPension",
+        "fullPension.fullStandardPension.DCAsUFPLS.minDependantPension",
+        "fullPension.fullStandardPension.customizeDependantPension",
+        "fullPension.fullStandardPension.halfDependantPension",
+        "fullPension.fullStandardPension.maxDependantPension",
+        "fullPension.fullStandardPension.minDependantPension",
+        "fullPensionDCAsLumpSum",
+        "fullPensionDCAsLumpSumAndChoice.DCAsAnnuityChoice.DCAs50PartnerAnnuity",
+        "fullPensionDCAsLumpSumAndChoice.DCAsAnnuityChoice.DCAs67PartnerAnnuity",
+        "fullPensionDCAsLumpSumAndChoice.DCAsAnnuityChoice.DCAsBrokerAnnuity",
+        "fullPensionDCAsLumpSumAndChoice.DCAsAnnuityChoice.DCAsOMOAnnuity",
+        "fullPensionDCAsLumpSumAndChoice.DCAsOMOAnnuity",
+        "fullPensionDCAsLumpSumAndChoice.DCAsUFPLSFullyTaxable",
+        "fullPensionDCAsLumpSumAndChoice.fullFlexiblePensionDCAsLumpSumAndChoice.DCAsUFPLS",
+        "fullPensionDCAsLumpSumAndChoice.fullFlexiblePensionDCAsLumpSumAndChoice.DCAsUFPLS.halfDependantPension",
+        "fullPensionDCAsLumpSumAndChoice.fullFlexiblePensionDCAsLumpSumAndChoice.DCAsUFPLS.maxDependantPension",
+        "fullPensionDCAsLumpSumAndChoice.fullFlexiblePensionDCAsLumpSumAndChoice.DCAsUFPLS.minDependantPension",
+        "fullPensionDCAsLumpSumAndChoice.fullStandardPensionDCAsLumpSumAndChoice.DCAsUFPLS",
+        "fullPensionDCAsLumpSumAndChoice.fullStandardPensionDCAsLumpSumAndChoice.DCAsUFPLS.halfDependantPension",
+        "fullPensionDCAsLumpSumAndChoice.fullStandardPensionDCAsLumpSumAndChoice.DCAsUFPLS.maxDependantPension",
+        "fullPensionDCAsLumpSumAndChoice.fullStandardPensionDCAsLumpSumAndChoice.DCAsUFPLS.minDependantPension",
+        "fullPensionDCAsOMOAnnuity",
+        "fullPensionDCAsTransfer",
+        "fullPensionDCAsUFPLS",
+        "fullPensionPIE",
+        "fullPensionSurrender.noSurrenderSP",
+        "fullPensionSurrender.surrenderSP",
+        "fullStandardPensionDCAsLumpSumAndChoice",
+        "hasAnnuityQuote",
+        "hasProtectedPensionAgeLT57",
+        "hubIsAssureNotEpa",
+        "idv_additionaldoc-idv_additional_yes",
+        "idv_identity_consent-idv_consent_yes",
+        "incomeDrawdownC2SITF",
+        "incomeDrawdownC2STFCC",
+        "incomeDrawdownC2STFCL",
+        "incomeDrawdownITF",
+        "incomeDrawdownLGITF",
+        "incomeDrawdownOMITF",
+        "incomeDrawdownOMTFC",
+        "incomeDrawdownTFC",
+        "nmpa_71_73",
+        "nmpa_post_73",
+        "nmpa_pre_71",
+        "overTheRetirementQuoteLimit",
+        "overTheTransferQuoteLimit",
+        "platform:iPhone",
+        "pre09ContributionToPension",
+        "reducedPension",
+        "reducedPension.DCAsAnnuityChoice.DCAs50PartnerAnnuity",
+        "reducedPension.DCAsAnnuityChoice.DCAs67PartnerAnnuity",
+        "reducedPension.DCAsAnnuityChoice.DCAsBrokerAnnuity",
+        "reducedPension.DCAsAnnuityChoice.DCAsNilPartnerAnnuity",
+        "reducedPension.DCAsAnnuityChoice.DCAsOMOAnnuity",
+        "reducedPension.DCAsOMOAnnuity",
+        "reducedPension.DCAsPCLS",
+        "reducedPension.DCAsPCLSAndAnnuity.DCAs50PartnerAnnuity",
+        "reducedPension.DCAsPCLSAndAnnuity.DCAs67PartnerAnnuity",
+        "reducedPension.DCAsPCLSAndAnnuity.DCAsBrokerAnnuity",
+        "reducedPension.DCAsPCLSAndAnnuity.DCAsNilPartnerAnnuity",
+        "reducedPension.DCAsPCLSAndAnnuity.DCAsOMOAnnuity",
+        "reducedPension.DCAsUFPLS",
+        "reducedPension.reducedFlexiblePension",
+        "reducedPension.reducedFlexiblePension.DCAsUFPLS",
+        "reducedPension.reducedFlexiblePension.DCAsUFPLS.halfDependantPension",
+        "reducedPension.reducedFlexiblePension.DCAsUFPLS.maxDependantPension",
+        "reducedPension.reducedFlexiblePension.DCAsUFPLS.minDependantPension",
+        "reducedPension.reducedFlexiblePension.halfDependantPension",
+        "reducedPension.reducedFlexiblePension.maxDependantPension",
+        "reducedPension.reducedFlexiblePension.minDependantPension",
+        "reducedPension.reducedStandardPension",
+        "reducedPension.reducedStandardPension.DCAsUFPLS",
+        "reducedPension.reducedStandardPension.DCAsUFPLS.halfDependantPension",
+        "reducedPension.reducedStandardPension.DCAsUFPLS.maxDependantPension",
+        "reducedPension.reducedStandardPension.DCAsUFPLS.minDependantPension",
+        "reducedPension.reducedStandardPension.halfDependantPension",
+        "reducedPension.reducedStandardPension.maxDependantPension",
+        "reducedPension.reducedStandardPension.minDependantPension",
+        "reducedPensionDCAsLumpSum",
+        "reducedPensionDCAsLumpSum.reducedFlexiblePensionDCAsLumpSum",
+        "reducedPensionDCAsLumpSum.reducedFlexiblePensionDCAsLumpSum.halfDependantPension",
+        "reducedPensionDCAsLumpSum.reducedFlexiblePensionDCAsLumpSum.maxDependantPension",
+        "reducedPensionDCAsLumpSum.reducedFlexiblePensionDCAsLumpSum.minDependantPension",
+        "reducedPensionDCAsLumpSum.reducedStandardPensionDCAsLumpSum",
+        "reducedPensionDCAsLumpSum.reducedStandardPensionDCAsLumpSum.halfDependantPension",
+        "reducedPensionDCAsLumpSum.reducedStandardPensionDCAsLumpSum.maxDependantPension",
+        "reducedPensionDCAsLumpSum.reducedStandardPensionDCAsLumpSum.minDependantPension",
+        "reducedPensionDCAsOMOAnnuity",
+        "reducedPensionDCAsTransfer",
+        "reducedPensionDCAsUFPLS",
+        "reducedPensionPIE",
+        "reducedPensionSurrender.noSurrenderSP",
+        "reducedPensionSurrender.surrenderSP",
+        "requestquote",
+        "scheme_0001",
+        "scheme_0002",
+        "scheme_0003",
+        "scheme_0004",
+        "scheme_0005",
+        "scheme_0006",
+        "scheme_0007",
+        "scheme_0008",
+        "scheme_0010",
+        "scheme_0011",
+        "scheme_0012",
+        "scheme_0013",
+        "scheme_0014",
+        "scheme_0015",
+        "scheme_0016",
+        "scheme_0017",
+        "scheme_0018",
+        "scheme_0019",
+        "scheme_0020",
+        "scheme_0021",
+        "scheme_0022",
+        "scheme_0023",
+        "scheme_0024",
+        "scheme_0025",
+        "scheme_0026",
+        "scheme_0027",
+        "scheme_0028",
+        "scheme_0029",
+        "scheme_0030",
+        "scheme_0031",
+        "scheme_0032",
+        "scheme_0033",
+        "scheme_0034",
+        "scheme_1000",
+        "scheme_1003",
+        "scheme_2000",
+        "scheme_3000",
+        "scheme_4000",
+        "scheme_5000",
+        "scheme_6000",
+        "scheme_7000",
+        "scheme_9000",
+        "scheme_9001",
+        "scheme_9002",
+        "scheme_9005",
+        "scheme_ASTR",
+        "scheme_EQDC",
+        "scheme_G001",
+        "scheme_G002",
+        "scheme_G003",
+        "scheme_G004",
+        "scheme_L1DB",
+        "scheme_L1YT",
+        "scheme_L2DB",
+        "scheme_LFDB",
+        "scheme_LYTS",
+        "scheme_RA20",
+        "scheme_RA96",
+        "scheme_RAAS",
+        "scheme_RASC",
+        "sp_indicate_following-I_confirm",
+        "standAloneLumpsum",
+        "t2_destined-scheme-type-db",
+        "t2_destined-scheme-type-dc",
+        "tranche_adjustmentGMPEq_NILGMPEQ",
+        "tranche_post97_LPI5",
+        "tranche_pre97Excess_LPI5GMPEARLY",
+        "transfer2",
+        "transfer3",
+        "transferDC",
+        "transferDCToDB",
+        "valentinas"
       ]
     }
   ],
   "operators": [
-    { "id": "=", "label": "equals" },
-    { "id": "!=", "label": "not equals" },
-    { "id": "IN", "label": "in" },
-    { "id": "NOT IN", "label": "not in" },
-    { "id": "CONTAINS", "label": "contains" }
+    {
+      "id": "=",
+      "label": "IS",
+      "description": "equals single value"
+    },
+    {
+      "id": "!=",
+      "label": "IS NOT",
+      "description": "not equals"
+    },
+    {
+      "id": "IN",
+      "label": "IS ONE OF",
+      "description": "matches any of multiple values"
+    },
+    {
+      "id": "NOT IN",
+      "label": "IS NONE OF",
+      "description": "matches none of multiple values"
+    },
+    {
+      "id": "HAS",
+      "label": "HAS",
+      "description": "contains value (for arrays like wordingFlags)"
+    },
+    {
+      "id": "HAS ONE OF",
+      "label": "HAS ONE OF",
+      "description": "contains any of multiple values"
+    },
+    {
+      "id": "HAS ALL OF",
+      "label": "HAS ALL OF",
+      "description": "contains all of multiple values"
+    },
+    {
+      "id": "HAS NONE OF",
+      "label": "HAS NONE OF",
+      "description": "contains none of multiple values"
+    }
   ],
-  "keywords": ["AND", "OR", "NOT", "SHOW", "HIDE", "IF", "WHERE", "FROM"]
+  "keywords": [
+    "AND",
+    "OR",
+    "NOT"
+  ]
 }

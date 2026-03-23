@@ -1,0 +1,357 @@
+le(s)
+
+Syntactic legibility
+
+In order to make the access conditions and logic we create easy to understand and debug
+We will establish a syntax that enables easy readability either through familiarity to other logic/query languages or to plain English, using syntactic sugar where needed
+
+(The syntax should be legible even without help from the interface which is being worked on as part of MAB-16717)
+
+Syntactic flexibility
+
+In order to remove the limitations on access logic which have led to convoluted workarounds previously
+We will establish a syntax that gives content managers logically expressive power to create a full range of conditions
+
+(The syntax should allow us to recreate all the conditions we currently have without additional complexity and enable us to create conditions that would previously have required maintenance overhead of multiple items or otherwise be impossible.)
+
+Syntactic reusability
+
+In order to keep expressions of access conditions and logic concise and to reduce maintenance overhead of logic across multiple locations
+We will establish a syntax and a method that enable content managers to define and reuse expressions with a shorthand that would then be substituted for the stated conditions
+
+(The syntax should in the first instance allow us to simply lengthy strings like those that list, for example, multiple tenants, and in the process decouple of URL management from expression of tenant inclusion or exclusion within access strings. In a further case, reusability as a principle could enable Content Managers to manage features, i.e., conditions for groups of items that should all change in lockstep – however, this might also be achieved by other means.)
+
+Key requirements
+
+1. Attribute references
+
+In order to match conditions to specify parts of a member’s access key as received by the content service
+We will provide the ability to reference attributes of that key
+
+Key challenges/questions
+
+Where do these get stored and how could values for validation be defined?
+2. Comparison operators
+
+In order to allow for the setting and checking of conditions against the member’s access key
+We will, as a minimum, provide the equivalent of comparison operators for EQUALS or IS that can be used against one or multiple values
+
+3. Combination operators
+
+In order to provide flexibility around how different conditions are used together
+We will, as a minimum, provide the equivalent of AND, OR, and NOT operators
+
+(OR here meaning inclusive-OR, although we leave open the possibility for exclusive-OR)
+
+Key challenges/questions
+
+NOT might be better represented by HIDE FROM as an existing convention (in contrast to SHOW TO) – so do we need more syntactically-friendly operators?
+A: We discussed this and we believe sticking to NOT (i.e., conventional query language syntax) will be better for developers now and for debugging in future.
+4. Precedence overrides
+
+In order to override default operator precedence and to enable more complex combinations and sequencing of conditions
+We will provide the ability to group conditions and their operators to be parsed and evaluated together as a single nested conditional statement
+
+Key challenges/questions
+
+Scope question: do we want to address the fact that access logic can be spread across multiple layers, and do we want special inheritance/overrides for items in this way?
+5. Expression definition and reusability
+
+In order to speed up the handling of conditions and enable their reusability from a single source/definition
+We will provide templating and substitution so that content managers can define and reference groups of conditions with a single handle
+
+Key challenges/questions
+
+Storage: Reusable expressions will need to be stored in a way that allows CMs to easily cross-reference (in keeping with the legibility principle)
+They should be stored on a single, easily accessible list (if expressions are stored across multiple items then we recreate the original problem of dispersed conditions)
+If not stored on a standard content item, this cross-referencing may be more difficult.
+Definition: Who will be free to define reusable expressions?
+If defined on a content item, we have a limit within Acoustic of 50 repeatable fields/sub-structures.
+If not defined on a content items we need to consider permissions, deployment/synchronisation management, etc.
+Naming: What will the conventions around naming reusable expressions be?
+Substitution: Reusable expressions will need to be substituted in an efficient way so that we don’t increase performance overhead.
+If stored as a content item and we’re using the current set-up, presumably the expressions will need to be part of the globals returned by Acoustic, but the problem we face is that the globals themselves require an access key, so we have a circular sequencing issue.
+If substituting from outside a content item, we risk needing to make an additional call from within the content service which could slow performance.
+Nestedness/recursion: should it be possible for reusable expressions to themselves contain reusable expressions?
+Assumption on consequences: no, because this would have effects on performance and would also decrease legibility even if it increased flexibility.
+Does not having this feature severely limit what we can do or prevent us from recreating the logic we have?
+Q: separation of different access threads/concerns? In order to simplify construction and legibility, we could for example group and explain wording flags
+A: We’ll stick with a single field for access logic for now, because of the need to represent complexity / expressive power and because of the overhead of checks.
+Metrics
+
+Requirement
+
+Current viability
+
+Current minimum item count
+
+Comparison operators: conjunctive
+
+Possible.
+
+4
+
+Comparison operators: disjunctive
+
+Possible.
+
+3
+
+Comparison operators: negatory
+
+Only possible with workaround, i.e., multiple personas.
+
+3
+
+Combination operators: conjunctive
+
+3
+
+Combination operators: disjunctive
+
+Combination operators: negatory
+
+Precedence wrappers
+
+Substitutable expressions
+
+Syntax possibilities
+
+Requirement
+
+JQL
+
+jql-like
+
+“Plain English” syntax
+
+Attributes
+
+single words referenced directly
+
+multiple words wrapped in quotation marks (with type in square brackets), e.g., “Acoustic Links[paragraph]”
+
+Use keys for attributes.
+
+Wrap all values in double quotation marks.
+
+“tenants”
+
+“wordingFlags”
+
+Use keys for attributes.
+
+Wrap all values in double quotation marks.
+
+“tenants”
+
+“wordingFlags”
+
+Values
+
+single words can be added raw or wrapped in quotation marks
+
+multi-word values must be wrapped in quotation marks
+
+Wrap in double quotation marks.
+
+“GMPOnlyMember”
+
+“Yes”
+
+Assumption: we have no need for purely numerical values at present.
+
+Wrap in double quotation marks.
+
+“GMPOnlyMember”
+
+“Yes”
+
+Assumption: we have no need for purely numerical values at present.
+
+Comparison operators: single and negatory
+
+= / !=
+
+== / !=
+
+IS
+
+Comparison operators: numerical
+
+=, >, <, >=, <=, !=
+
+==, >, <, >=, <=, !=
+
+IS, IS GT, IS LT, IS GTOREQ, IS LTOREQ, IS NOT
+
+Comparison operators: partial?
+
+~, !=
+
+*not sure if needed: useful for tenant matching but risky?
+
+Comparison operators: conjunctive (AND)
+
+n/a
+
+EVERY
+
+IS ALL OF
+
+Comparison operators: disjunctive (OR)
+
+IN (…, …)
+
+IN
+
+IS ONE OF
+
+Comparison operators: negatory
+
+NOT IN (…, …)
+
+NOT IN
+
+IS NONE OF
+
+Comparison operators: exclusive OR?
+
+n/a
+
+*not sure if needed
+
+IS ONLY ONE OF
+
+Combination operators: conjunctive
+
+AND
+
+AND
+
+AND
+
+Combination operators: disjunctive
+
+OR
+
+OR
+
+OR
+
+Combination operators: negatory
+
+NOT
+
+NOT
+
+NOT
+
+Combination operators: exclusive OR?
+
+n/a
+
+XOR (not sure if needed)
+
+XOR (not sure if needed)
+
+Precedence wrappers
+
+(...)
+
+(...)
+
+(...)
+
+Substitutable expressions
+
+n/a
+
+[[template:Natwest]]
+
+[[feature:ProtectedQuotes]]
+
+[[template:Natwest]]
+
+[[feature:ProtectedQuotes]]
+
+Test cases
+
+#1. Comparison operator with single value
+
+Acoustic item: Authenticated users
+
+ID: e6fcff2d-61e4-46c3-a0bb-7c1339c31cbe
+
+Plain English summary: "Is Authenticated" IS "Yes"
+
+#2. Comparison operator requiring single match among multiple values
+
+Acoustic item: DHL User Access Group
+
+ID: 3ac59906-d0ad-400c-9961-2076539f4f58
+
+Plain English summary: "Tenants" IS ONE OF ("dhldev.assure.wtwco.com" OR "dhluat.assure.wtwco.com" OR "dhltest.assure.wtwco.com" OR "dhl.assure.wtwco.com")
+
+Note: Even though this summary includes parentheses these are just to group together values under a single comparison operator. Sub-expression precedence is covered under a different requirement.
+
+#3. Comparison operator requiring all matches to multiple values
+
+Acoustic item: LandingPageNormalState + ModellersON AG (contains two Personas under the “Show To” field)
+
+ID: 53178414-9f2c-43d6-9ab0-aa96fe0ca103
+
+Plain English summary: "Wording Flags" HAS "LandingPageNormalState" AND "Wording Flags" HAS "ModellersOn"
+
+Parent: tasklist panel 100
+
+Example representation: “Wording Flags” IS ALL OF (“LandingPageNormalState”, “ModellersOn”)
+
+Note: The only way to achieve this in our current set-up is by creating two separate Personas each with the wording flag condition inside. So the current Access Group contains two separate Personas since the Wording flags each need their own expression. The idea of this requirement is to achieve this so the conditions above can effectively be refactored into a single expression.
+
+#4. Comparison operator not matching
+
+#4. Combination operators: conjunctive
+
+Acoustic item: DB members with AVCs MinAge 50
+
+ID: 02fe1f41-f973-4a41-8859-359a96893c0f
+
+Plain English summary: SHOW WHEN "Scheme Type" IS "DB" AND "Has Additional Contributions" IS "Yes"
+
+#5. Combination operators: disjunctive
+
+#6. Combination operators: negatory
+
+Acoustic item: Hide from (Natwest DB Core clients)
+
+ID: b98df6ab-bc76-4f1b-b30b-94efd6cd7472
+
+Plain English summary: NOT ("Is Authenticated" IS "Yes" AND "Tenants" IS ONE OF ("natwestuat.assure.wtwco.com" OR "natwestdev.assure.wtwco.com" OR "natwesttest.assure.wtwco.com" OR "http://natwest.assure.wtwco.com ") AND "Wording Flags" HAS ONE OF ("GMPOnlyMember" OR "JurisdictionJersey" OR "JurisdictionGuernsey" OR "JurisdictionIsleOfMan"))
+
+Note: Even though this summary includes parentheses these are just to group together values under a single comparison operator. Sub-expression precedence is covered under a different requirement.
+
+#7. Precedence overrides
+
+Acoustic items (and IDs): the Access Groups for core_db_hub (e0e0167f-cbc9-46b1-b2c8-06aea31b1c0b) are
+
+DB Core clients (1ea14586-3dae-47c1-b2bd-8627d9100f09)
+Natwest DB Core clients (non-pensioners) AG (For DB Core hub) (bd3a9c44-d021-4fc4-92e6-7702c20d3e2f)
+Insurer DB core member authenticated (06d39ac4-85b1-4f23-8ebd-af2c6a6c08f1)
+Plain English summary: ("Tenants" IS ONE OF ("rwhuat.assure.wtwco.com" OR "rwhdev.assure.wtwco.com" OR "rwhtest.assure.wtwco.com" OR "http://rwh.assure.wtwco.com " OR "wpsuat.assure.wtwco.com" OR "http://wps.assure.wtwco.com " OR "wpsdev.assure.wtwco.com" OR "wpstest.assure.wtwco.com" OR "geenergyuat.assure.wtwco.com" OR "http://geenergy.assure.wtwco.com " OR "geenergydev.assure.wtwco.com" OR "geenergytest.assure.wtwco.com" OR "pru-dbpensionsuat.assure.wtwco.com" OR "pru-dbpensionstest.assure.wtwco.com" OR "http://pru-dbpensions.assure.wtwco.com ") AND "Environment" IS ONE OF ("DEV" OR "PRE-PROD" OR "PROD" OR "UAT") AND "Scheme Type" IS "DB" AND "Member Status" IS ONE OF ("Active" OR "Deferred")) OR ("Is Authenticated" IS "Yes" AND "Tenants" IS ONE OF ("natwestuat.assure.wtwco.com" OR "natwestdev.assure.wtwco.com" OR "natwesttest.assure.wtwco.com" OR "natwest.assure.wtwco.com") AND "Wording Flags" HAS ONE OF ("GMPOnlyMember" OR "JurisdictionJersey" OR "JurisdictionGuernsey" OR "JurisdictionIsleOfMan") AND NOT "Member Status" IS "Pensioner") OR (SHOW WHEN "Is Authenticated" IS "Yes" AND "Tenants" IS ONE OF ("pru-dbpensionsdev.assure.wtwco.com" OR "pru-dbpensionsuat.assure.wtwco.com" OR "pru-dbpensionstest.assure.wtwco.com" OR "pru-dbpensions.assure.wtwco.com") AND "Wording Flags" HAS "MandGPhase1User")
+
+Note: These in theory should comprise a single feature-style “Access Group” but the limitations of the current content model mean that it can’t be represented this way in Acoustic. So the test here is whether we can represent expressions from all these Access Groups in a single string.
+
+#8. Representing expressions with a substitutable shorthand
+
+Acoustic item: Feature "Bereavement"
+
+Plain English summary: SHOW WHEN "Is Authenticated" IS "No" AND "Tenants" IS ONE OF ("natwestuat.assure.wtwco.com" OR "natwestdev.assure.wtwco.com" OR "natwesttest.assure.wtwco.com" OR "natwest.assure.wtwco.com" OR "gskdev.assure.wtwco.com" OR "gskuat.assure.wtwco.com" OR "gsktest.assure.wtwco.com" OR "gsk.assure.wtwco.com" OR "sainsburysdev.assure.wtwco.com" OR "sainsburysuat.assure.wtwco.com" OR "sainsburystest.assure.wtwco.com" OR "sainsburys.assure.wtwco.com" OR "fcauat.assure.wtwco.com" OR "fcadev.assure.wtwco.com" OR "fcatest.assure.wtwco.com" OR "fca.assure.wtwco.com" OR "wpsuat.assure.wtwco.com" OR "wpstest.assure.wtwco.com" OR "wps.assure.wtwco.com" OR "wpsdev.assure.wtwco.com" OR "rwhuat.assure.wtwco.com" OR "rwhtest.assure.wtwco.com" OR "rwh.assure.wtwco.com" OR "rwhdev.assure.wtwco.com" OR "lloydsdev.assure.wtwco.com" OR "lloydsuat.assure.wtwco.com" OR "lloydstest.assure.wtwco.com" OR "lloyds.assure.wtwco.com" OR "hbosdev.assure.wtwco.com" OR "hbosuat.assure.wtwco.com" OR "hbostest.assure.wtwco.com" OR "hbos.assure.wtwco.com" OR "astrazenecadev.assure.wtwco.com" OR "astrazenecauat.assure.wtwco.com" OR "astrazenecatest.assure.wtwco.com" OR "astrazeneca.assure.wtwco.com" OR "vodafonedev.assure.wtwco.com" OR "vodafoneuat.assure.wtwco.com" OR "vodafonetest.assure.wtwco.com" OR "vodafone.assure.wtwco.com" OR "geenergydev.assure.wtwco.com" OR "geenergyuat.assure.wtwco.com" OR "geenergytest.assure.wtwco.com" OR "geenergy.assure.wtwco.com" OR "caredev.assure.wtwco.com" OR "careuat.assure.wtwco.com" OR "caretest.assure.wtwco.com" OR "care.assure.wtwco.com" OR "pru-dbpensionsdev.assure.wtwco.com" OR "pru-dbpensionsuat.assure.wtwco.com" OR "pru-dbpensionstest.assure.wtwco.com" OR "pru-dbpensions.assure.wtwco.com" OR "lifesightdev.assure.wtwco.com" OR "lifesightuat.assure.wtwco.com" OR "lifesighttest.assure.wtwco.com" OR "lifesight.assure.wtwco.com" OR "dhldev.assure.wtwco.com" OR "dhluat.assure.wtwco.com" OR "dhltest.assure.wtwco.com" OR "dhl.assure.wtwco.com" OR "wtwlifesightdev.assure.wtwco.com" OR "wtwlifesightuat.assure.wtwco.com" OR "wtwlifesighttest.assure.wtwco.com" OR "wtwlifesight.assure.wtwco.com")
+
+Example representation: SHOW WHEN "Is Authenticated" IS "No" AND {Natwest} OR {GSK} OR {Sainsbury's} OR {FCA} OR {WPS} OR {RWH} OR {Lloyds} OR {HBOS} OR {AstraZeneca} OR {Vodafone} OR {GEEnergy} OR {Care} OR {M&G} OR {LifeSight} OR {WTWLifeSight}
+
+… in which each part within curly braces {...} can be substituted for the relevant condition, e.g.,
+
+{Natwest} => `"Tenants" IS ONE OF ("natwestuat.assure.wtwco.com" OR "natwestdev.assure.wtwco.com" OR "natwesttest.assure.wtwco.com" OR "natwest.assure.wtwco.com")
+
+These defined expressions can then be reused across multiple access strings.

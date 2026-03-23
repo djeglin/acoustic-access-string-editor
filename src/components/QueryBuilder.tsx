@@ -28,12 +28,100 @@ interface Group {
   items: QueryItem[];
 }
 
-type QueryItem = Condition | Group;
+// A feature is a predefined query snippet shown as a badge
+interface Feature {
+  type: 'feature';
+  id: string;
+  featureName: string;
+  featureLabel: string;
+  conjunction: 'AND' | 'OR';
+}
+
+type QueryItem = Condition | Group | Feature;
+
+// Predefined templates (pre-fill condition values)
+const TEMPLATES = [
+  {
+    id: 'prod-active-db',
+    label: 'Production Active DB Members',
+    field: 'environment',
+    operator: '=',
+    value: 'PROD',
+  },
+  {
+    id: 'uat-testing',
+    label: 'UAT Testing Environment',
+    field: 'environment',
+    operator: '=',
+    value: 'UAT',
+  },
+  {
+    id: 'authenticated-users',
+    label: 'Authenticated Users Only',
+    field: 'isAuthenticated',
+    operator: '=',
+    value: 'Yes',
+  },
+  {
+    id: 'successful-calculations',
+    label: 'Successful Calculations',
+    field: 'isCalculationSuccessful',
+    operator: '=',
+    value: 'Yes',
+  },
+];
+
+// Predefined features (special query snippets)
+const FEATURES = [
+  {
+    id: 'retirement-eligible',
+    name: 'retirement-eligible',
+    label: 'Retirement Eligible',
+    description: 'Members eligible for retirement',
+  },
+  {
+    id: 'transfer-in-progress',
+    name: 'transfer-in-progress',
+    label: 'Transfer In Progress',
+    description: 'Members with active transfer applications',
+  },
+  {
+    id: 'high-value-member',
+    name: 'high-value-member',
+    label: 'High Value Member',
+    description: 'Members with high portfolio value',
+  },
+  {
+    id: 'pending-documents',
+    name: 'pending-documents',
+    label: 'Pending Documents',
+    description: 'Members with pending document uploads',
+  },
+];
 
 // Load configuration from JSON file
 const FIELDS = filterConfig.fields;
 const OPERATORS = filterConfig.operators;
 const KEYWORDS = filterConfig.keywords;
+
+// Type for field values - can be string or object with label/value
+type FieldValue = string | { label: string; value: string };
+
+// Helper to get the actual value (for storage/query)
+function getValueFromFieldValue(fv: FieldValue): string {
+  return typeof fv === 'string' ? fv : fv.value;
+}
+
+// Helper to get the display label
+function getLabelFromFieldValue(fv: FieldValue): string {
+  return typeof fv === 'string' ? fv : fv.label;
+}
+
+// Helper to find label for a stored value
+function findLabelForValue(values: FieldValue[], storedValue: string): string {
+  const found = values.find(v => getValueFromFieldValue(v) === storedValue);
+  return found ? getLabelFromFieldValue(found) : storedValue;
+}
 
 // Syntax highlighting for query preview
 function highlightQuery(query: string): string {
@@ -44,14 +132,18 @@ function highlightQuery(query: string): string {
 
   // Patterns for different token types
   const patterns: { regex: RegExp; className: string }[] = [
+    // Template syntax [[template:name]]
+    { regex: /\[\[template:[^\]]+\]\]/, className: 'qb-hl-template' },
+    // Feature syntax [[feature:name]]
+    { regex: /\[\[feature:[^\]]+\]\]/, className: 'qb-hl-feature' },
     // Quoted strings (values)
     { regex: /(["'])(?:(?!\1)[^\\]|\\.)*\1/, className: 'qb-hl-value' },
     // Keywords (AND, OR, etc)
     { regex: new RegExp(`\\b(${KEYWORDS.join('|')})\\b`, 'i'), className: 'qb-hl-keyword' },
     // Fields (known field names)
     { regex: new RegExp(`\\b(${FIELDS.map(f => f.id).join('|')})\\b`), className: 'qb-hl-field' },
-    // Operators
-    { regex: /!=|>=|<=|=|>|<|CONTAINS|NOT IN|IN/i, className: 'qb-hl-operator' },
+    // Operators (order matters - longer first)
+    { regex: /HAS NONE OF|HAS ALL OF|HAS ONE OF|NOT IN|HAS|!=|IN|=/i, className: 'qb-hl-operator' },
     // Parentheses
     { regex: /[()]/, className: 'qb-hl-paren' },
   ];
@@ -102,6 +194,27 @@ function createCondition(conjunction: 'AND' | 'OR' = 'AND'): Condition {
     field: FIELDS[0]?.id || 'tenants',
     operator: '=',
     value: '',
+    conjunction,
+  };
+}
+
+function createFeature(featureName: string, featureLabel: string, conjunction: 'AND' | 'OR' = 'AND'): Feature {
+  return {
+    type: 'feature',
+    id: generateId(),
+    featureName,
+    featureLabel,
+    conjunction,
+  };
+}
+
+function createConditionFromTemplate(template: typeof TEMPLATES[0], conjunction: 'AND' | 'OR' = 'AND'): Condition {
+  return {
+    type: 'condition',
+    id: generateId(),
+    field: template.field,
+    operator: template.operator,
+    value: template.value,
     conjunction,
   };
 }
@@ -158,6 +271,23 @@ function parseQueryToItems(query: string): QueryItem[] {
         continue;
       }
 
+      // Check for feature syntax [[feature:name]]
+      const featureMatch = str.match(/^\[\[feature:([^\]]+)\]\]/);
+      if (featureMatch) {
+        const featureName = featureMatch[1];
+        const featureDef = FEATURES.find(f => f.name === featureName);
+        result.push({
+          type: 'feature',
+          id: generateId(),
+          featureName,
+          featureLabel: featureDef?.label || featureName,
+          conjunction: result.length === 0 ? 'AND' : currentConjunction,
+        });
+        str = str.substring(featureMatch[0].length).trim();
+        currentConjunction = 'AND';
+        continue;
+      }
+
       // Check for group (parentheses)
       if (str.startsWith('(')) {
         let depth = 1;
@@ -189,16 +319,34 @@ function parseQueryToItems(query: string): QueryItem[] {
       const field = fieldMatch[1];
       str = str.substring(fieldMatch[0].length).trim();
 
-      // Match operator
-      const opMatch = str.match(/^(!=|NOT IN|IN|=|CONTAINS)\s*/i);
+      // Match operator - order matters (longer operators first)
+      const opMatch = str.match(/^(HAS NONE OF|HAS ALL OF|HAS ONE OF|NOT IN|HAS|!=|IN|=)\s*/i);
       if (!opMatch) break;
 
       const operator = opMatch[1].toUpperCase();
       str = str.substring(opMatch[0].length).trim();
 
-      // Extract value
-      const { value, rest } = extractValue(str);
-      str = rest;
+      // Extract value - handle multi-value format ("val1", "val2")
+      let value = '';
+      if (str.startsWith('(')) {
+        // Multi-value format: ("value1", "value2")
+        const closeParenIndex = str.indexOf(')');
+        if (closeParenIndex > 0) {
+          const multiValueStr = str.substring(1, closeParenIndex);
+          // Extract all quoted values
+          const valueMatches = multiValueStr.match(/"([^"]+)"/g);
+          if (valueMatches) {
+            value = valueMatches.map(v => v.slice(1, -1)).join(', ');
+          }
+          str = str.substring(closeParenIndex + 1).trim();
+        }
+      } else {
+        // Single value
+        const { value: extractedValue, rest } = extractValue(str);
+        // Remove surrounding quotes if present
+        value = extractedValue.replace(/^["']|["']$/g, '');
+        str = rest;
+      }
 
       result.push({
         type: 'condition',
@@ -221,6 +369,8 @@ function parseQueryToItems(query: string): QueryItem[] {
 export function QueryBuilder({ value = '', onChange, disabled = false, onItemsChange }: QueryBuilderProps) {
   const [items, setItems] = useState<QueryItem[]>([createCondition('AND')]);
   const [draggedId, setDraggedId] = useState<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
+  const [justDroppedId, setJustDroppedId] = useState<string | null>(null);
   const initializedRef = useRef(false);
 
   // Update items when value prop changes (e.g., from Acoustic)
@@ -243,6 +393,24 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
     }
   }, [items, onItemsChange]);
 
+  // Format value(s) according to language rules - always wrap in double quotes
+  const formatValue = (value: string, operator: string): string => {
+    // Check if this is a multi-value (comma separated)
+    const values = value.split(',').map(v => v.trim()).filter(Boolean);
+
+    // Multi-value operators: IN, NOT IN, HAS ONE OF, HAS ALL OF, HAS NONE OF
+    const multiValueOperators = ['IN', 'NOT IN', 'HAS ONE OF', 'HAS ALL OF', 'HAS NONE OF'];
+
+    if (multiValueOperators.includes(operator) && values.length > 0) {
+      // Format as: ("value1", "value2", "value3")
+      const quotedValues = values.map(v => `"${v}"`).join(', ');
+      return `(${quotedValues})`;
+    }
+
+    // Single value - always wrap in double quotes
+    return `"${value}"`;
+  };
+
   // Build query string recursively
   const buildQueryFromItems = (itemList: QueryItem[]): string => {
     const parts: string[] = [];
@@ -252,12 +420,14 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
 
       if (item.type === 'condition') {
         if (!item.field || !item.value) return;
-        const val = item.value.includes(' ') ? `"${item.value}"` : item.value;
-        part = `${item.field} ${item.operator} ${val}`;
+        const formattedValue = formatValue(item.value, item.operator);
+        part = `${item.field} ${item.operator} ${formattedValue}`;
       } else if (item.type === 'group') {
         const groupContent = buildQueryFromItems(item.items);
         if (!groupContent) return;
         part = `(${groupContent})`;
+      } else if (item.type === 'feature') {
+        part = `[[feature:${item.featureName}]]`;
       }
 
       if (part) {
@@ -359,6 +529,22 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
     updateItems([...items, newGroup]);
   };
 
+  const addTemplateToRoot = (templateId: string) => {
+    const template = TEMPLATES.find(t => t.id === templateId);
+    if (template) {
+      const conjunction = items.length > 0 ? 'AND' : 'AND';
+      updateItems([...items, createConditionFromTemplate(template, conjunction)]);
+    }
+  };
+
+  const addFeatureToRoot = (featureId: string) => {
+    const feature = FEATURES.find(f => f.id === featureId);
+    if (feature) {
+      const conjunction = items.length > 0 ? 'AND' : 'AND';
+      updateItems([...items, createFeature(feature.name, feature.label, conjunction)]);
+    }
+  };
+
   const addConditionToGroup = (groupId: string) => {
     updateItems(addItemToGroup(items, groupId, createCondition('AND')));
   };
@@ -393,27 +579,43 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
   // ========== DRAG AND DROP ==========
 
   const handleDragStart = (e: React.DragEvent<HTMLDivElement>, id: string) => {
-    console.log('DRAG START:', id);
     setDraggedId(id);
     e.dataTransfer.effectAllowed = 'move';
     e.dataTransfer.setData('text/plain', id);
   };
 
   const handleDragEnd = () => {
-    console.log('DRAG END');
     setDraggedId(null);
+    setDragOverId(null);
   };
 
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>, targetId?: string) => {
     e.preventDefault();
     e.dataTransfer.dropEffect = 'move';
+    if (targetId && targetId !== draggedId) {
+      setDragOverId(targetId);
+    }
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    // Only clear if leaving the element entirely (not entering a child)
+    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+      setDragOverId(null);
+    }
+  };
+
+  const triggerDropAnimation = (id: string) => {
+    setJustDroppedId(id);
+    setTimeout(() => setJustDroppedId(null), 500);
   };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>, targetId: string) => {
     e.preventDefault();
-    console.log('DROP:', draggedId, 'onto', targetId);
 
-    if (!draggedId || draggedId === targetId) return;
+    if (!draggedId || draggedId === targetId) {
+      setDragOverId(null);
+      return;
+    }
 
     const draggedItem = findItemById(items, draggedId);
     if (!draggedItem) return;
@@ -449,14 +651,18 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
 
     updateItems(newItems);
     setDraggedId(null);
+    setDragOverId(null);
+    triggerDropAnimation(draggedId);
   };
 
   const handleDropIntoGroup = (e: React.DragEvent<HTMLDivElement>, groupId: string) => {
     e.preventDefault();
     e.stopPropagation();
-    console.log('DROP INTO GROUP:', draggedId, 'into', groupId);
 
-    if (!draggedId || draggedId === groupId) return;
+    if (!draggedId || draggedId === groupId) {
+      setDragOverId(null);
+      return;
+    }
 
     const draggedItem = findItemById(items, draggedId);
     if (!draggedItem) return;
@@ -469,16 +675,33 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
 
     updateItems(newItems);
     setDraggedId(null);
+    setDragOverId(null);
+    triggerDropAnimation(draggedId);
   };
 
   // Render a condition
-  const renderCondition = (condition: Condition, index: number) => (
-    <div
-      key={condition.id}
-      className={`qb-row ${draggedId === condition.id ? 'dragging' : ''}`}
-      onDragOver={handleDragOver}
-      onDrop={(e) => handleDrop(e, condition.id)}
-    >
+  const renderCondition = (condition: Condition, index: number) => {
+    const isDragging = draggedId === condition.id;
+    const isDragOver = dragOverId === condition.id && !isDragging;
+    const isJustDropped = justDroppedId === condition.id;
+
+    return (
+      <div
+        key={condition.id}
+        className={`qb-row ${isDragging ? 'dragging' : ''} ${isDragOver ? 'drag-over' : ''} ${isJustDropped ? 'just-dropped' : ''}`}
+        onDragOver={(e) => handleDragOver(e, condition.id)}
+        onDragLeave={handleDragLeave}
+        onDrop={(e) => handleDrop(e, condition.id)}
+      >
+        <div
+          className="qb-drag-handle"
+          draggable
+          onDragStart={(e) => handleDragStart(e, condition.id)}
+          onDragEnd={handleDragEnd}
+        >
+          <GripVertical size={16} />
+        </div>
+
       {index > 0 && (
         <select
           value={condition.conjunction}
@@ -490,15 +713,6 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
           <option value="OR">OR</option>
         </select>
       )}
-
-      <div
-        className="qb-drag-handle"
-        draggable
-        onDragStart={(e) => handleDragStart(e, condition.id)}
-        onDragEnd={handleDragEnd}
-      >
-        <GripVertical size={16} />
-      </div>
 
       <select
         value={condition.field}
@@ -524,16 +738,40 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
 
       {(() => {
         const field = FIELDS.find(f => f.id === condition.field);
-        const values = field?.values || [];
+        const values: FieldValue[] = field?.values || [];
+        // selectedValues contains actual stored values (e.g., URLs)
         const selectedValues = condition.value ? condition.value.split(',').map(v => v.trim()).filter(Boolean) : [];
 
         return (
           <div className="qb-multiselect">
+            <select
+              value=""
+              onChange={(e) => {
+                const newVal = e.target.value; // This is the actual value (URL)
+                if (newVal && !selectedValues.includes(newVal)) {
+                  const updated = [...selectedValues, newVal].join(', ');
+                  updateItem(condition.id, { value: updated });
+                }
+              }}
+              disabled={disabled}
+              className="qb-value-select"
+            >
+              <option value="">
+                {selectedValues.length > 0 ? '+ Add more...' : 'Select values...'}
+              </option>
+              {values
+                .filter(v => !selectedValues.includes(getValueFromFieldValue(v)))
+                .map(v => (
+                  <option key={getValueFromFieldValue(v)} value={getValueFromFieldValue(v)}>
+                    {getLabelFromFieldValue(v)}
+                  </option>
+                ))}
+            </select>
             {selectedValues.length > 0 && (
               <div className="qb-selected-tags">
                 {selectedValues.map(v => (
                   <span key={v} className="qb-tag">
-                    {v}
+                    {findLabelForValue(values, v)}
                     <button
                       type="button"
                       onClick={() => {
@@ -549,25 +787,6 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
                 ))}
               </div>
             )}
-            <select
-              value=""
-              onChange={(e) => {
-                const newVal = e.target.value;
-                if (newVal && !selectedValues.includes(newVal)) {
-                  const updated = [...selectedValues, newVal].join(', ');
-                  updateItem(condition.id, { value: updated });
-                }
-              }}
-              disabled={disabled}
-              className="qb-value-select"
-            >
-              <option value="">
-                {selectedValues.length > 0 ? '+ Add more...' : 'Select values...'}
-              </option>
-              {values.filter(v => !selectedValues.includes(v)).map(v => (
-                <option key={v} value={v}>{v}</option>
-              ))}
-            </select>
           </div>
         );
       })()}
@@ -581,35 +800,96 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
       </button>
     </div>
   );
+  };
+
+  // Render a feature
+  const renderFeature = (feature: Feature, index: number) => {
+    const isDragging = draggedId === feature.id;
+    const isDragOver = dragOverId === feature.id && !isDragging;
+    const isJustDropped = justDroppedId === feature.id;
+
+    return (
+      <div
+        key={feature.id}
+        className={`qb-row qb-feature-row ${isDragging ? 'dragging' : ''} ${isDragOver ? 'drag-over' : ''} ${isJustDropped ? 'just-dropped' : ''}`}
+        onDragOver={(e) => handleDragOver(e, feature.id)}
+        onDragLeave={handleDragLeave}
+        onDrop={(e) => handleDrop(e, feature.id)}
+      >
+        <div
+          className="qb-drag-handle"
+          draggable
+          onDragStart={(e) => handleDragStart(e, feature.id)}
+          onDragEnd={handleDragEnd}
+        >
+          <GripVertical size={16} />
+        </div>
+
+        {index > 0 && (
+          <select
+            value={feature.conjunction}
+            onChange={(e) => updateItem(feature.id, { conjunction: e.target.value as 'AND' | 'OR' })}
+            disabled={disabled}
+            className="qb-conjunction"
+          >
+            <option value="AND">AND</option>
+            <option value="OR">OR</option>
+          </select>
+        )}
+
+        <div className="qb-feature-badge">
+          <span className="qb-feature-icon">⚡</span>
+          <span className="qb-feature-label">{feature.featureLabel}</span>
+          <span className="qb-feature-name">[[feature:{feature.featureName}]]</span>
+        </div>
+
+        <button
+          onClick={() => removeItem(feature.id)}
+          disabled={disabled}
+          className="qb-remove"
+        >
+          <Trash2 size={16} />
+        </button>
+      </div>
+    );
+  };
 
   // Render a group
-  const renderGroup = (group: Group, index: number) => (
-    <div
-      key={group.id}
-      className={`qb-group ${draggedId === group.id ? 'dragging' : ''}`}
+  const renderGroup = (group: Group, index: number) => {
+    const isDragging = draggedId === group.id;
+    const isDragOver = dragOverId === group.id && !isDragging;
+    const isJustDropped = justDroppedId === group.id;
+
+    return (
+      <div
+        key={group.id}
+        className={`qb-group ${isDragging ? 'dragging' : ''} ${isDragOver ? 'drag-over' : ''} ${isJustDropped ? 'just-dropped' : ''}`}
     >
-      {index > 0 && (
-        <select
-          value={group.conjunction}
-          onChange={(e) => updateItem(group.id, { conjunction: e.target.value as 'AND' | 'OR' })}
-          disabled={disabled}
-          className="qb-conjunction qb-group-conjunction"
+      <div className="qb-group-header-row">
+        <div
+          className="qb-drag-handle"
+          draggable
+          onDragStart={(e) => handleDragStart(e, group.id)}
+          onDragEnd={handleDragEnd}
         >
-          <option value="AND">AND</option>
-          <option value="OR">OR</option>
-        </select>
-      )}
+          <GripVertical size={16} />
+        </div>
+
+        {index > 0 && (
+          <select
+            value={group.conjunction}
+            onChange={(e) => updateItem(group.id, { conjunction: e.target.value as 'AND' | 'OR' })}
+            disabled={disabled}
+            className="qb-conjunction qb-group-conjunction"
+          >
+            <option value="AND">AND</option>
+            <option value="OR">OR</option>
+          </select>
+        )}
+      </div>
 
       <div className="qb-group-box">
         <div className="qb-group-header">
-          <div
-            className="qb-drag-handle"
-            draggable
-            onDragStart={(e) => handleDragStart(e, group.id)}
-            onDragEnd={handleDragEnd}
-          >
-            <GripVertical size={16} />
-          </div>
           <span className="qb-group-label">Group</span>
           <button
             onClick={() => removeItem(group.id)}
@@ -622,12 +902,14 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
 
         <div
           className="qb-group-content"
-          onDragOver={handleDragOver}
+          onDragOver={(e) => handleDragOver(e)}
           onDrop={(e) => handleDropIntoGroup(e, group.id)}
         >
           {group.items.map((item, i) =>
             item.type === 'condition'
               ? renderCondition(item, i)
+              : item.type === 'feature'
+              ? renderFeature(item, i)
               : renderGroup(item, i)
           )}
 
@@ -651,17 +933,54 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
       </div>
     </div>
   );
+  };
 
   return (
     <div className={`query-builder ${disabled ? 'disabled' : ''}`}>
       <div className="qb-header">
         <div className="qb-title">Query Builder</div>
+        <div className="qb-presets">
+          <select
+            value=""
+            onChange={(e) => {
+              if (e.target.value) {
+                addTemplateToRoot(e.target.value);
+                e.target.value = '';
+              }
+            }}
+            disabled={disabled}
+            className="qb-preset-select qb-template-select"
+          >
+            <option value="">+ Add Template</option>
+            {TEMPLATES.map(t => (
+              <option key={t.id} value={t.id}>{t.label}</option>
+            ))}
+          </select>
+          <select
+            value=""
+            onChange={(e) => {
+              if (e.target.value) {
+                addFeatureToRoot(e.target.value);
+                e.target.value = '';
+              }
+            }}
+            disabled={disabled}
+            className="qb-preset-select qb-feature-select"
+          >
+            <option value="">+ Add Feature</option>
+            {FEATURES.map(f => (
+              <option key={f.id} value={f.id}>{f.label}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="qb-content">
         {items.map((item, index) =>
           item.type === 'condition'
             ? renderCondition(item, index)
+            : item.type === 'feature'
+            ? renderFeature(item, index)
             : renderGroup(item, index)
         )}
 
