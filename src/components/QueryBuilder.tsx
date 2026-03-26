@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import './QueryBuilder.css';
-import { Plus, Trash2, GripVertical, X } from 'lucide-react';
+import { Plus, Trash2, GripVertical, X, Copy, Check, ClipboardPaste } from 'lucide-react';
 import filterConfig from '../data/filterConfig.json';
 
 interface QueryBuilderProps {
@@ -73,6 +73,24 @@ const TEMPLATES = [
 
 // Predefined features (special query snippets)
 const FEATURES = [
+  {
+    id: 'db-core-members',
+    name: 'db-core-members',
+    label: 'DB Core Members',
+    description: 'DB core members',
+  },
+  {
+    id: 'dc-phase-2-landing-page',
+    name: 'dc-phase-2-landing-page',
+    label: 'DC Phase 2 Landing Page',
+    description: 'DC phase 2 landing page',
+  },
+  {
+    id: 'bereavement',
+    name: 'bereavement',
+    label: 'Bereavement Journey',
+    description: 'Bereavement journey',
+  },
   {
     id: 'retirement-eligible',
     name: 'retirement-eligible',
@@ -371,6 +389,10 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [dragOverId, setDragOverId] = useState<string | null>(null);
   const [justDroppedId, setJustDroppedId] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [showImportModal, setShowImportModal] = useState(false);
+  const [importQuery, setImportQuery] = useState('');
+  const [importError, setImportError] = useState('');
   const initializedRef = useRef(false);
 
   // Update items when value prop changes (e.g., from Acoustic)
@@ -515,6 +537,57 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
   };
 
   // Actions
+  const copyQueryToClipboard = () => {
+    const query = buildQueryFromItems(items);
+    navigator.clipboard.writeText(query).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
+
+  const openImportModal = () => {
+    setImportQuery('');
+    setImportError('');
+    setShowImportModal(true);
+  };
+
+  const handleImportQuery = () => {
+    if (!importQuery.trim()) {
+      setImportError('Please enter a query');
+      return;
+    }
+
+    try {
+      const parsed = parseQueryToItems(importQuery.trim());
+      // Check if parsing resulted in valid items (not just a default empty condition)
+      const hasValidContent = parsed.some(item => {
+        if (item.type === 'condition') {
+          return item.field && item.value;
+        }
+        if (item.type === 'feature') {
+          return item.featureName;
+        }
+        if (item.type === 'group') {
+          return item.items.length > 0;
+        }
+        return false;
+      });
+
+      if (!hasValidContent) {
+        setImportError('Could not parse query. Please check the syntax.');
+        return;
+      }
+
+      setItems(parsed);
+      onChange(buildQueryFromItems(parsed));
+      setShowImportModal(false);
+      setImportQuery('');
+      setImportError('');
+    } catch {
+      setImportError('Invalid query syntax. Please check and try again.');
+    }
+  };
+
   const addConditionToRoot = () => {
     updateItems([...items, createCondition('AND')]);
   };
@@ -939,7 +1012,24 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
     <div className={`query-builder ${disabled ? 'disabled' : ''}`}>
       <div className="qb-header">
         <div className="qb-title">Query Builder</div>
-        <div className="qb-presets">
+      </div>
+
+      <div className="qb-content">
+        {items.map((item, index) =>
+          item.type === 'condition'
+            ? renderCondition(item, index)
+            : item.type === 'feature'
+            ? renderFeature(item, index)
+            : renderGroup(item, index)
+        )}
+
+        <div className="qb-actions">
+          <button onClick={addConditionToRoot} disabled={disabled} className="qb-add">
+            <Plus size={16} /> Add Condition
+          </button>
+          <button onClick={addGroupToRoot} disabled={disabled} className="qb-add qb-add-group">
+            <Plus size={16} /> Add Group
+          </button>
           <select
             value=""
             onChange={(e) => {
@@ -975,26 +1065,24 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
         </div>
       </div>
 
-      <div className="qb-content">
-        {items.map((item, index) =>
-          item.type === 'condition'
-            ? renderCondition(item, index)
-            : item.type === 'feature'
-            ? renderFeature(item, index)
-            : renderGroup(item, index)
-        )}
-
-        <div className="qb-actions">
-          <button onClick={addConditionToRoot} disabled={disabled} className="qb-add">
-            <Plus size={16} /> Add Condition
+      <div className="qb-preview">
+        <div className="qb-preview-actions">
+          <button
+            onClick={openImportModal}
+            className="qb-preview-btn"
+            title="Import query"
+            disabled={disabled}
+          >
+            <ClipboardPaste size={14} />
           </button>
-          <button onClick={addGroupToRoot} disabled={disabled} className="qb-add qb-add-group">
-            <Plus size={16} /> Add Group
+          <button
+            onClick={copyQueryToClipboard}
+            className={`qb-preview-btn ${copied ? 'copied' : ''}`}
+            title={copied ? 'Copied!' : 'Copy query'}
+          >
+            {copied ? <Check size={14} /> : <Copy size={14} />}
           </button>
         </div>
-      </div>
-
-      <div className="qb-preview">
         <span
           className="qb-preview-code"
           dangerouslySetInnerHTML={{
@@ -1002,6 +1090,43 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
           }}
         />
       </div>
+
+      {showImportModal && (
+        <div className="qb-modal-overlay" onClick={() => setShowImportModal(false)}>
+          <div className="qb-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="qb-modal-header">
+              <h3>Import Query</h3>
+              <button onClick={() => setShowImportModal(false)} className="qb-modal-close">
+                <X size={18} />
+              </button>
+            </div>
+            <div className="qb-modal-body">
+              <p className="qb-modal-hint">Paste your query below. Example format:</p>
+              <code className="qb-modal-example">environment = "PROD" AND tenants = "example.com"</code>
+              <textarea
+                value={importQuery}
+                onChange={(e) => {
+                  setImportQuery(e.target.value);
+                  setImportError('');
+                }}
+                placeholder='e.g., environment = "PROD" AND isAuthenticated = "Yes"'
+                className="qb-modal-textarea"
+                rows={5}
+                autoFocus
+              />
+              {importError && <div className="qb-modal-error">{importError}</div>}
+            </div>
+            <div className="qb-modal-footer">
+              <button onClick={() => setShowImportModal(false)} className="qb-modal-btn qb-modal-btn-cancel">
+                Cancel
+              </button>
+              <button onClick={handleImportQuery} className="qb-modal-btn qb-modal-btn-import">
+                Import
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
