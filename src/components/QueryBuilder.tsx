@@ -539,10 +539,37 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
   // Actions
   const copyQueryToClipboard = () => {
     const query = buildQueryFromItems(items);
-    navigator.clipboard.writeText(query).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
+
+    // Fallback for iframes where navigator.clipboard is restricted
+    const fallbackCopy = (text: string) => {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+      document.body.removeChild(textarea);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(query).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }).catch(() => {
+        fallbackCopy(query);
+      });
+    } else {
+      fallbackCopy(query);
+    }
   };
 
   const openImportModal = () => {
