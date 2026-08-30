@@ -215,7 +215,7 @@
         },
         {
           "label": "LloydsTEST",
-          "value": "https://lloydstest.assure.wtwco.com"
+          "value": "lloydstest.assure.wtwco.com"
         },
         {
           "label": "LloydsUAT",
@@ -231,7 +231,7 @@
         },
         {
           "label": "NatwestTEST",
-          "value": "https://natwesttest.assure.wtwco.com"
+          "value": "natwesttest.assure.wtwco.com"
         },
         {
           "label": "NatwestUAT",
@@ -378,17 +378,6 @@
       ]
     },
     {
-      "id": "environment",
-      "label": "Environment",
-      "multiSelect": true,
-      "values": [
-        "DEV",
-        "PRE-PROD",
-        "PROD",
-        "UAT"
-      ]
-    },
-    {
       "id": "hasAdditionalContributions",
       "label": "Has Additional Contributions",
       "multiSelect": true,
@@ -487,16 +476,6 @@
       "values": [
         "DB",
         "DC"
-      ]
-    },
-    {
-      "id": "tenantUrl",
-      "label": "Tenant URL",
-      "multiSelect": true,
-      "values": [
-        "Any",
-        "natwest-mdp.m3tasite.net",
-        "natwest-uat.mdp.wtwco.com"
       ]
     },
     {

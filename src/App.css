@@ -13,8 +13,15 @@ body {
 /* App container */
 .app-container {
   padding: 16px;
-  height: 100%;
   box-sizing: border-box;
+}
+
+.app-container.embedded {
+  height: 100%;
+}
+
+.app-container.standalone {
+  min-height: 100%;
 }
 
 /* Loading state */

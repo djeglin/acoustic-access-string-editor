@@ -19,7 +19,7 @@ mv dist/index.html dist/assets/
 sed -i '' 's|./assets/||g' dist/assets/index.html
 
 echo "Deploying to Acoustic..."
-wchtools push -A -w --dir dist --password "$ACOUSTIC_API_KEY"
+wchtools push -A -w --dir dist --url "$ACOUSTIC_API_URL" --user "$ACOUSTIC_API_USER" --password "$ACOUSTIC_API_PASS"
 
 echo ""
 echo "Deployment complete!"

@@ -17,14 +17,14 @@ interface Condition {
   field: string;
   operator: string;
   value: string;
-  conjunction: 'AND' | 'OR';
+  conjunction: Conjunction;
 }
 
 // A group contains multiple items (conditions or nested groups)
 interface Group {
   type: 'group';
   id: string;
-  conjunction: 'AND' | 'OR';
+  conjunction: Conjunction;
   items: QueryItem[];
 }
 
@@ -34,27 +34,24 @@ interface Feature {
   id: string;
   featureName: string;
   featureLabel: string;
-  conjunction: 'AND' | 'OR';
+  conjunction: Conjunction;
 }
 
+type Conjunction = 'AND' | 'OR' | 'AND NOT';
 type QueryItem = Condition | Group | Feature;
+type ValueInputKind = 'select' | 'autocomplete' | 'freeText';
+type FieldValue = string | { label: string; value: string };
+
+interface FieldDefinition {
+  id: string;
+  label: string;
+  multiSelect?: boolean;
+  values?: FieldValue[];
+  valueInputKind?: ValueInputKind;
+}
 
 // Predefined templates (pre-fill condition values)
 const TEMPLATES = [
-  {
-    id: 'prod-active-db',
-    label: 'Production Active DB Members',
-    field: 'environment',
-    operator: '=',
-    value: 'PROD',
-  },
-  {
-    id: 'uat-testing',
-    label: 'UAT Testing Environment',
-    field: 'environment',
-    operator: '=',
-    value: 'UAT',
-  },
   {
     id: 'authenticated-users',
     label: 'Authenticated Users Only',
@@ -118,12 +115,16 @@ const FEATURES = [
 ];
 
 // Load configuration from JSON file
-const FIELDS = filterConfig.fields;
+const RETIRED_FIELD_IDS = new Set(['environment', 'tenantUrl']);
+const MULTI_VALUE_OPERATORS = ['IN', 'NOT IN', 'HAS ONE OF', 'HAS ALL OF', 'HAS NONE OF'];
+const FIELD_VALUE_INPUT_KIND_OVERRIDES: Record<string, ValueInputKind> = {
+  tenants: 'autocomplete',
+  wordingFlags: 'freeText',
+};
+
+const FIELDS = (filterConfig.fields as FieldDefinition[]).filter(field => !RETIRED_FIELD_IDS.has(field.id));
 const OPERATORS = filterConfig.operators;
 const KEYWORDS = filterConfig.keywords;
-
-// Type for field values - can be string or object with label/value
-type FieldValue = string | { label: string; value: string };
 
 // Helper to get the actual value (for storage/query)
 function getValueFromFieldValue(fv: FieldValue): string {
@@ -139,6 +140,323 @@ function getLabelFromFieldValue(fv: FieldValue): string {
 function findLabelForValue(values: FieldValue[], storedValue: string): string {
   const found = values.find(v => getValueFromFieldValue(v) === storedValue);
   return found ? getLabelFromFieldValue(found) : storedValue;
+}
+
+function parseStoredValues(value: string): string[] {
+  return value.split(',').map(v => v.trim()).filter(Boolean);
+}
+
+function joinStoredValues(values: string[]): string {
+  const seen = new Set<string>();
+  const ordered: string[] = [];
+
+  values.forEach(value => {
+    const trimmed = value.trim();
+    if (!trimmed || seen.has(trimmed)) return;
+    seen.add(trimmed);
+    ordered.push(trimmed);
+  });
+
+  return ordered.join(', ');
+}
+
+function isMultiValueOperator(operator: string): boolean {
+  return MULTI_VALUE_OPERATORS.includes(operator);
+}
+
+function createLegacyField(fieldId: string): FieldDefinition {
+  return {
+    id: fieldId,
+    label: `${fieldId} (legacy)`,
+    multiSelect: true,
+    values: [],
+    valueInputKind: 'freeText',
+  };
+}
+
+function getFieldDefinition(fieldId: string): FieldDefinition {
+  return FIELDS.find(field => field.id === fieldId) || createLegacyField(fieldId);
+}
+
+function getValueInputKind(field: FieldDefinition): ValueInputKind {
+  return field.valueInputKind || FIELD_VALUE_INPUT_KIND_OVERRIDES[field.id] || 'select';
+}
+
+interface ConditionValueInputProps {
+  conditionId: string;
+  field: FieldDefinition;
+  operator: string;
+  value: string;
+  disabled: boolean;
+  onChange: (value: string) => void;
+}
+
+function ConditionValueInput({
+  conditionId,
+  field,
+  operator,
+  value,
+  disabled,
+  onChange,
+}: ConditionValueInputProps) {
+  const [inputValue, setInputValue] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+  const [highlightedIndex, setHighlightedIndex] = useState(0);
+
+  const selectedValues = parseStoredValues(value);
+  const inputKind = getValueInputKind(field);
+  const fieldValues = field.values || [];
+  const fieldLabel = field.label;
+  const isWordingFlagsField = field.id === 'wordingFlags';
+  const multiValueMode = inputKind !== 'select' || isMultiValueOperator(operator);
+  const suggestionOptions = fieldValues
+    .map(option => ({
+      label: getLabelFromFieldValue(option),
+      value: getValueFromFieldValue(option),
+    }))
+    .filter(option => !selectedValues.includes(option.value));
+  const filteredSuggestions = suggestionOptions.filter(option => {
+    const needle = inputValue.trim().toLowerCase();
+    if (!needle) return true;
+    return option.label.toLowerCase().includes(needle) || option.value.toLowerCase().includes(needle);
+  });
+
+  useEffect(() => {
+    setInputValue('');
+    setIsOpen(false);
+    setHighlightedIndex(0);
+  }, [conditionId, field.id, operator]);
+
+  useEffect(() => {
+    setHighlightedIndex(0);
+  }, [inputValue]);
+
+  const updateValues = (nextValues: string[]) => {
+    onChange(joinStoredValues(nextValues));
+  };
+
+  const addToken = (token: string) => {
+    const trimmed = token.trim();
+    if (!trimmed) return;
+    updateValues([...selectedValues, trimmed]);
+    setInputValue('');
+    setIsOpen(false);
+  };
+
+  const removeToken = (token: string) => {
+    updateValues(selectedValues.filter(valueToKeep => valueToKeep !== token));
+  };
+
+  const commitInputValue = () => {
+    if (!inputValue.trim()) return;
+
+    const exactMatch = filteredSuggestions.find(option =>
+      option.label.toLowerCase() === inputValue.trim().toLowerCase() ||
+      option.value.toLowerCase() === inputValue.trim().toLowerCase()
+    );
+
+    addToken(exactMatch?.value || inputValue);
+  };
+
+  if (inputKind === 'select' && !multiValueMode) {
+    return (
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        disabled={disabled}
+        className="qb-value-select"
+        aria-label={`${fieldLabel} value`}
+      >
+        <option value="">Select value...</option>
+        {fieldValues.map(option => {
+          const optionValue = getValueFromFieldValue(option);
+          return (
+            <option key={optionValue} value={optionValue}>
+              {getLabelFromFieldValue(option)}
+            </option>
+          );
+        })}
+      </select>
+    );
+  }
+
+  if (inputKind === 'select') {
+    return (
+      <div className="qb-multiselect">
+        <select
+          value=""
+          onChange={(e) => {
+            if (e.target.value) {
+              addToken(e.target.value);
+            }
+          }}
+          disabled={disabled}
+          className="qb-value-select"
+          aria-label={`${fieldLabel} values`}
+        >
+          <option value="">
+            {selectedValues.length > 0 ? '+ Add more...' : 'Select values...'}
+          </option>
+          {fieldValues
+            .filter(option => !selectedValues.includes(getValueFromFieldValue(option)))
+            .map(option => {
+              const optionValue = getValueFromFieldValue(option);
+              return (
+                <option key={optionValue} value={optionValue}>
+                  {getLabelFromFieldValue(option)}
+                </option>
+              );
+            })}
+        </select>
+        {selectedValues.length > 0 && (
+          <div className="qb-selected-tags" aria-label={`Selected ${fieldLabel} values`}>
+            {selectedValues.map(selectedValue => (
+              <span key={selectedValue} className="qb-tag">
+                {findLabelForValue(fieldValues, selectedValue)}
+                <button
+                  type="button"
+                  onClick={() => removeToken(selectedValue)}
+                  disabled={disabled}
+                  className="qb-tag-remove"
+                  aria-label={`Remove ${findLabelForValue(fieldValues, selectedValue)}`}
+                >
+                  <X size={12} />
+                </button>
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="qb-token-field">
+      <div className="qb-token-input-shell">
+        <input
+          value={inputValue}
+          onChange={(e) => {
+            setInputValue(e.target.value);
+            if (inputKind === 'autocomplete') {
+              setIsOpen(true);
+            }
+          }}
+          onFocus={() => {
+            if (inputKind === 'autocomplete') {
+              setIsOpen(true);
+            }
+          }}
+          onBlur={() => {
+            window.setTimeout(() => setIsOpen(false), 100);
+            if (inputKind === 'freeText' && inputValue.trim()) {
+              commitInputValue();
+            }
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Backspace' && !inputValue && selectedValues.length > 0) {
+              e.preventDefault();
+              removeToken(selectedValues[selectedValues.length - 1]);
+              return;
+            }
+
+            if (e.key === 'Escape') {
+              setIsOpen(false);
+              return;
+            }
+
+            if (inputKind === 'autocomplete' && e.key === 'ArrowDown' && filteredSuggestions.length > 0) {
+              e.preventDefault();
+              setIsOpen(true);
+              setHighlightedIndex(current => (current + 1) % filteredSuggestions.length);
+              return;
+            }
+
+            if (inputKind === 'autocomplete' && e.key === 'ArrowUp' && filteredSuggestions.length > 0) {
+              e.preventDefault();
+              setIsOpen(true);
+              setHighlightedIndex(current => (current - 1 + filteredSuggestions.length) % filteredSuggestions.length);
+              return;
+            }
+
+            const shouldCreateToken =
+              e.key === 'Enter' ||
+              (inputKind === 'freeText' && isWordingFlagsField && e.key === ';') ||
+              (inputKind !== 'freeText' && e.key === ',');
+
+            if (shouldCreateToken) {
+              if (!inputValue.trim()) return;
+              e.preventDefault();
+
+              if (inputKind === 'autocomplete' && isOpen && filteredSuggestions[highlightedIndex]) {
+                addToken(filteredSuggestions[highlightedIndex].value);
+                return;
+              }
+
+              commitInputValue();
+            }
+          }}
+          disabled={disabled}
+          className="qb-token-input"
+          placeholder={inputKind === 'autocomplete' ? 'Search or add value...' : 'Type a value and press Enter'}
+          aria-label={`${fieldLabel} value`}
+          aria-autocomplete={inputKind === 'autocomplete' ? 'list' : undefined}
+          aria-expanded={inputKind === 'autocomplete' ? isOpen : undefined}
+          aria-controls={inputKind === 'autocomplete' ? `${conditionId}-suggestions` : undefined}
+          role={inputKind === 'autocomplete' ? 'combobox' : undefined}
+        />
+        {inputKind === 'autocomplete' && isOpen && filteredSuggestions.length > 0 && (
+          <div
+            id={`${conditionId}-suggestions`}
+            className="qb-suggestions"
+            role="listbox"
+            aria-label={`${fieldLabel} suggestions`}
+          >
+            {filteredSuggestions.slice(0, 8).map((option, index) => (
+              <button
+                key={option.value}
+                type="button"
+                className={`qb-suggestion ${index === highlightedIndex ? 'active' : ''}`}
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  addToken(option.value);
+                }}
+                role="option"
+                aria-selected={index === highlightedIndex}
+              >
+                <span className="qb-suggestion-label">{option.label}</span>
+                {option.label !== option.value && (
+                  <span className="qb-suggestion-meta">{option.value}</span>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {selectedValues.length > 0 && (
+        <div className="qb-selected-tags" aria-label={`Selected ${fieldLabel} values`}>
+          {selectedValues.map(selectedValue => (
+            <span key={selectedValue} className="qb-tag">
+              {findLabelForValue(fieldValues, selectedValue)}
+              <button
+                type="button"
+                onClick={() => removeToken(selectedValue)}
+                disabled={disabled}
+                className="qb-tag-remove"
+                aria-label={`Remove ${findLabelForValue(fieldValues, selectedValue)}`}
+              >
+                <X size={12} />
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+
+      <span className="qb-sr-only" aria-live="polite">
+        {selectedValues.length} {fieldLabel} value{selectedValues.length === 1 ? '' : 's'} selected
+      </span>
+    </div>
+  );
 }
 
 // Syntax highlighting for query preview
@@ -205,7 +523,7 @@ function generateId(): string {
   return Math.random().toString(36).substring(2, 9);
 }
 
-function createCondition(conjunction: 'AND' | 'OR' = 'AND'): Condition {
+function createCondition(conjunction: Conjunction = 'AND'): Condition {
   return {
     type: 'condition',
     id: generateId(),
@@ -216,7 +534,7 @@ function createCondition(conjunction: 'AND' | 'OR' = 'AND'): Condition {
   };
 }
 
-function createFeature(featureName: string, featureLabel: string, conjunction: 'AND' | 'OR' = 'AND'): Feature {
+function createFeature(featureName: string, featureLabel: string, conjunction: Conjunction = 'AND'): Feature {
   return {
     type: 'feature',
     id: generateId(),
@@ -226,7 +544,7 @@ function createFeature(featureName: string, featureLabel: string, conjunction: '
   };
 }
 
-function createConditionFromTemplate(template: typeof TEMPLATES[0], conjunction: 'AND' | 'OR' = 'AND'): Condition {
+function createConditionFromTemplate(template: typeof TEMPLATES[0], conjunction: Conjunction = 'AND'): Condition {
   return {
     type: 'condition',
     id: generateId(),
@@ -269,15 +587,20 @@ function parseQueryToItems(query: string): QueryItem[] {
   };
 
   // Simple tokenizer - split by AND/OR while preserving groups
-  const parseConditions = (input: string, defaultConjunction: 'AND' | 'OR' = 'AND'): QueryItem[] => {
+  const parseConditions = (input: string, defaultConjunction: Conjunction = 'AND'): QueryItem[] => {
     const result: QueryItem[] = [];
     let str = input.trim();
-    let currentConjunction: 'AND' | 'OR' = defaultConjunction;
+    let currentConjunction: Conjunction = defaultConjunction;
 
     while (str.length > 0) {
       str = str.trim();
 
       // Check for conjunction at start
+      if (str.toUpperCase().startsWith('AND NOT ')) {
+        currentConjunction = 'AND NOT';
+        str = str.substring(8).trim();
+        continue;
+      }
       if (str.toUpperCase().startsWith('AND ')) {
         currentConjunction = 'AND';
         str = str.substring(4).trim();
@@ -417,13 +740,9 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
 
   // Format value(s) according to language rules - always wrap in double quotes
   const formatValue = (value: string, operator: string): string => {
-    // Check if this is a multi-value (comma separated)
-    const values = value.split(',').map(v => v.trim()).filter(Boolean);
+    const values = parseStoredValues(value);
 
-    // Multi-value operators: IN, NOT IN, HAS ONE OF, HAS ALL OF, HAS NONE OF
-    const multiValueOperators = ['IN', 'NOT IN', 'HAS ONE OF', 'HAS ALL OF', 'HAS NONE OF'];
-
-    if (multiValueOperators.includes(operator) && values.length > 0) {
+    if (isMultiValueOperator(operator) && values.length > 0) {
       // Format as: ("value1", "value2", "value3")
       const quotedValues = values.map(v => `"${v}"`).join(', ');
       return `(${quotedValues})`;
@@ -784,6 +1103,8 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
     const isDragging = draggedId === condition.id;
     const isDragOver = dragOverId === condition.id && !isDragging;
     const isJustDropped = justDroppedId === condition.id;
+    const field = getFieldDefinition(condition.field);
+    const isLegacyField = !FIELDS.some(availableField => availableField.id === condition.field);
 
     return (
       <div
@@ -805,12 +1126,14 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
       {index > 0 && (
         <select
           value={condition.conjunction}
-          onChange={(e) => updateItem(condition.id, { conjunction: e.target.value as 'AND' | 'OR' })}
+          onChange={(e) => updateItem(condition.id, { conjunction: e.target.value as Conjunction })}
           disabled={disabled}
           className="qb-conjunction"
+          aria-label="Condition conjunction"
         >
           <option value="AND">AND</option>
           <option value="OR">OR</option>
+          <option value="AND NOT">AND NOT</option>
         </select>
       )}
 
@@ -819,7 +1142,11 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
         onChange={(e) => updateItem(condition.id, { field: e.target.value, value: '' })}
         disabled={disabled}
         className="qb-field"
+        aria-label="Condition field"
       >
+        {isLegacyField && (
+          <option value={field.id}>{field.label}</option>
+        )}
         {FIELDS.map(f => (
           <option key={f.id} value={f.id}>{f.label}</option>
         ))}
@@ -830,66 +1157,21 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
         onChange={(e) => updateItem(condition.id, { operator: e.target.value })}
         disabled={disabled}
         className="qb-operator"
+        aria-label="Condition operator"
       >
         {OPERATORS.map(op => (
           <option key={op.id} value={op.id}>{op.label}</option>
         ))}
       </select>
 
-      {(() => {
-        const field = FIELDS.find(f => f.id === condition.field);
-        const values: FieldValue[] = field?.values || [];
-        // selectedValues contains actual stored values (e.g., URLs)
-        const selectedValues = condition.value ? condition.value.split(',').map(v => v.trim()).filter(Boolean) : [];
-
-        return (
-          <div className="qb-multiselect">
-            <select
-              value=""
-              onChange={(e) => {
-                const newVal = e.target.value; // This is the actual value (URL)
-                if (newVal && !selectedValues.includes(newVal)) {
-                  const updated = [...selectedValues, newVal].join(', ');
-                  updateItem(condition.id, { value: updated });
-                }
-              }}
-              disabled={disabled}
-              className="qb-value-select"
-            >
-              <option value="">
-                {selectedValues.length > 0 ? '+ Add more...' : 'Select values...'}
-              </option>
-              {values
-                .filter(v => !selectedValues.includes(getValueFromFieldValue(v)))
-                .map(v => (
-                  <option key={getValueFromFieldValue(v)} value={getValueFromFieldValue(v)}>
-                    {getLabelFromFieldValue(v)}
-                  </option>
-                ))}
-            </select>
-            {selectedValues.length > 0 && (
-              <div className="qb-selected-tags">
-                {selectedValues.map(v => (
-                  <span key={v} className="qb-tag">
-                    {findLabelForValue(values, v)}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const updated = selectedValues.filter(sv => sv !== v).join(', ');
-                        updateItem(condition.id, { value: updated });
-                      }}
-                      disabled={disabled}
-                      className="qb-tag-remove"
-                    >
-                      <X size={12} />
-                    </button>
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        );
-      })()}
+      <ConditionValueInput
+        conditionId={condition.id}
+        field={field}
+        operator={condition.operator}
+        value={condition.value}
+        disabled={disabled}
+        onChange={(nextValue) => updateItem(condition.id, { value: nextValue })}
+      />
 
       <button
         onClick={() => removeItem(condition.id)}
@@ -928,12 +1210,14 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
         {index > 0 && (
           <select
             value={feature.conjunction}
-            onChange={(e) => updateItem(feature.id, { conjunction: e.target.value as 'AND' | 'OR' })}
+            onChange={(e) => updateItem(feature.id, { conjunction: e.target.value as Conjunction })}
             disabled={disabled}
             className="qb-conjunction"
+            aria-label="Feature conjunction"
           >
             <option value="AND">AND</option>
             <option value="OR">OR</option>
+            <option value="AND NOT">AND NOT</option>
           </select>
         )}
 
@@ -978,12 +1262,14 @@ export function QueryBuilder({ value = '', onChange, disabled = false, onItemsCh
         {index > 0 && (
           <select
             value={group.conjunction}
-            onChange={(e) => updateItem(group.id, { conjunction: e.target.value as 'AND' | 'OR' })}
+            onChange={(e) => updateItem(group.id, { conjunction: e.target.value as Conjunction })}
             disabled={disabled}
             className="qb-conjunction qb-group-conjunction"
+            aria-label="Group conjunction"
           >
             <option value="AND">AND</option>
             <option value="OR">OR</option>
+            <option value="AND NOT">AND NOT</option>
           </select>
         )}
       </div>

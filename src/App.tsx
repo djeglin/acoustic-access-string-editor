@@ -3,6 +3,8 @@ import { useAcousticElement } from './hooks/useAcousticExtension'
 import { QueryBuilder } from './components/QueryBuilder'
 import './App.css'
 
+const isEmbedded = window.parent !== window
+
 function App() {
   const { isConnected, value, disabled, setValue, resizeFrame } = useAcousticElement()
   const containerRef = useRef<HTMLDivElement>(null)
@@ -16,7 +18,7 @@ function App() {
       const newHeight = Math.max(500, contentHeight + 50)
 
       // Only update if height changed significantly (more than 20px)
-      if (Math.abs(newHeight - lastHeightRef.current) > 20) {
+      if (isEmbedded && Math.abs(newHeight - lastHeightRef.current) > 20) {
         lastHeightRef.current = newHeight
         console.log('[App] Requesting height:', newHeight)
         resizeFrame(newHeight)
@@ -26,8 +28,17 @@ function App() {
 
   // Initial height and observe content changes
   useEffect(() => {
+    document.documentElement.classList.toggle('embedded-mode', isEmbedded)
+    document.documentElement.classList.toggle('standalone-mode', !isEmbedded)
+    document.body.classList.toggle('embedded-mode', isEmbedded)
+    document.body.classList.toggle('standalone-mode', !isEmbedded)
+    document.getElementById('root')?.classList.toggle('embedded-mode', isEmbedded)
+    document.getElementById('root')?.classList.toggle('standalone-mode', !isEmbedded)
+
     // Initial height request
-    resizeFrame(500)
+    if (isEmbedded) {
+      resizeFrame(500)
+    }
 
     // Set up ResizeObserver to watch for content changes
     const observer = new ResizeObserver(() => {
@@ -49,6 +60,9 @@ function App() {
     return () => {
       observer.disconnect()
       document.removeEventListener('visibilitychange', handleVisibility)
+      document.documentElement.classList.remove('embedded-mode', 'standalone-mode')
+      document.body.classList.remove('embedded-mode', 'standalone-mode')
+      document.getElementById('root')?.classList.remove('embedded-mode', 'standalone-mode')
     }
   }, [resizeFrame, updateHeight])
 
@@ -62,7 +76,7 @@ function App() {
   }
 
   return (
-    <div className="app-container" ref={containerRef}>
+    <div className={`app-container ${isEmbedded ? 'embedded' : 'standalone'}`} ref={containerRef}>
       <QueryBuilder
         value={value}
         onChange={setValue}
